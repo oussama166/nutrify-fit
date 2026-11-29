@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-tertiary-container": "#523200",
+          "secondary-container": "#57dffe",
+          "primary": "#006c49",
+          "primary-fixed-dim": "#4edea3",
+          "tertiary-fixed": "#ffddb8",
+          "on-primary": "#ffffff",
+          "on-surface-variant": "#3c4a42",
+          "on-error-container": "#93000a",
+          "on-error": "#ffffff",
+          "surface-container-low": "#eff4ff",
+          "on-secondary-fixed-variant": "#004e5c",
+          "tertiary-fixed-dim": "#ffb95f",
+          "surface-container-high": "#dce9ff",
+          "on-tertiary": "#ffffff",
+          "outline-variant": "#bbcabf",
+          "error": "#ba1a1a",
+          "on-background": "#0b1c30",
+          "on-secondary": "#ffffff",
+          "on-surface": "#0b1c30",
+          "surface-variant": "#d3e4fe",
+          "surface-bright": "#f8f9ff",
+          "on-primary-container": "#00422b",
+          "secondary": "#00687a",
+          "on-tertiary-fixed": "#2a1700",
+          "secondary-fixed-dim": "#4cd7f6",
+          "surface-container-lowest": "#ffffff",
+          "on-primary-fixed": "#002113",
+          "inverse-on-surface": "#eaf1ff",
+          "inverse-primary": "#4edea3",
+          "inverse-surface": "#213145",
+          "on-secondary-fixed": "#001f26",
+          "primary-fixed": "#6ffbbe",
+          "surface": "#f8f9ff",
+          "surface-tint": "#006c49",
+          "on-tertiary-fixed-variant": "#653e00",
+          "on-secondary-container": "#006172",
+          "tertiary": "#855300",
+          "outline": "#6c7a71",
+          "background": "#f8f9ff",
+          "error-container": "#ffdad6",
+          "surface-dim": "#cbdbf5",
+          "tertiary-container": "#e29100",
+          "surface-container": "#e5eeff",
+          "primary-container": "#10b981",
+          "secondary-fixed": "#acedff",
+          "surface-container-highest": "#d3e4fe",
+          "on-primary-fixed-variant": "#005236"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "space-xl": "2rem",
+          "margin-tablet": "2rem",
+          "space-md": "1rem",
+          "margin-desktop": "3rem",
+          "margin": "1rem",
+          "space-2xs": "0.25rem",
+          "space-xs": "0.5rem",
+          "gutter-tablet": "1.5rem",
+          "space-sm": "0.75rem",
+          "space-2xl": "3rem",
+          "gutter": "1rem",
+          "gutter-desktop": "2rem"
+        },
+        "fontFamily": {
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "caption": [
+            "Plus Jakarta Sans"
+          ],
+          "display": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "display-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "metric-numeral": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "label-sm": [
+            "0.75rem",
+            {
+              "lineHeight": "1.2",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "1rem",
+            {
+              "lineHeight": "1.5",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "1.125rem",
+            {
+              "lineHeight": "1.6",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ],
+          "caption": [
+            "0.75rem",
+            {
+              "lineHeight": "1.3",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "display": [
+            "3.5rem",
+            {
+              "lineHeight": "1.1",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "800"
+            }
+          ],
+          "body-sm": [
+            "0.875rem",
+            {
+              "lineHeight": "1.45",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg-mobile": [
+            "1.75rem",
+            {
+              "lineHeight": "1.25",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "700"
+            }
+          ],
+          "display-mobile": [
+            "2.5rem",
+            {
+              "lineHeight": "1.15",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "800"
+            }
+          ],
+          "headline-lg": [
+            "2.25rem",
+            {
+              "lineHeight": "1.2",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-md": [
+            "1.5rem",
+            {
+              "lineHeight": "1.3",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "0.875rem",
+            {
+              "lineHeight": "1.25",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "1.25rem",
+            {
+              "lineHeight": "1.35",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "metric-numeral": [
+            "2rem",
+            {
+              "lineHeight": "1",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1"><div class="h-16 px-space-lg flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">bolt</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">NutriFit</span><span class="font-caption text-caption text-primary tracking-wide uppercase font-semibold">Health &amp; Fitness</span></div></div><nav class="flex-1 px-space-sm py-space-md flex flex-col gap-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-sm"><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="tableau-de-bord" href="#">Tableau de bord</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="journal-repas" href="#">Journal repas</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="bibliotheque-alimentaire" href="#">Bibliothèque alimentaire</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="entrainements" href="#">Entraînements</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="hydratation" href="#">Hydratation</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="poids-et-mesures" href="#">Poids &amp; Mesures</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="parametres" href="#">Paramètres</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold"><span class="material-symbols-outlined text-[18px]">person</span></div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-tight">Thomas Martin</span><span class="font-caption text-caption text-secondary font-semibold">Membre Pro</span></div></div><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="profil" href="#"><span class="material-symbols-outlined text-[20px]">more_vert</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 w-full px-space-xl flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-2xs text-on-surface-variant font-label-sm text-label-sm"><span class="hover:text-on-surface transition-colors cursor-pointer">NutriFit</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="text-on-surface font-semibold">Nutrition</span></div><div class="flex items-center gap-space-md"><div class="relative w-80"><span class="material-symbols-outlined absolute left-space-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-full pl-9 pr-space-md py-space-xs bg-surface-container-lowest rounded-full font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)]" placeholder="Rechercher des aliments ou recettes..." type="text"/></div><button class="w-9 h-9 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors shadow-[0_1px_2px_rgba(0,0,0,0.03)] relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span></button><button class="flex items-center gap-space-xs px-space-lg py-space-xs rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>+ Ajouter un repas</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="p-space-xl max-w-7xl mx-auto w-full flex flex-col gap-space-xl">
+<!-- Top Context & Header Row -->
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs min-w-0">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="hover:text-primary transition-colors cursor-pointer">NutriFit</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Suivi quotidien</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Hydratation</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Hydratation Quotidienne</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Suivi hydrique en temps réel, équilibre électrolytique et synchronisation avec l'intensité des séances d'entraînement.
+        </p>
+</div>
+<!-- Date selector widget -->
+<div class="flex items-center gap-space-xs bg-surface-container-lowest p-space-xs rounded-full shadow-sm">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Jour précédent">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<div class="flex items-center gap-space-xs px-space-sm font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+<span>Aujourd'hui, Mardi 24 Octobre 2024</span>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Jour suivant">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Quick Vitality Highlights Banner -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/30 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">water_drop</span>
+</div>
+<div>
+<div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Volume Atteint</div>
+<div class="font-metric-numeral text-metric-numeral text-on-surface">1 750 <span class="font-label-md text-label-md text-on-surface-variant">ml</span></div>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">70% du quota</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">flag</span>
+</div>
+<div>
+<div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Objectif Fixé</div>
+<div class="font-metric-numeral text-metric-numeral text-on-surface">2 500 <span class="font-label-md text-label-md text-on-surface-variant">ml</span></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Reste 750 ml</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">timer</span>
+</div>
+<div>
+<div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Prochain Verre</div>
+<div class="font-metric-numeral text-metric-numeral text-on-surface">15:30 <span class="font-label-md text-label-md text-primary">~250 ml</span></div>
+</div>
+</div>
+<div class="w-3 h-3 rounded-full bg-primary-container animate-pulse"></div>
+</div>
+</div>
+<!-- Main Asymmetric Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left Column (8 cols): Interactive Gauge, Quick Add, Chrono Log -->
+<div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-space-xl">
+<!-- Central Water Gauge Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm relative overflow-hidden">
+<div class="flex flex-col md:flex-row items-center justify-between gap-space-xl">
+<!-- Circular Gauge Visualization with SVG Ring -->
+<div class="relative w-56 h-56 flex-shrink-0 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 200 200">
+<!-- Outer Track -->
+<circle class="text-surface-container-high stroke-current" cx="100" cy="100" fill="transparent" r="82" stroke-width="16"></circle>
+<!-- Progress Arc (70% of 515.22 circumference = 360.65) -->
+<circle class="text-secondary stroke-current" cx="100" cy="100" fill="transparent" r="82" stroke-dasharray="515.22" stroke-dashoffset="154.5" stroke-linecap="round" stroke-width="16"></circle>
+</svg>
+<!-- Central Content Indicator -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-secondary text-[26px]">humidity_mid</span>
+<span class="font-display-mobile text-display-mobile text-on-surface tracking-tight mt-space-2xs">1 750</span>
+<span class="font-caption text-caption uppercase text-on-surface-variant font-semibold">sur 2 500 ml</span>
+</div>
+</div>
+<!-- Gauge Details & Status Pill -->
+<div class="flex flex-col gap-space-sm flex-1">
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-secondary-container/30 text-on-secondary-container self-start">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm font-semibold">En bonne voie — Prochain verre recommandé à 15:30</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Régularité optimale aujourd'hui</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Vous avez comblé 70% de vos besoins d'hydratation. Avec votre séance de musculation ce matin, un apport résiduel de 750 ml avant 20h30 permettra de maintenir une récupération musculaire idéale.
+              </p>
+<!-- Tri-segmented progress indicator for context -->
+<div class="flex flex-col gap-space-2xs pt-space-xs">
+<div class="flex justify-between font-caption text-caption text-on-surface-variant">
+<span>Matin (850 ml)</span>
+<span>Midi (650 ml)</span>
+<span>Après-midi &amp; Soir (En cours)</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container overflow-hidden flex">
+<div class="h-full bg-secondary" style="width: 34%;"></div>
+<div class="h-full bg-secondary-fixed-dim" style="width: 26%;"></div>
+<div class="h-full bg-primary-container" style="width: 10%;"></div>
+<div class="h-full bg-transparent flex-1"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick 1-Click Tap Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">add_circle</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Enregistrement rapide en 1 clic</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Sélectionnez ou personnalisez l'apport</span>
+</div>
+<!-- Preset Pills Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+<button class="group flex flex-col items-center gap-space-2xs p-space-sm rounded-xl bg-surface-container-low hover:bg-secondary-container/20 transition-all text-center" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary group-hover:scale-105 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">coffee</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">+ 150 ml</span>
+<span class="font-caption text-caption text-on-surface-variant">Tasse / Espresso</span>
+</button>
+<button class="group flex flex-col items-center gap-space-2xs p-space-sm rounded-xl bg-surface-container-low hover:bg-secondary-container/20 transition-all text-center" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary group-hover:scale-105 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">local_bar</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">+ 250 ml</span>
+<span class="font-caption text-caption text-on-surface-variant">Verre standard</span>
+</button>
+<button class="group flex flex-col items-center gap-space-2xs p-space-sm rounded-xl bg-surface-container-low hover:bg-secondary-container/20 transition-all text-center" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary group-hover:scale-105 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">sports_volleyball</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">+ 500 ml</span>
+<span class="font-caption text-caption text-on-surface-variant">Gourde sport</span>
+</button>
+<button class="group flex flex-col items-center gap-space-2xs p-space-sm rounded-xl bg-surface-container-low hover:bg-secondary-container/20 transition-all text-center" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary group-hover:scale-105 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">water_bottle</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">+ 750 ml</span>
+<span class="font-caption text-caption text-on-surface-variant">Grande bouteille</span>
+</button>
+</div>
+<!-- Custom Intake Input Field -->
+<div class="flex flex-col sm:flex-row items-center gap-space-sm pt-space-xs">
+<div class="relative flex-1 w-full">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">tune</span>
+<input class="w-full pl-11 pr-space-md py-space-xs rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary font-body-sm text-body-sm transition-all shadow-sm" placeholder="Quantité personnalisée (ex: 330)" type="number"/>
+<span class="absolute right-space-md top-1/2 -translate-y-1/2 font-label-sm text-label-sm text-on-surface-variant">ml</span>
+</div>
+<button class="w-full sm:w-auto px-space-lg py-space-xs rounded-xl bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all flex items-center justify-center gap-space-2xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Ajouter</span>
+</button>
+</div>
+</div>
+<!-- Chronological Intake Log -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Journal des prises d'eau du jour</h3>
+<p class="font-caption text-caption text-on-surface-variant">Total cumulé : 1 750 ml enregistrés sur 5 prises</p>
+</div>
+<div class="flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Synchronisé en continu</span>
+</div>
+</div>
+<!-- Timeline Entries -->
+<div class="flex flex-col gap-space-xs">
+<!-- Item 1: Morning wake up -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">routine</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-md text-label-md text-on-surface font-semibold">07h45</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Au réveil, verre d'eau tiède citronnée</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Stimulation métabolique &amp; réhydratation nocturne</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md flex-shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">250 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">ml</span></span>
+<div class="flex items-center gap-space-2xs text-on-surface-variant">
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-lowest flex items-center justify-center transition-colors" title="Modifier"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-lowest flex items-center justify-center text-error transition-colors" title="Supprimer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Item 2: Workout Intake with Tag -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-high/60 hover:bg-surface-container-high transition-all">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">fitness_center</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-md text-label-md text-on-surface font-semibold">08h30 - 09h18</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Séance Musculation Push &amp; Épaules</span>
+<span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-caption text-caption font-semibold">Associé à la séance</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Gourde de sport hydratation fractionnée</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md flex-shrink-0">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">600 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">ml</span></span>
+<div class="flex items-center gap-space-2xs text-on-surface-variant">
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-lowest flex items-center justify-center transition-colors" title="Modifier"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-lowest flex items-center justify-center text-error transition-colors" title="Supprimer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Item 3: Morning Office Break -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-md text-label-md text-on-surface font-semibold">10h30</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Pause matinale au bureau</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Eau de source filtrée</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md flex-shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">250 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">ml</span></span>
+<div class="flex items-center gap-space-2xs text-on-surface-variant">
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-lowest flex items-center justify-center transition-colors" title="Modifier"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-lowest flex items-center justify-center text-error transition-colors" title="Supprimer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Item 4: Lunch with Salmon -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-tertiary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-md text-label-md text-on-surface font-semibold">12h45</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Déjeuner saumon &amp; quinoa</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Facilite la digestion et absorption minérale</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md flex-shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">400 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">ml</span></span>
+<div class="flex items-center gap-space-2xs text-on-surface-variant">
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-lowest flex items-center justify-center transition-colors" title="Modifier"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-lowest flex items-center justify-center text-error transition-colors" title="Supprimer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Item 5: Afternoon hydration -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">spa</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-md text-label-md text-on-surface font-semibold">14h15</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Hydratation après-midi &amp; Thé vert menthe</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Antioxydant doux sans sucre ajouté</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md flex-shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">250 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">ml</span></span>
+<div class="flex items-center gap-space-2xs text-on-surface-variant">
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-lowest flex items-center justify-center transition-colors" title="Modifier"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-lowest flex items-center justify-center text-error transition-colors" title="Supprimer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (4-5 cols): Analytics, Correlations & Smart Reminders -->
+<div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-space-xl">
+<!-- Correlation Workout & Hydration Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Corrélation Séance &amp; Sudation</h3>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Push Matin</span>
+</div>
+<!-- Visual Telemetry Row -->
+<div class="grid grid-cols-2 gap-space-sm bg-surface-container-low p-space-sm rounded-xl">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant">Sudation estimée</span>
+<span class="font-headline-sm text-headline-sm text-error font-semibold">-550 ml</span>
+<span class="font-caption text-caption text-on-surface-variant">48 min (310 kcal)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant">Boisson pendant effort</span>
+<span class="font-headline-sm text-headline-sm text-primary font-semibold">+600 ml</span>
+<span class="font-caption text-caption text-primary font-medium">Bilan compensé (109%)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Votre séance de musculation de 48 min a induit une dépense de ~310 kcal et une sudation estimée à 550 ml. Vos 600 ml consommés durant l'effort ont parfaitement compensé cette perte hydrique.
+          </p>
+<div class="p-space-xs rounded-lg bg-primary-fixed/20 flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span class="font-caption text-caption text-on-primary-fixed font-semibold">Aucun déficit électrolytique détecté</span>
+</div>
+</div>
+<!-- Weekly Adherence Chart Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Adhérence hebdomadaire</h3>
+<span class="font-caption text-caption text-on-surface-variant">Lundi à Dimanche</span>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-primary font-bold">2 430 ml</span>
+<span class="block font-caption text-caption text-on-surface-variant">Moyenne / jour</span>
+</div>
+</div>
+<!-- Vertical Bar Histogram SVG -->
+<div class="w-full pt-space-xs">
+<div class="h-44 w-full flex items-end justify-between gap-space-2xs px-space-xs">
+<!-- Lun -->
+<div class="flex-1 flex flex-col items-center gap-space-2xs h-full justify-end group">
+<span class="font-caption text-caption text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">96%</span>
+<div class="w-full bg-secondary-fixed-dim rounded-t-md hover:bg-secondary transition-all" style="height: 96%;"></div>
+<span class="font-caption text-caption text-on-surface font-semibold">Lun</span>
+</div>
+<!-- Mar (Aujourd'hui) -->
+<div class="flex-1 flex flex-col items-center gap-space-2xs h-full justify-end group">
+<span class="font-caption text-caption text-primary font-bold opacity-100">70%</span>
+<div class="w-full bg-primary-container rounded-t-md relative" style="height: 70%;">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<span class="font-caption text-caption text-primary font-bold">Mar</span>
+</div>
+<!-- Mer -->
+<div class="flex-1 flex flex-col items-center gap-space-2xs h-full justify-end group">
+<span class="font-caption text-caption text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">102%</span>
+<div class="w-full bg-secondary-fixed-dim rounded-t-md hover:bg-secondary transition-all" style="height: 100%;"></div>
+<span class="font-caption text-caption text-on-surface font-semibold">Mer</span>
+</div>
+<!-- Jeu -->
+<div class="flex-1 flex flex-col items-center gap-space-2xs h-full justify-end group">
+<span class="font-caption text-caption text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">100%</span>
+<div class="w-full bg-secondary-fixed-dim rounded-t-md hover:bg-secondary transition-all" style="height: 98%;"></div>
+<span class="font-caption text-caption text-on-surface font-semibold">Jeu</span>
+</div>
+<!-- Ven -->
+<div class="flex-1 flex flex-col items-center gap-space-2xs h-full justify-end group">
+<span class="font-caption text-caption text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">92%</span>
+<div class="w-full bg-secondary-fixed-dim rounded-t-md hover:bg-secondary transition-all" style="height: 92%;"></div>
+<span class="font-caption text-caption text-on-surface font-semibold">Ven</span>
+</div>
+<!-- Sam -->
+<div class="flex-1 flex flex-col items-center gap-space-2xs h-full justify-end group">
+<span class="font-caption text-caption text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">104%</span>
+<div class="w-full bg-secondary-fixed-dim rounded-t-md hover:bg-secondary transition-all" style="height: 100%;"></div>
+<span class="font-caption text-caption text-on-surface font-semibold">Sam</span>
+</div>
+<!-- Dim -->
+<div class="flex-1 flex flex-col items-center gap-space-2xs h-full justify-end group">
+<span class="font-caption text-caption text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">84%</span>
+<div class="w-full bg-secondary-fixed-dim rounded-t-md hover:bg-secondary transition-all" style="height: 84%;"></div>
+<span class="font-caption text-caption text-on-surface font-semibold">Dim</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-caption text-caption text-on-surface-variant">
+<span>Objectif référence : 2 500 ml</span>
+<span class="text-primary font-semibold">Excellente régularité</span>
+</div>
+</div>
+<!-- Smart Reminders & Ambient Context -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Paramètres &amp; Rappels intelligents</h3>
+<div class="flex flex-col gap-space-sm">
+<!-- Active reminder switch -->
+<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">notifications_active</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Rappels actifs</div>
+<div class="font-caption text-caption text-on-surface-variant">Toutes les 90 minutes</div>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-primary text-on-primary font-caption text-caption font-semibold">Activé</span>
+</div>
+<!-- Temperature metric -->
+<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-[20px]">thermostat</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Température ambiante</div>
+<div class="font-caption text-caption text-on-surface-variant">Besoin métabolique normal</div>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">19°C</span>
+</div>
+<!-- Liquid Type Breakdown -->
+<div class="flex flex-col gap-space-2xs p-space-sm rounded-xl bg-surface-container-low">
+<div class="flex justify-between items-center font-label-md text-label-md text-on-surface">
+<span>Distribution des boissons</span>
+<span class="font-caption text-caption text-on-surface-variant">100% saines</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container overflow-hidden flex mt-space-2xs">
+<div class="h-full bg-secondary" style="width: 85%;" title="Eau pure 85%"></div>
+<div class="h-full bg-primary-container" style="width: 15%;" title="Infusion/Thé vert 15%"></div>
+</div>
+<div class="flex justify-between font-caption text-caption text-on-surface-variant pt-space-2xs">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span> Eau pure (85%)</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary-container"></span> Infusion / Thé (15%)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Editorial Healthy Hydration Lifestyle Spot -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="w-full md:w-44 h-28 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A clean, luminous glass bottle of clear water on a minimalist stone athletic gym table with diffuse soft daylight and lush indoor plants, athletic wellness aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlUKEQnGCM9wOmbziVkw6lUaH2icjesXiSZOIAFxRT6hSaoZI706Hl2iNFRDgc3BYwuDNihggtL3vshl8xuPqk-0GCjljsn_-vU5FpqIRfLlsHqWCWGDzgI806kpPb7sOPQHxWiz1cKdl77RrOwR3i-8IUnPO2hDesbif6Anq17xs4gaRrD0IFXJnSOnxBkCV-TQeLX2S8vG1k0QJ97Qijw9GdO-kNCj6P796y51Ns"/>
+</div>
+<div class="flex flex-col gap-space-2xs flex-1">
+<div class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Conseil Vitalité NutriFit</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">L'eau à température ambiante favorise l'absorption cellulaire</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Pensez à espacer les grandes prises d'eau à distance directe des repas copieux afin d'éviter la dilution des enzymes digestives et d'optimiser l'assimilation des macro-nutriments.
+        </p>
+</div>
+<button class="w-full md:w-auto px-space-md py-space-xs rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center gap-space-2xs justify-center flex-shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>Guide Hydratation</span>
+</button>
+</div>
+<!-- Compliance / Demo Sync Footer Notice -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm pt-space-xs pb-space-lg text-on-surface-variant font-caption text-caption border-t border-transparent">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">cloud_done</span>
+<span>Données de démonstration synchronisées — Environnement Vitality Core</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span>Conforme RGPD &amp; Données de santé chiffrées</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>WCAG 2.1 AA Validé</span>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

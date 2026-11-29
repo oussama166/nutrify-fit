@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  /* ==========================================================================
+     VITALITY CORE — LIGHT MODE (WCAG 2.2 AA)
+     ========================================================================== */
+  /* Primary: Emerald foncé (#006c49) pour texte/boutons AA (>5.9:1 sur blanc), accent #10b981 */
+  --nf-primary: #006c49;
+  --nf-primary-hover: #00583b;
+  --nf-primary-active: #004730;
+  --nf-primary-accent: #10b981;
+  --nf-primary-container: #d1fae5;
+  --nf-primary-on-container: #00422b;
+  --nf-on-primary: #ffffff;
+
+  /* Secondary: Hydratation / Lipides (Cyan / Sky AA) */
+  --nf-secondary: #00687a;
+  --nf-secondary-accent: #06b6d4;
+  --nf-secondary-container: #e0f2fe;
+  --nf-secondary-on-container: #004e5c;
+
+  /* Tertiary: Glucides / Énergie / Séries (Amber AA) */
+  --nf-tertiary: #855300;
+  --nf-tertiary-accent: #f59e0b;
+  --nf-tertiary-container: #fef3c7;
+  --nf-tertiary-on-container: #653e00;
+
+  /* Danger / Erreur */
+  --nf-danger: #ba1a1a;
+  --nf-danger-container: #fee2e2;
+  --nf-danger-on-container: #93000a;
+
+  /* Surfaces (Light) */
+  --nf-surface: #f8f9ff;
+  --nf-surface-dim: #e2e8f0;
+  --nf-surface-low: #eff4ff;
+  --nf-surface-card: #ffffff;
+  --nf-surface-high: #e5eeff;
+  --nf-surface-highest: #d3e4fe;
+
+  /* Textes (Light) */
+  --nf-body: #0b1c30;
+  --nf-muted: #475569;
+  --nf-subtle: #64748b;
+  --nf-inverse: #ffffff;
+
+  /* Bordures (Light) */
+  --nf-line-subtle: #eef2f9;
+  --nf-line: #dce4f0;
+  --nf-line-strong: #c2cedf;
+
+  /* Ombres */
+  --nf-shadow-subtle: 0 1px 3px 0 rgb(11 28 48 / 0.05), 0 1px 2px -1px rgb(11 28 48 / 0.04);
+  --nf-shadow-card: 0 4px 12px -2px rgb(11 28 48 / 0.05), 0 2px 4px -2px rgb(11 28 48 / 0.03);
+  --nf-shadow-dropdown: 0 12px 24px -4px rgb(11 28 48 / 0.1), 0 4px 8px -4px rgb(11 28 48 / 0.05);
+}
+
+.dark,
+[data-theme="dark"] {
+  /* ==========================================================================
+     VITALITY CORE — DARK MODE (WCAG 2.2 AA)
+     ========================================================================== */
+  --nf-primary: #34d399;
+  --nf-primary-hover: #6ee7b7;
+  --nf-primary-active: #10b981;
+  --nf-primary-accent: #10b981;
+  --nf-primary-container: #064e3b;
+  --nf-primary-on-container: #a7f3d0;
+  --nf-on-primary: #042f22;
+
+  --nf-secondary: #38bdf8;
+  --nf-secondary-accent: #22d3ee;
+  --nf-secondary-container: #0c4a6e;
+  --nf-secondary-on-container: #bae6fd;
+
+  --nf-tertiary: #fbbf24;
+  --nf-tertiary-accent: #f59e0b;
+  --nf-tertiary-container: #78350f;
+  --nf-tertiary-on-container: #fde68a;
+
+  --nf-danger: #f87171;
+  --nf-danger-container: #7f1d1d;
+  --nf-danger-on-container: #fecaca;
+
+  /* Surfaces (Dark) */
+  --nf-surface: #0b0f17;
+  --nf-surface-dim: #070a0f;
+  --nf-surface-low: #111827;
+  --nf-surface-card: #161d2b;
+  --nf-surface-high: #1e2738;
+  --nf-surface-highest: #283449;
+
+  /* Textes (Dark) */
+  --nf-body: #f1f5f9;
+  --nf-muted: #94a3b8;
+  --nf-subtle: #7c8ba1;
+  --nf-inverse: #0b1c30;
+
+  /* Bordures (Dark) */
+  --nf-line-subtle: #1e293b;
+  --nf-line: #263349;
+  --nf-line-strong: #374863;
+
+  /* Ombres */
+  --nf-shadow-subtle: 0 1px 3px 0 rgb(0 0 0 / 0.45);
+  --nf-shadow-card: 0 6px 16px 0 rgb(0 0 0 / 0.4);
+  --nf-shadow-dropdown: 0 14px 28px -4px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Brand & Telemetry */
+  --color-primary: var(--nf-primary);
+  --color-primary-hover: var(--nf-primary-hover);
+  --color-primary-active: var(--nf-primary-active);
+  --color-primary-accent: var(--nf-primary-accent);
+  --color-primary-container: var(--nf-primary-container);
+  --color-primary-on-container: var(--nf-primary-on-container);
+  --color-on-primary: var(--nf-on-primary);
+
+  --color-secondary: var(--nf-secondary);
+  --color-secondary-accent: var(--nf-secondary-accent);
+  --color-secondary-container: var(--nf-secondary-container);
+  --color-secondary-on-container: var(--nf-secondary-on-container);
+
+  --color-tertiary: var(--nf-tertiary);
+  --color-tertiary-accent: var(--nf-tertiary-accent);
+  --color-tertiary-container: var(--nf-tertiary-container);
+  --color-tertiary-on-container: var(--nf-tertiary-on-container);
+
+  --color-danger: var(--nf-danger);
+  --color-danger-container: var(--nf-danger-container);
+  --color-danger-on-container: var(--nf-danger-on-container);
+
+  /* Surfaces */
+  --color-surface: var(--nf-surface);
+  --color-surface-dim: var(--nf-surface-dim);
+  --color-surface-low: var(--nf-surface-low);
+  --color-surface-card: var(--nf-surface-card);
+  --color-surface-high: var(--nf-surface-high);
+  --color-surface-highest: var(--nf-surface-highest);
+
+  /* Typography */
+  --color-body: var(--nf-body);
+  --color-muted: var(--nf-muted);
+  --color-subtle: var(--nf-subtle);
+  --color-inverse: var(--nf-inverse);
+
+  /* Borders */
+  --color-line-subtle: var(--nf-line-subtle);
+  --color-line: var(--nf-line);
+  --color-line-strong: var(--nf-line-strong);
+
+  /* Shadows */
+  --shadow-subtle: var(--nf-shadow-subtle);
+  --shadow-card: var(--nf-shadow-card);
+  --shadow-dropdown: var(--nf-shadow-dropdown);
+}
+
+@layer base {
+  html {
+    background-color: var(--nf-surface);
+    color: var(--nf-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--nf-surface);
+    color: var(--nf-body);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nf-primary-accent);
+    outline-offset: 2px;
+  }
+}
+
+.metric-numeral {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}

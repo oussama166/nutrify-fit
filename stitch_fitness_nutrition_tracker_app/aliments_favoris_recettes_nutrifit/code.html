@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-tertiary-container": "#523200",
+          "secondary-container": "#57dffe",
+          "primary": "#006c49",
+          "primary-fixed-dim": "#4edea3",
+          "tertiary-fixed": "#ffddb8",
+          "on-primary": "#ffffff",
+          "on-surface-variant": "#3c4a42",
+          "on-error-container": "#93000a",
+          "on-error": "#ffffff",
+          "surface-container-low": "#eff4ff",
+          "on-secondary-fixed-variant": "#004e5c",
+          "tertiary-fixed-dim": "#ffb95f",
+          "surface-container-high": "#dce9ff",
+          "on-tertiary": "#ffffff",
+          "outline-variant": "#bbcabf",
+          "error": "#ba1a1a",
+          "on-background": "#0b1c30",
+          "on-secondary": "#ffffff",
+          "on-surface": "#0b1c30",
+          "surface-variant": "#d3e4fe",
+          "surface-bright": "#f8f9ff",
+          "on-primary-container": "#00422b",
+          "secondary": "#00687a",
+          "on-tertiary-fixed": "#2a1700",
+          "secondary-fixed-dim": "#4cd7f6",
+          "surface-container-lowest": "#ffffff",
+          "on-primary-fixed": "#002113",
+          "inverse-on-surface": "#eaf1ff",
+          "inverse-primary": "#4edea3",
+          "inverse-surface": "#213145",
+          "on-secondary-fixed": "#001f26",
+          "primary-fixed": "#6ffbbe",
+          "surface": "#f8f9ff",
+          "surface-tint": "#006c49",
+          "on-tertiary-fixed-variant": "#653e00",
+          "on-secondary-container": "#006172",
+          "tertiary": "#855300",
+          "outline": "#6c7a71",
+          "background": "#f8f9ff",
+          "error-container": "#ffdad6",
+          "surface-dim": "#cbdbf5",
+          "tertiary-container": "#e29100",
+          "surface-container": "#e5eeff",
+          "primary-container": "#10b981",
+          "secondary-fixed": "#acedff",
+          "surface-container-highest": "#d3e4fe",
+          "on-primary-fixed-variant": "#005236"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "space-xl": "2rem",
+          "margin-tablet": "2rem",
+          "space-md": "1rem",
+          "margin-desktop": "3rem",
+          "margin": "1rem",
+          "space-2xs": "0.25rem",
+          "space-xs": "0.5rem",
+          "gutter-tablet": "1.5rem",
+          "space-sm": "0.75rem",
+          "space-2xl": "3rem",
+          "gutter": "1rem",
+          "gutter-desktop": "2rem"
+        },
+        "fontFamily": {
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "caption": [
+            "Plus Jakarta Sans"
+          ],
+          "display": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "display-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "metric-numeral": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "label-sm": [
+            "0.75rem",
+            {
+              "lineHeight": "1.2",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "1rem",
+            {
+              "lineHeight": "1.5",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "1.125rem",
+            {
+              "lineHeight": "1.6",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ],
+          "caption": [
+            "0.75rem",
+            {
+              "lineHeight": "1.3",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "display": [
+            "3.5rem",
+            {
+              "lineHeight": "1.1",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "800"
+            }
+          ],
+          "body-sm": [
+            "0.875rem",
+            {
+              "lineHeight": "1.45",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg-mobile": [
+            "1.75rem",
+            {
+              "lineHeight": "1.25",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "700"
+            }
+          ],
+          "display-mobile": [
+            "2.5rem",
+            {
+              "lineHeight": "1.15",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "800"
+            }
+          ],
+          "headline-lg": [
+            "2.25rem",
+            {
+              "lineHeight": "1.2",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-md": [
+            "1.5rem",
+            {
+              "lineHeight": "1.3",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "0.875rem",
+            {
+              "lineHeight": "1.25",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "1.25rem",
+            {
+              "lineHeight": "1.35",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "metric-numeral": [
+            "2rem",
+            {
+              "lineHeight": "1",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1"><div class="h-16 px-space-lg flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">bolt</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">NutriFit</span><span class="font-caption text-caption text-primary tracking-wide uppercase font-semibold">Health &amp; Fitness</span></div></div><nav class="flex-1 px-space-sm py-space-md flex flex-col gap-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-sm"><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="tableau-de-bord" href="#">Tableau de bord</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="journal-repas" href="#">Journal repas</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="bibliotheque-alimentaire" href="#">Bibliothèque alimentaire</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="entrainements" href="#">Entraînements</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="hydratation" href="#">Hydratation</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="poids-et-mesures" href="#">Poids &amp; Mesures</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="parametres" href="#">Paramètres</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold"><span class="material-symbols-outlined text-[18px]">person</span></div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-tight">Thomas Martin</span><span class="font-caption text-caption text-secondary font-semibold">Membre Pro</span></div></div><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="profil" href="#"><span class="material-symbols-outlined text-[20px]">more_vert</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 w-full px-space-xl flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-2xs text-on-surface-variant font-label-sm text-label-sm"><span class="hover:text-on-surface transition-colors cursor-pointer">NutriFit</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="text-on-surface font-semibold">Nutrition</span></div><div class="flex items-center gap-space-md"><div class="relative w-80"><span class="material-symbols-outlined absolute left-space-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-full pl-9 pr-space-md py-space-xs bg-surface-container-lowest rounded-full font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)]" placeholder="Rechercher des aliments ou recettes..." type="text"/></div><button class="w-9 h-9 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors shadow-[0_1px_2px_rgba(0,0,0,0.03)] relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span></button><button class="flex items-center gap-space-xs px-space-lg py-space-xs rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>+ Ajouter un repas</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Toast Notification Dynamic Target -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-space-sm bg-inverse-surface text-inverse-on-surface px-space-md py-space-sm rounded-xl shadow-xl" id="quick-log-toast">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md" id="toast-text">Repas consigné avec succès dans votre journal !</span>
+</div>
+<div class="w-full max-w-7xl mx-auto px-space-md sm:px-space-xl py-space-xl flex flex-col gap-space-xl">
+<!-- Header Section with Clean Vitality Rhythm -->
+<header class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="flex flex-col gap-space-2xs max-w-3xl">
+<nav class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption uppercase tracking-wider">
+<span>NutriFit</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Nutrition</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Favoris &amp; Recettes</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg tracking-tight text-on-surface">
+          Aliments favoris &amp; Recettes rapides
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Vos repas pré-configurés, recettes maisons calculées et aliments réguliers pour consigner votre alimentation en moins de 10 secondes.
+        </p>
+</div>
+<div class="flex items-center flex-wrap gap-space-sm">
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">library_books</span>
+<span>Parcourir la bibliothèque</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-lg py-space-xs rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ Créer une nouvelle recette</span>
+</button>
+</div>
+</header>
+<!-- Navigation Tabs & Stats Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md bg-surface-container-lowest p-space-xs rounded-2xl shadow-sm">
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 md:pb-0" role="tablist">
+<button aria-selected="true" class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md shadow-sm transition-all" role="tab">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>Mes aliments favoris</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/20 text-on-primary-container font-caption text-caption font-bold">12</span>
+</button>
+<button aria-selected="false" class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-xl hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" role="tab">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+<span>Mes recettes &amp; Repas complets</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-caption text-caption">6</span>
+</button>
+<button aria-selected="false" class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-xl hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" role="tab">
+<span class="material-symbols-outlined text-[18px]">event_repeat</span>
+<span>Menus types enregistrés (3)</span>
+</button>
+</div>
+<div class="flex items-center gap-space-md px-space-sm text-on-surface-variant font-caption text-caption">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+          Synchronisé avec l'application mobile
+        </span>
+</div>
+</div>
+<!-- Section 1 : Recettes Rapides & Repas Clés -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-baseline justify-between">
+<div>
+<div class="flex items-center gap-space-2xs text-primary font-caption text-caption font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+            Gain de temps
+          </div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">
+            Mes Repas &amp; Recettes les plus consignés
+          </h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline-block">Calcul dynamique des macro-nutriments</span>
+</div>
+<!-- Bento Cards Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Recette 1 -->
+<article class="flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all duration-200 group">
+<div class="flex flex-col gap-space-md">
+<!-- Header Card & Micro Tag -->
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="inline-flex items-center gap-1.5 text-primary font-caption text-caption font-semibold">
+<span class="material-symbols-outlined text-[15px]">wb_sunny</span>
+                  Petit-déjeuner habituel (5x cette semaine)
+                </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">Porridge Hyper-protéiné du Matin</h3>
+</div>
+<div class="relative">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Options de la recette" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Recipe Visual Representation with subtle overlay -->
+<div class="relative h-36 rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High protein warm oatmeal porridge served in a minimalist ceramic bowl topped with fresh sliced banana, chia seeds, and light vanilla protein swirl, soft morning sunlight, top down culinary photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_uv50WBPRfcanEm3PUSP_VpaNcqdjQxFdxtBszCOecX5jCrB7_FpT-Um4wQ6zeoyBHKQz7tVIap7fOgzfi0MQjTF3gV_2TtEmxuB23_6H-tDgl2zj28EV8nXJGup41YkLG5Rb1cPryJ_h6COKbklZSjlD-jzn3Y_sPGp8k8BWyDIxwokc-1kt-pV3-MlD2FlKbeyiQvQgsPaa6b0BbuTKSJ9l-VkUOmdFfPqE7vbt"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/70 via-transparent to-transparent flex items-end p-space-sm">
+<div class="flex items-center gap-space-xs text-white font-caption text-caption">
+<span class="flex items-center gap-1 bg-surface-container-lowest/30 backdrop-blur-md px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px]">timer</span> 5 min
+                  </span>
+<span class="bg-primary/80 backdrop-blur-md px-2 py-0.5 rounded-full font-semibold">Équilibré</span>
+</div>
+</div>
+</div>
+<!-- Nutritional Telemetry Pod -->
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-space-2xs">
+<div class="flex items-baseline justify-between">
+<span class="font-metric-numeral text-metric-numeral text-on-surface">480 <span class="font-body-sm text-body-sm font-normal text-on-surface-variant">kcal</span></span>
+<span class="font-caption text-caption text-primary font-semibold">100% calculé</span>
+</div>
+<!-- Macro Split Multi-bar -->
+<div class="w-full h-2 rounded-full overflow-hidden flex bg-surface-container">
+<div class="bg-tertiary-container h-full" style="width: 52%;" title="Glucides 62g"></div>
+<div class="bg-primary-container h-full" style="width: 32%;" title="Protéines 32g"></div>
+<div class="bg-secondary-container h-full" style="width: 16%;" title="Lipides 9g"></div>
+</div>
+<!-- Macro breakdown numbers -->
+<div class="grid grid-cols-3 pt-1 text-center font-caption text-caption">
+<div class="flex flex-col">
+<span class="text-on-surface font-semibold">32g</span>
+<span class="text-on-surface-variant text-[10px]">Protéines</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-semibold">62g</span>
+<span class="text-on-surface-variant text-[10px]">Glucides</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-semibold">9g</span>
+<span class="text-on-surface-variant text-[10px]">Lipides</span>
+</div>
+</div>
+</div>
+<!-- Ingrédients List Pills -->
+<div class="flex flex-col gap-1.5">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Ingrédients inclus (4) :</span>
+<ul class="flex flex-wrap gap-1 font-body-sm text-body-sm text-on-surface">
+<li class="bg-surface-container-low px-2 py-0.5 rounded-md font-caption text-caption">Flocons d'avoine <span class="text-on-surface-variant">(60g)</span></li>
+<li class="bg-surface-container-low px-2 py-0.5 rounded-md font-caption text-caption">Whey Vanille <span class="text-on-surface-variant">(25g)</span></li>
+<li class="bg-surface-container-low px-2 py-0.5 rounded-md font-caption text-caption">Banane mûre <span class="text-on-surface-variant">(1/2)</span></li>
+<li class="bg-surface-container-low px-2 py-0.5 rounded-md font-caption text-caption">Graines de chia <span class="text-on-surface-variant">(10g)</span></li>
+</ul>
+</div>
+</div>
+<!-- Quick Log Button -->
+<div class="mt-space-lg pt-space-sm">
+<button class="w-full flex items-center justify-center gap-space-xs py-space-xs px-space-md rounded-xl bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container font-label-md text-label-md transition-all shadow-sm active:scale-[0.98]" onclick="logMeal('Porridge Hyper-protéiné', 'Petit-déjeuner')" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Ajouter au Petit-déjeuner</span>
+</button>
+</div>
+</article>
+<!-- Recette 2 -->
+<article class="flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all duration-200 group">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="inline-flex items-center gap-1.5 text-secondary font-caption text-caption font-semibold">
+<span class="material-symbols-outlined text-[15px]">lunch_dining</span>
+                  Déjeuner classique (Satiété 4.8/5)
+                </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">Assiette Équilibre Saumon &amp; Quinoa</h3>
+</div>
+<div class="relative">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Options de la recette" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="relative h-36 rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Nutritious healthy lunch plate with grilled Atlantic salmon fillet, cooked fluffy quinoa, sliced ripe avocado, and vibrant baby spinach leaves with lemon garnish on artisan plate, studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj7IDvrE7J2ENdTOFt4Ht4EcizAZtLwMaR1ALhYiQAl4Slr5kU3bDVDKuzw-NIzpiOJ09MxAXERiaJde9qOCwBMlVQlLjL02vAh6OLvNkWlmwmmIm7-qRDckaR95HOy-3IvHyz7a9Gk3_MDSiXG3jqrYL0HqYD0Q-QnjpMGyGBlklIpxTpNOPSfXqEO_nfceotpxe-EDp318PUlJ4mw1Cu9kNnk2KVCEs4fMi-sHAM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/70 via-transparent to-transparent flex items-end p-space-sm">
+<div class="flex items-center gap-space-xs text-white font-caption text-caption">
+<span class="flex items-center gap-1 bg-surface-container-lowest/30 backdrop-blur-md px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px]">timer</span> 15 min
+                  </span>
+<span class="bg-secondary-container text-on-secondary-container font-semibold px-2 py-0.5 rounded-full">Oméga-3</span>
+</div>
+</div>
+</div>
+<!-- Nutritional Pod -->
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-space-2xs">
+<div class="flex items-baseline justify-between">
+<span class="font-metric-numeral text-metric-numeral text-on-surface">690 <span class="font-body-sm text-body-sm font-normal text-on-surface-variant">kcal</span></span>
+<span class="font-caption text-caption text-secondary font-semibold">Haute densité</span>
+</div>
+<div class="w-full h-2 rounded-full overflow-hidden flex bg-surface-container">
+<div class="bg-primary-container h-full" style="width: 36%;" title="Protéines 42g"></div>
+<div class="bg-tertiary-container h-full" style="width: 28%;" title="Glucides 38g"></div>
+<div class="bg-secondary-container h-full" style="width: 36%;" title="Lipides 36g"></div>
+</div>
+<div class="grid grid-cols-3 pt-1 text-center font-caption text-caption">
+<div class="flex flex-col">
+<span class="text-on-surface font-semibold">42g</span>
+<span class="text-on-surface-variant text-[10px]">Protéines</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-semibold">38g</span>
+<span class="text-on-surface-variant text-[10px]">Glucides</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-semibold">36g</span>
+<span class="text-on-surface-variant text-[10px]">Lipides</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Ingrédients inclus (4) :</span>
+<ul class="flex flex-wrap gap-1 font-body-sm text-body-sm text-on-surface">
+<li class="bg-surface-container-low px-2 py-0.5 rounded-md font-caption text-caption">Filet de saumon <span class="text-on-surface-variant">(150g)</span></li>
+<li class="bg-surface-container-low px-2 py-0.5 rounded-md font-caption text-caption">Quinoa cuit <span class="text-on-surface-variant">(150g)</span></li>
+<li class="bg-surface-container-low px-2 py-0.5 rounded-md font-caption text-caption">Avocat frais <span class="text-on-surface-variant">(1/2)</span></li>
+<li class="bg-surface-container-low px-2 py-0.5 rounded-md font-caption text-caption">Épinards <span class="text-on-surface-variant">(80g)</span></li>
+</ul>
+</div>
+</div>
+<div class="mt-space-lg pt-space-sm">
+<button class="w-full flex items-center justify-center gap-space-xs py-space-xs px-space-md rounded-xl bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container font-label-md text-label-md transition-all shadow-sm active:scale-[0.98]" onclick="logMeal('Assiette Équilibre Saumon', 'Déjeuner')" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Ajouter au Déjeuner</span>
+</button>
+</div>
+</article>
+<!-- Recette 3 -->
+<article class="flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all duration-200 group">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="inline-flex items-center gap-1.5 text-tertiary-container font-caption text-caption font-semibold">
+<span class="material-symbols-outlined text-[15px]">fitness_center</span>
+                  Jours d'entraînement musculation
+                </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">Collation Post-Workout Récupération</h3>
+</div>
+<div class="relative">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Options de la recette" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="relative h-36 rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Post-workout fitness snack table with clean modern protein shaker bottle, handful of raw whole almonds, and a crisp fresh organic red apple on a clean wooden kitchen surface, natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG1op8BOnYyHrRx5MqCMAemAxU0VOKwss2BJIDUsA3I3N3Yx3hNewpgzKvjV8u1TpMbS-TepS3xh2GkSRrUs_w0LEQ8D3kLeU9SDDMf_TxkwVW56ttxDijaVyIrwQCSCMtsMsYss0RApr0J2w9dao-G_9rq_A98TIGTfG8TKDnhtHBXRsPOJskSEFuupqBxrmgn9i31tD-_YYDBH_l_GrWuRTKu8yIQcFzI0lYOeFI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/70 via-transparent to-transparent flex items-end p-space-sm">
+<div class="flex items-center gap-space-xs text-white font-caption text-caption">
+<span class="flex items-center gap-1 bg-surface-container-lowest/30 backdrop-blur-md px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px]">timer</span> 2 min
+                  </span>
+<span class="bg-primary/90 text-on-primary font-semibold px-2 py-0.5 rounded-full">Protéiné</span>
+</div>
+</div>
+</div>
+<!-- Nutritional Pod -->
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-space-2xs">
+<div class="flex items-baseline justify-between">
+<span class="font-metric-numeral text-metric-numeral text-on-surface">320 <span class="font-body-sm text-body-sm font-normal text-on-surface-variant">kcal</span></span>
+<span class="font-caption text-caption text-primary font-semibold">Anabolisme &amp; Énergie</span>
+</div>
+<div class="w-full h-2 rounded-full overflow-hidden flex bg-surface-container">
+<div class="bg-primary-container h-full" style="width: 44%;" title="Protéines 30g"></div>
+<div class="bg-tertiary-container h-full" style="width: 32%;" title="Glucides 24g"></div>
+<div class="bg-secondary-container h-full" style="width: 24%;" title="Lipides 11g"></div>
+</div>
+<div class="grid grid-cols-3 pt-1 text-center font-caption text-caption">
+<div class="flex flex-col">
+<span class="text-on-surface font-semibold">30g</span>
+<span class="text-on-surface-variant text-[10px]">Protéines</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-semibold">24g</span>
+<span class="text-on-surface-variant text-[10px]">Glucides</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-semibold">11g</span>
+<span class="text-on-surface-variant text-[10px]">Lipides</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Ingrédients inclus (3) :</span>
+<ul class="flex flex-wrap gap-1 font-body-sm text-body-sm text-on-surface">
+<li class="bg-surface-container-low px-2 py-0.5 rounded-md font-caption text-caption">Shaker Isolat <span class="text-on-surface-variant">(30g)</span></li>
+<li class="bg-surface-container-low px-2 py-0.5 rounded-md font-caption text-caption">Amandes <span class="text-on-surface-variant">(25g)</span></li>
+<li class="bg-surface-container-low px-2 py-0.5 rounded-md font-caption text-caption">Pomme bio <span class="text-on-surface-variant">(150g)</span></li>
+</ul>
+</div>
+</div>
+<div class="mt-space-lg pt-space-sm">
+<button class="w-full flex items-center justify-center gap-space-xs py-space-xs px-space-md rounded-xl bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container font-label-md text-label-md transition-all shadow-sm active:scale-[0.98]" onclick="logMeal('Collation Post-Workout', 'Collation')" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Ajouter à la Collation</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- Section 2 : Aliments individuels en favoris -->
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">
+            Aliments individuels fréquents
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Ajustez rapidement la quantité avant de valider l'ajout direct à votre journal.
+          </p>
+</div>
+<!-- Filter chips -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="px-3 py-1 rounded-full bg-primary/10 text-primary font-caption text-caption font-semibold">Tous (12)</button>
+<button class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-caption text-caption">Protéines</button>
+<button class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-caption text-caption">Féculents &amp; Fruits</button>
+<button class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-caption text-caption">Lipides sains</button>
+</div>
+</div>
+<!-- Quick Item Table Container -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-sm px-space-md">Aliment favori</th>
+<th class="py-space-sm px-space-md">Valeur standard</th>
+<th class="py-space-sm px-space-md">Profil nutritionnel</th>
+<th class="py-space-sm px-space-md w-48">Quantité à logguer</th>
+<th class="py-space-sm px-space-md text-right">Action rapide</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-sm text-body-sm">
+<!-- Item 1 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed/40 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">nutrition</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Banane Cavendish</span>
+<span class="font-caption text-caption text-on-surface-variant">Favori depuis 3 mois • Matin / Snack</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-semibold">90 kcal</span> <span class="text-on-surface-variant font-caption text-caption">/ pièce (100g)</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-caption text-caption font-semibold">23g Glucides</span>
+<span class="text-on-surface-variant font-caption text-caption">Riche en potassium</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<input class="w-20 px-2 py-1 rounded-lg bg-surface-container font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary text-center" id="qty-banane" min="0.5" step="0.5" type="number" value="1"/>
+<span class="font-caption text-caption text-on-surface-variant">pièce(s)</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-sm text-label-sm transition-all shadow-sm" onclick="logItem('Banane Cavendish', 'qty-banane', 'pièce')" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Consigner</span>
+</button>
+</td>
+</tr>
+<!-- Item 2 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">lunch_dining</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Filet de blanc de poulet rôti</span>
+<span class="font-caption text-caption text-on-surface-variant">Base repas midi &amp; soir</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-semibold">120 kcal</span> <span class="text-on-surface-variant font-caption text-caption">/ 100g</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-caption text-caption font-semibold">26g Protéines</span>
+<span class="text-on-surface-variant font-caption text-caption">1.5g Lipides</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<input class="w-20 px-2 py-1 rounded-lg bg-surface-container font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary text-center" id="qty-poulet" min="20" step="10" type="number" value="150"/>
+<span class="font-caption text-caption text-on-surface-variant">grammes</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-sm text-label-sm transition-all shadow-sm" onclick="logItem('Blanc de poulet rôti', 'qty-poulet', 'g')" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Consigner</span>
+</button>
+</td>
+</tr>
+<!-- Item 3 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed/40 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">opacity</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Huile d'olive vierge extra</span>
+<span class="font-caption text-caption text-on-surface-variant">Assaisonnement cru • Qualité premium</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-semibold">120 kcal</span> <span class="text-on-surface-variant font-caption text-caption">/ c. à soupe (14g)</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-caption text-caption font-semibold">14g Lipides purs</span>
+<span class="text-on-surface-variant font-caption text-caption">Acides gras mono-insaturés</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<input class="w-20 px-2 py-1 rounded-lg bg-surface-container font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary text-center" id="qty-huile" min="1" step="1" type="number" value="1"/>
+<span class="font-caption text-caption text-on-surface-variant">c. à soupe</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-sm text-label-sm transition-all shadow-sm" onclick="logItem('Huile d\'olive vierge extra', 'qty-huile', 'c. à soupe')" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Consigner</span>
+</button>
+</td>
+</tr>
+<!-- Item 4 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">local_cafe</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Skyr nature 0%</span>
+<span class="font-caption text-caption text-on-surface-variant">Collation &amp; Dessert hyper-protéiné</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-semibold">57 kcal</span> <span class="text-on-surface-variant font-caption text-caption">/ 100g</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-caption text-caption font-semibold">10g Protéines</span>
+<span class="text-on-surface-variant font-caption text-caption">0% Matières grasses</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<input class="w-20 px-2 py-1 rounded-lg bg-surface-container font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary text-center" id="qty-skyr" min="50" step="10" type="number" value="140"/>
+<span class="font-caption text-caption text-on-surface-variant">grammes</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-sm text-label-sm transition-all shadow-sm" onclick="logItem('Skyr nature 0%', 'qty-skyr', 'g')" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Consigner</span>
+</button>
+</td>
+</tr>
+<!-- Item 5 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed/40 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">bakery_dining</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Pain complet au levain</span>
+<span class="font-caption text-caption text-on-surface-variant">Boulangerie bio • Indice glycémique modéré</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-semibold">75 kcal</span> <span class="text-on-surface-variant font-caption text-caption">/ tranche (30g)</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-caption text-caption font-semibold">14g Glucides lents</span>
+<span class="text-on-surface-variant font-caption text-caption">2.5g Fibres</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<input class="w-20 px-2 py-1 rounded-lg bg-surface-container font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary text-center" id="qty-pain" min="1" step="1" type="number" value="2"/>
+<span class="font-caption text-caption text-on-surface-variant">tranches</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-sm text-label-sm transition-all shadow-sm" onclick="logItem('Pain complet au levain', 'qty-pain', 'tranche(s)')" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Consigner</span>
+</button>
+</td>
+</tr>
+<!-- Item 6 -->
+<tr class="hover:bg-surface-container/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">coffee</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Café noir sans sucre</span>
+<span class="font-caption text-caption text-on-surface-variant">Consommé 3-4x / jour</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-semibold">2 kcal</span> <span class="text-on-surface-variant font-caption text-caption">/ tasse (150ml)</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-caption text-caption font-semibold">0g Macros</span>
+<span class="text-on-surface-variant font-caption text-caption">80mg Caféine</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<input class="w-20 px-2 py-1 rounded-lg bg-surface-container font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary text-center" id="qty-cafe" min="1" step="1" type="number" value="1"/>
+<span class="font-caption text-caption text-on-surface-variant">tasse(s)</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-sm text-label-sm transition-all shadow-sm" onclick="logItem('Café noir sans sucre', 'qty-cafe', 'tasse(s)')" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Consigner</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Coach NutriFit Intelligent Insight Box -->
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-surface-container-high via-surface-container to-surface-container-low p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md relative z-10">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[26px]">lightbulb</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider">Astuce gain de temps • NutriFit Coach</span>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">
+              Vous pouvez scanner le code-barres de vos produits favoris depuis l'application mobile pour les ajouter instantanément à cette liste synchronisée.
+            </p>
+</div>
+</div>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-lowest text-on-surface hover:text-primary font-label-md text-label-md transition-colors shadow-sm shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+<span>Découvrir le scanner mobile</span>
+</button>
+</div>
+<!-- Decorative subtle ambient visual glow inside parent boundaries -->
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-primary/10 blur-2xl pointer-events-none"></div>
+</div>
+</div>
+</div>
+<script>
+  function logMeal(name, mealType) {
+    const toast = document.getElementById('quick-log-toast');
+    const toastText = document.getElementById('toast-text');
+    if (toast && toastText) {
+      toastText.textContent = name + ' consigné dans votre ' + mealType + ' !';
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+  }
+
+  function logItem(name, inputId, unit) {
+    const input = document.getElementById(inputId);
+    const qty = input ? input.value : '1';
+    const toast = document.getElementById('quick-log-toast');
+    const toastText = document.getElementById('toast-text');
+    if (toast && toastText) {
+      toastText.textContent = qty + ' ' + unit + ' de ' + name + ' ajouté(e) au journal !';
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+  }
+</script></main></div></body></html>

@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-tertiary-container": "#523200",
+          "secondary-container": "#57dffe",
+          "primary": "#006c49",
+          "primary-fixed-dim": "#4edea3",
+          "tertiary-fixed": "#ffddb8",
+          "on-primary": "#ffffff",
+          "on-surface-variant": "#3c4a42",
+          "on-error-container": "#93000a",
+          "on-error": "#ffffff",
+          "surface-container-low": "#eff4ff",
+          "on-secondary-fixed-variant": "#004e5c",
+          "tertiary-fixed-dim": "#ffb95f",
+          "surface-container-high": "#dce9ff",
+          "on-tertiary": "#ffffff",
+          "outline-variant": "#bbcabf",
+          "error": "#ba1a1a",
+          "on-background": "#0b1c30",
+          "on-secondary": "#ffffff",
+          "on-surface": "#0b1c30",
+          "surface-variant": "#d3e4fe",
+          "surface-bright": "#f8f9ff",
+          "on-primary-container": "#00422b",
+          "secondary": "#00687a",
+          "on-tertiary-fixed": "#2a1700",
+          "secondary-fixed-dim": "#4cd7f6",
+          "surface-container-lowest": "#ffffff",
+          "on-primary-fixed": "#002113",
+          "inverse-on-surface": "#eaf1ff",
+          "inverse-primary": "#4edea3",
+          "inverse-surface": "#213145",
+          "on-secondary-fixed": "#001f26",
+          "primary-fixed": "#6ffbbe",
+          "surface": "#f8f9ff",
+          "surface-tint": "#006c49",
+          "on-tertiary-fixed-variant": "#653e00",
+          "on-secondary-container": "#006172",
+          "tertiary": "#855300",
+          "outline": "#6c7a71",
+          "background": "#f8f9ff",
+          "error-container": "#ffdad6",
+          "surface-dim": "#cbdbf5",
+          "tertiary-container": "#e29100",
+          "surface-container": "#e5eeff",
+          "primary-container": "#10b981",
+          "secondary-fixed": "#acedff",
+          "surface-container-highest": "#d3e4fe",
+          "on-primary-fixed-variant": "#005236"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "space-xl": "2rem",
+          "margin-tablet": "2rem",
+          "space-md": "1rem",
+          "margin-desktop": "3rem",
+          "margin": "1rem",
+          "space-2xs": "0.25rem",
+          "space-xs": "0.5rem",
+          "gutter-tablet": "1.5rem",
+          "space-sm": "0.75rem",
+          "space-2xl": "3rem",
+          "gutter": "1rem",
+          "gutter-desktop": "2rem"
+        },
+        "fontFamily": {
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "caption": [
+            "Plus Jakarta Sans"
+          ],
+          "display": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "display-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "metric-numeral": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "label-sm": [
+            "0.75rem",
+            {
+              "lineHeight": "1.2",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "1rem",
+            {
+              "lineHeight": "1.5",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "1.125rem",
+            {
+              "lineHeight": "1.6",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ],
+          "caption": [
+            "0.75rem",
+            {
+              "lineHeight": "1.3",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "display": [
+            "3.5rem",
+            {
+              "lineHeight": "1.1",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "800"
+            }
+          ],
+          "body-sm": [
+            "0.875rem",
+            {
+              "lineHeight": "1.45",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg-mobile": [
+            "1.75rem",
+            {
+              "lineHeight": "1.25",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "700"
+            }
+          ],
+          "display-mobile": [
+            "2.5rem",
+            {
+              "lineHeight": "1.15",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "800"
+            }
+          ],
+          "headline-lg": [
+            "2.25rem",
+            {
+              "lineHeight": "1.2",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-md": [
+            "1.5rem",
+            {
+              "lineHeight": "1.3",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "0.875rem",
+            {
+              "lineHeight": "1.25",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "1.25rem",
+            {
+              "lineHeight": "1.35",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "metric-numeral": [
+            "2rem",
+            {
+              "lineHeight": "1",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1"><div class="h-16 px-space-lg flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">bolt</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">NutriFit</span><span class="font-caption text-caption text-primary tracking-wide uppercase font-semibold">Health &amp; Fitness</span></div></div><nav class="flex-1 px-space-sm py-space-md flex flex-col gap-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-sm"><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="tableau-de-bord" href="#">Tableau de bord</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="journal-repas" href="#">Journal repas</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="bibliotheque-alimentaire" href="#">Bibliothèque alimentaire</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="entrainements" href="#">Entraînements</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="hydratation" href="#">Hydratation</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="poids-et-mesures" href="#">Poids &amp; Mesures</a><a class="flex items-center px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="parametres" href="#">Paramètres</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold"><span class="material-symbols-outlined text-[18px]">person</span></div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-tight">Thomas Martin</span><span class="font-caption text-caption text-secondary font-semibold">Membre Pro</span></div></div><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="profil" href="#"><span class="material-symbols-outlined text-[20px]">more_vert</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 w-full px-space-xl flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-2xs text-on-surface-variant font-label-sm text-label-sm"><span class="hover:text-on-surface transition-colors cursor-pointer">NutriFit</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="text-on-surface font-semibold">Nutrition</span></div><div class="flex items-center gap-space-md"><div class="relative w-80"><span class="material-symbols-outlined absolute left-space-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-full pl-9 pr-space-md py-space-xs bg-surface-container-lowest rounded-full font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)]" placeholder="Rechercher des aliments ou recettes..." type="text"/></div><button class="w-9 h-9 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors shadow-[0_1px_2px_rgba(0,0,0,0.03)] relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span></button><button class="flex items-center gap-space-xs px-space-lg py-space-xs rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>+ Ajouter un repas</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full px-space-xl py-space-xl space-y-space-xl">
+<!-- Header & Actions -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="space-y-space-2xs max-w-3xl">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span>NutriFit</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Nutrition</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Bibliothèque alimentaire</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-extrabold">Bibliothèque alimentaire</h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Base de données certifiée de plus de 1 200 aliments bruts et préparés avec analyse complète des macronutriments, micronutriments et indice de satiété.
+      </p>
+</div>
+<!-- Quick action buttons -->
+<div class="flex items-center gap-space-sm self-start lg:self-end shrink-0">
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>Mes favoris &amp; Recettes (18)</span>
+</button>
+<button class="flex items-center gap-space-xs px-5 py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Créer un aliment personnalisé</span>
+</button>
+</div>
+</div>
+<!-- Metric Overview Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-md hover:shadow-md transition-all">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div class="min-w-0">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider block">Aliments certifiés</span>
+<span class="font-metric-numeral text-metric-numeral text-on-surface font-bold">1 240</span>
+<span class="font-body-sm text-body-sm text-primary block truncate">Fiches 100% vérifiées</span>
+</div>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-md hover:shadow-md transition-all">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">favorite</span>
+</div>
+<div class="min-w-0">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider block">Vos favoris rapides</span>
+<span class="font-metric-numeral text-metric-numeral text-on-surface font-bold">18</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block truncate">Aliments récurrents</span>
+</div>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-md hover:shadow-md transition-all">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">calculate</span>
+</div>
+<div class="min-w-0">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider block">Macros par portion</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Instantané</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block truncate">Grammes ajustables</span>
+</div>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-md hover:shadow-md transition-all">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">policy</span>
+</div>
+<div class="min-w-0">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider block">Base scientifique</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">CIQUAL &amp; OFF</span>
+<span class="font-body-sm text-body-sm text-primary block truncate">Audit ANSES &amp; EFSA</span>
+</div>
+</div>
+</div>
+<!-- Search & Filter Controls Panel -->
+<div class="p-space-lg bg-surface-container-lowest rounded-xl shadow-sm space-y-space-md">
+<!-- Main Search bar -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[22px]">search</span>
+<input class="w-full pl-12 pr-28 py-3 bg-surface-container-low rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" placeholder="Rechercher un aliment, ingrédient, marque ou code-barres (ex: avoine, saumon, amandes...)" type="text"/>
+<div class="absolute right-space-md top-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2.5 py-1 bg-surface-container rounded-md text-on-surface-variant font-label-sm text-label-sm">
+<span>⌘</span>
+<span>K</span>
+</div>
+</div>
+<!-- Category Pills horizontal scroll -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1.5">
+<button class="px-space-md py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-space-2xs whitespace-nowrap shadow-sm">
+<span>Tous les aliments</span>
+<span class="bg-primary/30 px-2 py-0.5 rounded-full font-caption text-caption text-on-primary">1 240</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md flex items-center gap-space-2xs whitespace-nowrap">
+<span>Sources de Protéines</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-full font-caption text-caption text-on-surface-variant">310</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md flex items-center gap-space-2xs whitespace-nowrap">
+<span>Féculents &amp; Céréales</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-full font-caption text-caption text-on-surface-variant">245</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md flex items-center gap-space-2xs whitespace-nowrap">
+<span>Légumes &amp; Légumineuses</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-full font-caption text-caption text-on-surface-variant">280</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md flex items-center gap-space-2xs whitespace-nowrap">
+<span>Fruits &amp; Baies</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-full font-caption text-caption text-on-surface-variant">165</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md flex items-center gap-space-2xs whitespace-nowrap">
+<span>Lipides &amp; Oléagineux</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-full font-caption text-caption text-on-surface-variant">110</span>
+</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md flex items-center gap-space-2xs whitespace-nowrap">
+<span>Boissons &amp; Shakes</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-full font-caption text-caption text-on-surface-variant">130</span>
+</button>
+</div>
+<!-- Fine Grain Filter Controls Row -->
+<div class="flex flex-wrap items-center justify-between gap-space-md pt-2">
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Filter: Rich in -->
+<div class="flex items-center gap-space-xs bg-surface-container px-space-md py-1.5 rounded-full font-label-sm text-label-sm text-on-surface">
+<span class="text-on-surface-variant">Riche en :</span>
+<select class="bg-transparent text-primary font-semibold focus:outline-none cursor-pointer">
+<option>Protéines (&gt;20g / 100g)</option>
+<option>Fibres (&gt;6g / 100g)</option>
+<option>Oméga-3 (&gt;1g / 100g)</option>
+<option>Faible en Lipides (&lt;3g)</option>
+</select>
+</div>
+<!-- Filter: Glycemic index -->
+<div class="flex items-center gap-space-xs bg-surface-container px-space-md py-1.5 rounded-full font-label-sm text-label-sm text-on-surface">
+<span class="text-on-surface-variant">Index glycémique :</span>
+<select class="bg-transparent text-on-surface font-semibold focus:outline-none cursor-pointer">
+<option>Tous</option>
+<option>Bas (≤ 55)</option>
+<option>Moyen (56-69)</option>
+<option>Élevé (≥ 70)</option>
+</select>
+</div>
+<!-- Filter: Nutri-score -->
+<div class="flex items-center gap-space-xs bg-surface-container px-space-md py-1.5 rounded-full font-label-sm text-label-sm text-on-surface">
+<span class="text-on-surface-variant">Nutri-Score :</span>
+<select class="bg-transparent text-on-surface font-semibold focus:outline-none cursor-pointer">
+<option>Tous (A-E)</option>
+<option>Nutri-Score A</option>
+<option>Nutri-Score B</option>
+<option>Nutri-Score C</option>
+</select>
+</div>
+<!-- Consumed today checkbox -->
+<label class="flex items-center gap-space-xs cursor-pointer select-none px-space-sm py-1.5">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer accent-primary" type="checkbox"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Consommé aujourd'hui</span>
+</label>
+</div>
+<!-- Sorting Selector -->
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface">
+<span class="text-on-surface-variant">Trier par :</span>
+<div class="bg-surface-container px-space-md py-1.5 rounded-full flex items-center gap-space-2xs cursor-pointer">
+<span class="font-semibold text-on-surface">Popularité / Pertinence</span>
+<span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Cards Grid : 3 columns Desktop -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Card 1: Filet de saumon -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden group">
+<div class="relative h-44 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Fresh raw Atlantic salmon fillet glistening on a dark slate board with fresh dill and lemon slices, cinematic soft lighting with emerald tones and depth of field, high-end culinary photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALISTouDu14DoadLh18jBgbt_vue-1sL1GtSXPC14D-2DbkwEIjgozCNfhPXdtgx7qpzJvsg8ybeueP1i6igyXI2lDzsWEfKy9eh_xGtHt1U7YBzttZv3qtn3x_FCLe2MQFYenVZoJcjvcs0ZdqmA3pPVNNZMh7fRoqXaMQxpe2vGzOm0QvLWWUTNz4wvK0s3pztbBEczEcsraRIL2YFZoHq_yO-zdpaH5kJsVM4ts"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-black/20"></div>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-space-2xs">
+<span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-caption text-caption font-bold shadow-sm">Nutri-Score A</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-caption text-caption font-semibold">Protéines Pures</span>
+</div>
+<button class="absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center text-tertiary-container shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<div class="absolute bottom-space-xs left-space-md">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Poisson &amp; Fruits de mer</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-start justify-between gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">Filet de saumon atlantique</h3>
+<span class="font-caption text-caption text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full shrink-0">Frais / Sauvage</span>
+</div>
+<div class="flex items-baseline gap-space-2xs mt-1">
+<span class="font-headline-md text-headline-md text-on-surface font-extrabold">208</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">kcal / 100g</span>
+<span class="font-caption text-caption text-outline ml-auto">Portion : 150g (312 kcal)</span>
+</div>
+</div>
+<!-- Macros Visual Grid -->
+<div class="grid grid-cols-3 gap-space-2xs bg-surface-container-low p-space-sm rounded-xl text-center">
+<div class="p-1">
+<span class="font-caption text-caption text-secondary font-semibold block">Protéines</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">22.5 g</span>
+<span class="font-caption text-caption text-outline">43%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-tertiary font-semibold block">Glucides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">0.0 g</span>
+<span class="font-caption text-caption text-outline">0%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-on-tertiary-container font-semibold block">Lipides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">13.0 g</span>
+<span class="font-caption text-caption text-outline">57%</span>
+</div>
+</div>
+<!-- Proportion Split Progress bar -->
+<div class="space-y-1">
+<div class="flex justify-between items-center font-caption text-caption text-on-surface-variant">
+<span>Richesse Oméga-3 EPA/DHA</span>
+<span class="text-primary font-semibold">Indice de satiété 4.2 / 5</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container flex overflow-hidden">
+<div class="bg-secondary w-[43%]"></div>
+<div class="bg-on-tertiary-container w-[57%]"></div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-space-xs py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Ajouter au journal</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Flocons d'avoine complets bio -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden group">
+<div class="relative h-44 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Artisanal ceramic bowl filled with raw organic rolled oats surrounded by oat ears and warm morning kitchen lighting, neutral serene atmosphere with organic emerald accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpTZPoRxlfsjFirSHdU4r4l3I4oSlqh9QGv0ZIw_qmK8wpJ6N3XTA28qIqoK1k3lY-35mRGunivuTvodd41mnoOBp71Q8hBsdNDl8WeFCn5j_NvNbZHZYjxTF1dPOm0lEeyNnRTRWOMybLbsrS1ML6PzJyM6wY2CjCRUvjFDe8Z9dGc73aRc3iqmjJfj4QvFcHAAh2CXAudE06BoQeQXgzQ6YchJz4V-7F3xZOvmlw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-black/20"></div>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-space-2xs">
+<span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-caption text-caption font-bold shadow-sm">Nutri-Score A</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-tertiary font-caption text-caption font-semibold">IG Bas 40</span>
+</div>
+<button class="absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center text-outline hover:text-tertiary-container shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">star</span>
+</button>
+<div class="absolute bottom-space-xs left-space-md">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Céréales &amp; Féculents</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-start justify-between gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">Flocons d'avoine complets bio</h3>
+<span class="font-caption text-caption text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full shrink-0">Bio certifié</span>
+</div>
+<div class="flex items-baseline gap-space-2xs mt-1">
+<span class="font-headline-md text-headline-md text-on-surface font-extrabold">368</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">kcal / 100g</span>
+<span class="font-caption text-caption text-outline ml-auto">Bol : 50g (184 kcal)</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-space-2xs bg-surface-container-low p-space-sm rounded-xl text-center">
+<div class="p-1">
+<span class="font-caption text-caption text-secondary font-semibold block">Protéines</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">13.5 g</span>
+<span class="font-caption text-caption text-outline">15%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-tertiary font-semibold block">Glucides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">58.7 g</span>
+<span class="font-caption text-caption text-outline">68%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-on-tertiary-container font-semibold block">Lipides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">7.0 g</span>
+<span class="font-caption text-caption text-outline">17%</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between items-center font-caption text-caption text-on-surface-variant">
+<span>Fibres solubles bêta-glucane (10g)</span>
+<span class="text-primary font-semibold">Satiété durable</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container flex overflow-hidden">
+<div class="bg-secondary w-[15%]"></div>
+<div class="bg-tertiary w-[68%]"></div>
+<div class="bg-on-tertiary-container w-[17%]"></div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-space-xs py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Ajouter au journal</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Œufs entiers plein air -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden group">
+<div class="relative h-44 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Two organic free-range brown eggs with whole cracked shell showing vibrant orange yolk in a minimalist white modern dish, soft natural shadows and crisp clarity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkUhNquENyI6294F6sAFNIZlxMQJpDdXrhpwqANjWqNQKqhDHePTXLbZhLL9AHdbBft1hs2mwCH23GsdF79-3KfDTDD6I1sulmBUSXhmtzZEVjGq1eNiHarxQQMlR-mjkMbvuK_DW4OpUBw0i6FEQ2pzlHiuBvcgWSRadFUQU-XVLByfLKqTej0iHtmcFrhKWeRE_8OLJAbj2Y_ulepa6qoirCTSwzEA_C-jJKsR0T"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-black/20"></div>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-space-2xs">
+<span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-caption text-caption font-bold shadow-sm">Nutri-Score A</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-secondary font-caption text-caption font-semibold">Catégorie 1</span>
+</div>
+<button class="absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center text-outline hover:text-tertiary-container shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">star</span>
+</button>
+<div class="absolute bottom-space-xs left-space-md">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Protéines &amp; Produits frais</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-start justify-between gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">Œufs plein air (Cat. 1)</h3>
+<span class="font-caption text-caption text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full shrink-0">Origine France</span>
+</div>
+<div class="flex items-baseline gap-space-2xs mt-1">
+<span class="font-headline-md text-headline-md text-on-surface font-extrabold">145</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">kcal / 100g</span>
+<span class="font-caption text-caption text-outline ml-auto">2 gros œufs : 110g (160 kcal)</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-space-2xs bg-surface-container-low p-space-sm rounded-xl text-center">
+<div class="p-1">
+<span class="font-caption text-caption text-secondary font-semibold block">Protéines</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">12.8 g</span>
+<span class="font-caption text-caption text-outline">35%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-tertiary font-semibold block">Glucides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">0.7 g</span>
+<span class="font-caption text-caption text-outline">2%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-on-tertiary-container font-semibold block">Lipides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">10.3 g</span>
+<span class="font-caption text-caption text-outline">63%</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between items-center font-caption text-caption text-on-surface-variant">
+<span>Profil aminé complet (Choline &amp; B12)</span>
+<span class="text-primary font-semibold">Biodisponibilité 100%</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container flex overflow-hidden">
+<div class="bg-secondary w-[35%]"></div>
+<div class="bg-tertiary w-[2%]"></div>
+<div class="bg-on-tertiary-container w-[63%]"></div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-space-xs py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Ajouter au journal</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Quinoa blanc des Andes cuit -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden group">
+<div class="relative h-44 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Fluffy cooked white quinoa grains piled in an earth-toned stoneware bowl, garnished with microgreens and herbs, bright clean studio tabletop photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzTVDl7d5vLOVp7xEvx3KDGRq6Wh8uF7L4PVgdRHGDkVZYNGpyi5Ctre8zKCJxJzU1veWId4YfWCGSYzgrd2DAGA8P2SReCqwsqNFhBpBYOEMgMGxp-DZuyAmgkyl8J_8AkTTi2adZ7lHvHCcaBBY7-M5xho48tyjfwgk0pY_39fERCe1mmvmOA5ZdaHLcB5LngEnHz6LSdLwNXKvHpsFl8OD7b7vA-Pqia90fDOK_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-black/20"></div>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-space-2xs">
+<span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-caption text-caption font-bold shadow-sm">Nutri-Score A</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-caption text-caption font-semibold">Sans Gluten</span>
+</div>
+<button class="absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center text-outline hover:text-tertiary-container shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">star</span>
+</button>
+<div class="absolute bottom-space-xs left-space-md">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Graines &amp; Féculents</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-start justify-between gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">Quinoa blanc cuit</h3>
+<span class="font-caption text-caption text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full shrink-0">Andes équitable</span>
+</div>
+<div class="flex items-baseline gap-space-2xs mt-1">
+<span class="font-headline-md text-headline-md text-on-surface font-extrabold">120</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">kcal / 100g</span>
+<span class="font-caption text-caption text-outline ml-auto">Portion : 150g cuit (180 kcal)</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-space-2xs bg-surface-container-low p-space-sm rounded-xl text-center">
+<div class="p-1">
+<span class="font-caption text-caption text-secondary font-semibold block">Protéines</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">4.4 g</span>
+<span class="font-caption text-caption text-outline">15%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-tertiary font-semibold block">Glucides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">21.3 g</span>
+<span class="font-caption text-caption text-outline">71%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-on-tertiary-container font-semibold block">Lipides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">1.9 g</span>
+<span class="font-caption text-caption text-outline">14%</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between items-center font-caption text-caption text-on-surface-variant">
+<span>Riche en Magnésium, Fer &amp; Manganèse</span>
+<span class="text-primary font-semibold">Index IG 53</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container flex overflow-hidden">
+<div class="bg-secondary w-[15%]"></div>
+<div class="bg-tertiary w-[71%]"></div>
+<div class="bg-on-tertiary-container w-[14%]"></div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-space-xs py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Ajouter au journal</span>
+</button>
+</div>
+</div>
+<!-- Card 5: Amandes complètes non grillées -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden group">
+<div class="relative h-44 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Whole raw unroasted natural almonds spilling gracefully from a wooden scoop onto a bright textured surface, crisp macro shot with warm lighting and subtle emerald foliage in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf3ww_VXcAo9odmNSyq8W5o5TQ2XbNMjcHL4oN-FtlSTi4ry1-mQBO9H5uZKXCoNv_y_lnoWhPV0OoJIlpbWnawzqokZ39LhX07rDVArOCNd2WCW_w6z_VY4eqa04Y0_XRdeIHcw7e86JrvLQU_QX3OXXiBE64TisiJMYjtYPjoLaQvfoUgsl5c7owFxH_j5RlvKsu-3sNNVuktrSwEzQbTyqcPMkecsaYWQGp4qWy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-black/20"></div>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-space-2xs">
+<span class="px-2.5 py-1 rounded-full bg-tertiary-container text-on-primary font-caption text-caption font-bold shadow-sm">Nutri-Score B</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-tertiary font-caption text-caption font-semibold">Oméga-9</span>
+</div>
+<button class="absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center text-outline hover:text-tertiary-container shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">star</span>
+</button>
+<div class="absolute bottom-space-xs left-space-md">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Oléagineux &amp; Lipides sains</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-start justify-between gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">Amandes complètes brutes</h3>
+<span class="font-caption text-caption text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full shrink-0">Non grillées</span>
+</div>
+<div class="flex items-baseline gap-space-2xs mt-1">
+<span class="font-headline-md text-headline-md text-on-surface font-extrabold">579</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">kcal / 100g</span>
+<span class="font-caption text-caption text-outline ml-auto">Poignée : 30g (174 kcal)</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-space-2xs bg-surface-container-low p-space-sm rounded-xl text-center">
+<div class="p-1">
+<span class="font-caption text-caption text-secondary font-semibold block">Protéines</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">21.2 g</span>
+<span class="font-caption text-caption text-outline">15%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-tertiary font-semibold block">Glucides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">9.1 g</span>
+<span class="font-caption text-caption text-outline">6%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-on-tertiary-container font-semibold block">Lipides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">49.9 g</span>
+<span class="font-caption text-caption text-outline">79%</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between items-center font-caption text-caption text-on-surface-variant">
+<span>Vitamine E antioxydante &amp; Magnésium</span>
+<span class="text-primary font-semibold">Mono-insaturés</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container flex overflow-hidden">
+<div class="bg-secondary w-[15%]"></div>
+<div class="bg-tertiary w-[6%]"></div>
+<div class="bg-on-tertiary-container w-[79%]"></div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-space-xs py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Ajouter au journal</span>
+</button>
+</div>
+</div>
+<!-- Card 6: Whey Isolat Native 90% -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden group">
+<div class="relative h-44 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Pure white vanilla whey protein powder in a sleek modern scoop resting next to a transparent frosted shaker bottle, clean athletic lifestyle studio atmosphere with sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCr4rGAVXg8MIG4dUdsSL4qyMfSbgL_khfNQKiLziVtXfmC9JV05N9KpnM5_crcaEfKvaYfZMjtOkAFUeXmReWKQktuxQyydrz_-wiM6L2ncse9BzQbEPfhkxMBdvtf1LHjfLuhmz7BgqYoFgN9UTuccl5ydZtomqj161GqkY5uhI_gfnrif0gTV1yB0-z-qKP4BiE7BwBkYfIfxrvUgoBl1OeacUhL5ztXcVYgcsli"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-black/20"></div>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-space-2xs">
+<span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-caption text-caption font-bold shadow-sm">Nutri-Score A</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-secondary font-caption text-caption font-semibold">90% Pureté</span>
+</div>
+<button class="absolute top-space-sm right-space-sm w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center text-outline hover:text-tertiary-container shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">star</span>
+</button>
+<div class="absolute bottom-space-xs left-space-md">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Compléments &amp; Récupération</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-start justify-between gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">Whey Isolat Native 90%</h3>
+<span class="font-caption text-caption text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full shrink-0">Vanille Bourbon</span>
+</div>
+<div class="flex items-baseline gap-space-2xs mt-1">
+<span class="font-headline-md text-headline-md text-on-surface font-extrabold">375</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">kcal / 100g</span>
+<span class="font-caption text-caption text-outline ml-auto">1 doseur : 30g (112 kcal)</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-space-2xs bg-surface-container-low p-space-sm rounded-xl text-center">
+<div class="p-1">
+<span class="font-caption text-caption text-secondary font-semibold block">Protéines</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">88.0 g</span>
+<span class="font-caption text-caption text-outline">94%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-tertiary font-semibold block">Glucides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">1.5 g</span>
+<span class="font-caption text-caption text-outline">2%</span>
+</div>
+<div class="p-1">
+<span class="font-caption text-caption text-on-tertiary-container font-semibold block">Lipides</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">0.8 g</span>
+<span class="font-caption text-caption text-outline">4%</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between items-center font-caption text-caption text-on-surface-variant">
+<span>BCAA 23g / 100g • Faible lactose</span>
+<span class="text-primary font-semibold">Absorption post-effort</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container flex overflow-hidden">
+<div class="bg-secondary w-[94%]"></div>
+<div class="bg-tertiary w-[2%]"></div>
+<div class="bg-on-tertiary-container w-[4%]"></div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-space-xs py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Ajouter au journal</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Educational Banner: Raw vs Cooked + Nutritional Authority -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col md:flex-row items-center justify-between gap-space-lg shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[26px]">tips_and_updates</span>
+</div>
+<div class="space-y-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Bonne pratique NutriFit : Pesage cru vs cuit</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-4xl">
+          La rétention d'eau lors de la cuisson modifie la densité énergétique. Privilégiez systématiquement la pesée des féculents et viandes à l'état brut pour une précision métabolique conforme aux tables CIQUAL et aux repères nutritionnels de l'ANSES et de l'EFSA.
+        </p>
+</div>
+</div>
+<button class="px-space-md py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md shrink-0 shadow-sm transition-colors flex items-center gap-space-xs">
+<span>Consulter le guide de pesée</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Pagination and Items-per-page Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xs pb-space-lg">
+<div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<span>Affichage de 1 à 6 sur 1 240 aliments</span>
+<span class="text-outline">•</span>
+<div class="flex items-center gap-1">
+<span>Éléments par page :</span>
+<select class="bg-surface-container-lowest px-2 py-1 rounded-md text-on-surface font-semibold focus:outline-none shadow-sm cursor-pointer">
+<option>12</option>
+<option>24</option>
+<option>48</option>
+</select>
+</div>
+</div>
+<!-- Pagination Controls -->
+<div class="flex items-center gap-space-2xs">
+<button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm">1</button>
+<button class="w-9 h-9 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors">2</button>
+<button class="w-9 h-9 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors">3</button>
+<span class="px-1 text-outline font-label-md">...</span>
+<button class="w-9 h-9 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors">52</button>
+<button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  // Simple client-side micro-interactions for interactive food cards & keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const searchInput = document.querySelector('input[placeholder*="Rechercher un aliment"]');
+      if (searchInput) {
+        searchInput.focus();
+      }
+    }
+  });
+
+  // Favorite toggle feedback
+  document.querySelectorAll('button:has(.material-symbols-outlined:contains("star"))').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) {
+        const isFilled = icon.style.fontVariationSettings?.includes("'FILL' 1");
+        if (isFilled) {
+          icon.style.fontVariationSettings = "'FILL' 0";
+          icon.classList.remove('text-tertiary-container');
+          icon.classList.add('text-outline');
+        } else {
+          icon.style.fontVariationSettings = "'FILL' 1";
+          icon.classList.remove('text-outline');
+          icon.classList.add('text-tertiary-container');
+        }
+      }
+    });
+  });
+</script></main></div></body></html>

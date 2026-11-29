@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary-fixed-dim": "#4edea3",
+          "secondary": "#00687a",
+          "surface-container": "#e5eeff",
+          "tertiary-fixed-dim": "#ffb95f",
+          "surface-variant": "#d3e4fe",
+          "on-tertiary-container": "#523200",
+          "secondary-container": "#57dffe",
+          "surface-tint": "#006c49",
+          "on-primary-fixed": "#002113",
+          "primary-fixed": "#6ffbbe",
+          "surface-container-highest": "#d3e4fe",
+          "on-primary": "#ffffff",
+          "surface": "#f8f9ff",
+          "on-surface": "#0b1c30",
+          "on-secondary-fixed": "#001f26",
+          "surface-bright": "#f8f9ff",
+          "surface-container-lowest": "#ffffff",
+          "on-primary-container": "#00422b",
+          "on-surface-variant": "#3c4a42",
+          "background": "#f8f9ff",
+          "tertiary-container": "#e29100",
+          "on-secondary-container": "#006172",
+          "error-container": "#ffdad6",
+          "inverse-primary": "#4edea3",
+          "on-error": "#ffffff",
+          "on-background": "#0b1c30",
+          "surface-container-high": "#dce9ff",
+          "tertiary-fixed": "#ffddb8",
+          "on-error-container": "#93000a",
+          "outline": "#6c7a71",
+          "surface-dim": "#cbdbf5",
+          "outline-variant": "#bbcabf",
+          "on-tertiary-fixed": "#2a1700",
+          "tertiary": "#855300",
+          "inverse-surface": "#213145",
+          "secondary-fixed-dim": "#4cd7f6",
+          "on-primary-fixed-variant": "#005236",
+          "inverse-on-surface": "#eaf1ff",
+          "on-tertiary-fixed-variant": "#653e00",
+          "primary": "#006c49",
+          "surface-container-low": "#eff4ff",
+          "on-secondary-fixed-variant": "#004e5c",
+          "on-secondary": "#ffffff",
+          "secondary-fixed": "#acedff",
+          "primary-container": "#10b981",
+          "error": "#ba1a1a",
+          "on-tertiary": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "gutter": "1rem",
+          "gutter-desktop": "2rem",
+          "gutter-tablet": "1.5rem",
+          "space-md": "1rem",
+          "space-2xl": "3rem",
+          "space-xs": "0.5rem",
+          "space-sm": "0.75rem",
+          "margin-tablet": "2rem",
+          "margin": "1rem",
+          "space-lg": "1.5rem",
+          "space-xl": "2rem",
+          "margin-desktop": "3rem",
+          "space-2xs": "0.25rem"
+        },
+        "fontFamily": {
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "metric-numeral": [
+            "Plus Jakarta Sans"
+          ],
+          "display": [
+            "Plus Jakarta Sans"
+          ],
+          "caption": [
+            "Plus Jakarta Sans"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "display-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "body-md": [
+            "1rem",
+            {
+              "lineHeight": "1.5",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "1.125rem",
+            {
+              "lineHeight": "1.6",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ],
+          "metric-numeral": [
+            "2rem",
+            {
+              "lineHeight": "1",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "700"
+            }
+          ],
+          "display": [
+            "3.5rem",
+            {
+              "lineHeight": "1.1",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "800"
+            }
+          ],
+          "caption": [
+            "0.75rem",
+            {
+              "lineHeight": "1.3",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-md": [
+            "0.875rem",
+            {
+              "lineHeight": "1.25",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "1.25rem",
+            {
+              "lineHeight": "1.35",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg-mobile": [
+            "1.75rem",
+            {
+              "lineHeight": "1.25",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-lg": [
+            "2.25rem",
+            {
+              "lineHeight": "1.2",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-sm": [
+            "0.75rem",
+            {
+              "lineHeight": "1.2",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "display-mobile": [
+            "2.5rem",
+            {
+              "lineHeight": "1.15",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "800"
+            }
+          ],
+          "headline-md": [
+            "1.5rem",
+            {
+              "lineHeight": "1.3",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "0.875rem",
+            {
+              "lineHeight": "1.45",
+              "letterSpacing": "0",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1"><div class="h-16 px-space-lg flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">bolt</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">NutriFit</span><span class="font-caption text-caption text-primary tracking-wide uppercase font-semibold">Health &amp; Fitness</span></div></div><nav class="flex-1 px-space-sm py-space-md flex flex-col gap-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="tableau-de-bord" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Tableau de bord</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="journal-repas" href="#"><span class="material-symbols-outlined text-[20px]">restaurant</span><span>Journal repas</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="entrainements" href="#"><span class="material-symbols-outlined text-[20px]">fitness_center</span><span>Entraînements</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="hydratation" href="#"><span class="material-symbols-outlined text-[20px]">water_drop</span><span>Hydratation</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="poids-et-mesures" href="#"><span class="material-symbols-outlined text-[20px]">straighten</span><span>Poids &amp; Mesures</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="parametres" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Paramètres</span></a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold"><span class="material-symbols-outlined text-[18px]">person</span></div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-tight">Thomas Martin</span><span class="font-caption text-caption text-secondary font-semibold">Membre Pro</span></div></div><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="profil" href="#"><span class="material-symbols-outlined text-[20px]">more_vert</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 w-full px-space-xl flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-2xs text-on-surface-variant font-label-sm text-label-sm"><span class="hover:text-on-surface transition-colors cursor-pointer">NutriFit</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="text-on-surface font-semibold">Entraînements</span></div><div class="flex items-center gap-space-md"><div class="relative w-80"><span class="material-symbols-outlined absolute left-space-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-full pl-9 pr-space-md py-space-xs bg-surface-container-lowest rounded-full font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)]" placeholder="Rechercher des entraînements ou exercices..." type="text"/></div><button class="w-9 h-9 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors shadow-[0_1px_2px_rgba(0,0,0,0.03)] relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span></button><button class="flex items-center gap-space-xs px-space-lg py-space-xs rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>+ Nouvelle séance</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="px-space-xl py-space-xl flex flex-col gap-space-xl max-w-7xl mx-auto w-full">
+<!-- Top Header Banner & Stats Overview -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs max-w-2xl">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span class="tracking-wide uppercase text-caption font-bold">Répertoire Officiel NutriFit</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Bibliothèque d'exercices
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Explorez plus de 250 exercices avec instructions d'exécution, groupes musculaires ciblés et matériel requis.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto shrink-0">
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span>Favoris (14)</span>
+</button>
+<button class="flex items-center gap-space-xs px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Proposer un nouvel exercice</span>
+</button>
+</div>
+</div>
+<!-- Quick Stats Cards Row -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">fitness_center</span>
+</div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant">Mouvements indexés</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">254</span>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">accessibility_new</span>
+</div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant">Groupes musculaires</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">7 Zones</span>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant">Fiches validées coach</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">100%</span>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-tertiary-container">
+<span class="material-symbols-outlined text-[22px]">history</span>
+</div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant">Exercices déjà loggués</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">48 PRs</span>
+</div>
+</div>
+</div>
+<!-- Multi-criteria Search & Filters Surface -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<!-- Search Bar -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[22px]">search</span>
+<input class="w-full pl-12 pr-28 py-3.5 bg-surface-container-low rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container transition-all" id="exercise-search" placeholder="Rechercher par nom d'exercice (ex: squat, développé, tractions...)" type="text"/>
+<div class="absolute right-space-md top-1/2 -translate-y-1/2 flex items-center gap-1 px-2 py-1 rounded bg-surface-container text-on-surface-variant font-caption text-caption font-semibold">
+<span class="text-[11px]">⌘</span>
+<span>K</span>
+</div>
+</div>
+<!-- Muscle Groups Chips Filter -->
+<div class="flex flex-col gap-space-2xs">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Groupe musculaire :</span>
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="filter-chip active-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary-container transition-all" type="button">
+            Tous (254)
+          </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button">
+            Pectoraux (34)
+          </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button">
+            Dos (42)
+          </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button">
+            Épaules (28)
+          </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button">
+            Bras / Biceps &amp; Triceps (38)
+          </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button">
+            Jambes &amp; Fessiers (56)
+          </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button">
+            Abdominaux &amp; Core (32)
+          </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button">
+            Cardio &amp; Mobilité (24)
+          </button>
+</div>
+</div>
+<!-- Secondary Filters: Equipment & Difficulty -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-2xs">
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Material Dropdown -->
+<div class="relative">
+<select class="appearance-none pl-3.5 pr-8 py-2 bg-surface-container-low rounded-lg font-label-md text-label-md text-on-surface focus:outline-none focus:bg-surface-container cursor-pointer transition-all">
+<option value="">Matériel : Tout matériel</option>
+<option value="halteres">Haltères</option>
+<option value="barre">Barre olympique</option>
+<option value="poulie">Poulie &amp; Câbles</option>
+<option value="pdc">Poids du corps (PDC)</option>
+<option value="machine">Machine guidée</option>
+<option value="kettlebell">Kettlebell</option>
+<option value="elastique">Bandes élastiques</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+<!-- Difficulty Dropdown -->
+<div class="relative">
+<select class="appearance-none pl-3.5 pr-8 py-2 bg-surface-container-low rounded-lg font-label-md text-label-md text-on-surface focus:outline-none focus:bg-surface-container cursor-pointer transition-all">
+<option value="">Difficulté : Tous</option>
+<option value="debutant">Débutant</option>
+<option value="intermediaire">Intermédiaire</option>
+<option value="avance">Avancé</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+<!-- Toggle personal PRs -->
+<label class="flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-lg hover:bg-surface-container-low transition-colors">
+<input class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mes records enregistrés</span>
+</label>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span>Trié par :</span>
+<button class="text-on-surface font-semibold flex items-center gap-1 hover:text-primary transition-colors" type="button">
+<span>Popularité</span>
+<span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Active Filter Feedback & Exercise Grid -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">
+          Affichage de <span class="font-bold text-on-surface">8</span> exercices sur 254
+        </span>
+<button class="text-caption font-semibold text-primary hover:underline" type="button">
+          Réinitialiser tous les filtres
+        </button>
+</div>
+<!-- 3-Column Exercise Card Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Card 1: Développé couché aux haltères -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold">Pectoraux</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Triceps / Épaules</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<!-- Visual Preview: Anatomical silhouette SVG -->
+<div class="relative w-full h-36 bg-surface-container-low rounded-lg flex items-center justify-center p-3 overflow-hidden">
+<svg class="h-28 w-auto text-outline-variant" fill="none" viewbox="0 0 100 120">
+<!-- Head -->
+<circle class="stroke-current" cx="50" cy="15" r="9" stroke-width="2.5"></circle>
+<!-- Torso outline -->
+<path class="stroke-current" d="M35 30 H65 L60 80 H40 Z" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Highlighted Chest Target -->
+<path class="opacity-90 animate-pulse" d="M38 34 Q50 38 62 34 L59 52 Q50 56 41 52 Z" fill="#10b981"></path>
+<!-- Arms / Shoulders -->
+<path class="stroke-current" d="M35 30 L22 55 L16 80" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M65 30 L78 55 L84 80" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Legs -->
+<path class="stroke-current" d="M43 80 L40 115" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M57 80 L60 115" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="absolute bottom-2 right-2 flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded text-caption font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Intermédiaire</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                Développé couché aux haltères
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">exercise</span>
+<span>Paire d'haltères + Banc plat</span>
+</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md border-t-0 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-caption text-on-surface-variant">
+<span>Dernier record</span>
+<span class="font-bold text-primary">8 × 28 kg</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<button class="py-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center" onclick="openDetailDrawer('Développé couché aux haltères', 'Pectoraux', 'Haltères + Banc', 'Intermédiaire', '8 x 28 kg le 24 Octobre (Record personnel)')" type="button">
+                Voir fiche
+              </button>
+<button class="py-2 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors text-center flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Ajouter</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Développé militaire barre (Overhead Press) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Épaules (Deltoïdes)</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Triceps / Core</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<!-- Anatomical visual: Shoulders highlight -->
+<div class="relative w-full h-36 bg-surface-container-low rounded-lg flex items-center justify-center p-3 overflow-hidden">
+<svg class="h-28 w-auto text-outline-variant" fill="none" viewbox="0 0 100 120">
+<circle class="stroke-current" cx="50" cy="15" r="9" stroke-width="2.5"></circle>
+<path class="stroke-current" d="M35 30 H65 L60 80 H40 Z" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Shoulders highlight -->
+<circle cx="31" cy="33" fill="#00687a" r="6"></circle>
+<circle cx="69" cy="33" fill="#00687a" r="6"></circle>
+<path class="stroke-current" d="M35 30 L20 18 L16 8" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M65 30 L80 18 L84 8" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M43 80 L40 115" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M57 80 L60 115" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="absolute bottom-2 right-2 flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded text-caption font-semibold text-error">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Avancé</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                Développé militaire barre (OHP)
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">exercise</span>
+<span>Barre olympique &amp; Rack</span>
+</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-caption text-on-surface-variant">
+<span>Dernier record</span>
+<span class="font-bold text-on-surface">5 × 52.5 kg</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<button class="py-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center" onclick="openDetailDrawer('Développé militaire barre (OHP)', 'Épaules (Deltoïdes)', 'Barre olympique', 'Avancé', '5 x 52.5 kg le 18 Octobre')" type="button">
+                Voir fiche
+              </button>
+<button class="py-2 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors text-center flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Ajouter</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Élévations latérales à la poulie -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Épaules (Latéral)</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Isolation</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="relative w-full h-36 bg-surface-container-low rounded-lg flex items-center justify-center p-3 overflow-hidden">
+<svg class="h-28 w-auto text-outline-variant" fill="none" viewbox="0 0 100 120">
+<circle class="stroke-current" cx="50" cy="15" r="9" stroke-width="2.5"></circle>
+<path class="stroke-current" d="M35 30 H65 L60 80 H40 Z" stroke-linejoin="round" stroke-width="2.5"></path>
+<circle cx="69" cy="33" fill="#00687a" r="6"></circle>
+<path class="stroke-current" d="M35 30 L25 55 L20 75" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M65 30 L85 45 L92 50" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M43 80 L40 115" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M57 80 L60 115" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="absolute bottom-2 right-2 flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded text-caption font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Débutant</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                Élévations latérales à la poulie
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">exercise</span>
+<span>Poulie vis-à-vis basse</span>
+</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-caption text-on-surface-variant">
+<span>Dernier record</span>
+<span class="font-bold text-on-surface">15 × 7.5 kg</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<button class="py-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center" onclick="openDetailDrawer('Élévations latérales à la poulie', 'Épaules (Deltoïde latéral)', 'Poulie basse', 'Débutant/Intermédiaire', '15 x 7.5 kg')" type="button">
+                Voir fiche
+              </button>
+<button class="py-2 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors text-center flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Ajouter</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Dips au poids du corps -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold">Pectoraux &amp; Triceps</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Polyarticulaire</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="relative w-full h-36 bg-surface-container-low rounded-lg flex items-center justify-center p-3 overflow-hidden">
+<svg class="h-28 w-auto text-outline-variant" fill="none" viewbox="0 0 100 120">
+<circle class="stroke-current" cx="50" cy="15" r="9" stroke-width="2.5"></circle>
+<path class="stroke-current" d="M35 30 H65 L60 75 H40 Z" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M38 34 Q50 38 62 34 L59 48 Q50 52 41 48 Z" fill="#10b981"></path>
+<path class="stroke-current" d="M35 30 L22 45 L20 65" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M65 30 L78 45 L80 65" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M43 75 L45 105" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M57 75 L55 105" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="absolute bottom-2 right-2 flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded text-caption font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Intermédiaire</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                Dips au poids du corps
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">exercise</span>
+<span>Barres parallèles / PDC</span>
+</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-caption text-on-surface-variant">
+<span>Dernier record</span>
+<span class="font-bold text-on-surface">12 reps (+10 kg)</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<button class="py-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center" onclick="openDetailDrawer('Dips au poids du corps', 'Pectoraux &amp; Triceps', 'Barres parallèles', 'Intermédiaire', '12 reps (+10 kg)')" type="button">
+                Voir fiche
+              </button>
+<button class="py-2 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors text-center flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Ajouter</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5: Squat arrière à la barre (Back Squat) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed-dim text-on-tertiary-container font-label-sm text-label-sm font-semibold">Quadriceps &amp; Fessiers</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Force / Base</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<!-- Anatomical visual: Quads highlight -->
+<div class="relative w-full h-36 bg-surface-container-low rounded-lg flex items-center justify-center p-3 overflow-hidden">
+<svg class="h-28 w-auto text-outline-variant" fill="none" viewbox="0 0 100 120">
+<circle class="stroke-current" cx="50" cy="15" r="9" stroke-width="2.5"></circle>
+<path class="stroke-current" d="M35 30 H65 L60 75 H40 Z" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Quads highlighted -->
+<rect fill="#e29100" height="24" rx="4" width="10" x="37" y="78"></rect>
+<rect fill="#e29100" height="24" rx="4" width="10" x="53" y="78"></rect>
+<path class="stroke-current" d="M35 30 L22 55 L20 75" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M65 30 L78 55 L80 75" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M42 102 L40 118" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M58 102 L60 118" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="absolute bottom-2 right-2 flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded text-caption font-semibold text-error">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Avancé</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                Squat arrière à la barre (Back Squat)
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">exercise</span>
+<span>Barre olympique &amp; Rack à squat</span>
+</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-caption text-on-surface-variant">
+<span>Dernier record</span>
+<span class="font-bold text-on-surface">5 × 110 kg</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<button class="py-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center" onclick="openDetailDrawer('Squat arrière à la barre (Back Squat)', 'Quadriceps &amp; Fessiers', 'Barre &amp; Rack', 'Avancé', '5 x 110 kg')" type="button">
+                Voir fiche
+              </button>
+<button class="py-2 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors text-center flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Ajouter</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 6: Soulevé de terre roumain (RDL) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed-dim text-on-tertiary-container font-label-sm text-label-sm font-semibold">Ischios &amp; Fessiers</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Chaîne postérieure</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="relative w-full h-36 bg-surface-container-low rounded-lg flex items-center justify-center p-3 overflow-hidden">
+<svg class="h-28 w-auto text-outline-variant" fill="none" viewbox="0 0 100 120">
+<circle class="stroke-current" cx="50" cy="15" r="9" stroke-width="2.5"></circle>
+<path class="stroke-current" d="M35 30 H65 L60 75 H40 Z" stroke-linejoin="round" stroke-width="2.5"></path>
+<rect fill="#e29100" height="22" rx="3" width="8" x="38" y="80"></rect>
+<rect fill="#e29100" height="22" rx="3" width="8" x="54" y="80"></rect>
+<path class="stroke-current" d="M35 30 L30 65 L28 85" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M65 30 L70 65 L72 85" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M42 102 L40 118" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M58 102 L60 118" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="absolute bottom-2 right-2 flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded text-caption font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Intermédiaire</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                Soulevé de terre roumain (RDL)
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">exercise</span>
+<span>Barre olympique ou haltères</span>
+</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-caption text-on-surface-variant">
+<span>Dernier record</span>
+<span class="font-bold text-on-surface">10 × 80 kg</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<button class="py-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center" onclick="openDetailDrawer('Soulevé de terre roumain (RDL)', 'Ischios &amp; Fessiers', 'Barre ou haltères', 'Intermédiaire', '10 x 80 kg')" type="button">
+                Voir fiche
+              </button>
+<button class="py-2 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors text-center flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Ajouter</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 7: Tractions en pronation (Pull-ups) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">Grand dorsal &amp; Biceps</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Tirage vertical</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="relative w-full h-36 bg-surface-container-low rounded-lg flex items-center justify-center p-3 overflow-hidden">
+<svg class="h-28 w-auto text-outline-variant" fill="none" viewbox="0 0 100 120">
+<circle class="stroke-current" cx="50" cy="15" r="9" stroke-width="2.5"></circle>
+<path class="stroke-current" d="M35 30 H65 L60 75 H40 Z" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Lats highlight -->
+<path d="M35 32 L39 60 L45 60 L42 32 Z" fill="#006c49"></path>
+<path d="M65 32 L61 60 L55 60 L58 32 Z" fill="#006c49"></path>
+<path class="stroke-current" d="M35 30 L20 18 L15 6" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M65 30 L80 18 L85 6" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M43 75 L45 105" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M57 75 L55 105" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="absolute bottom-2 right-2 flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded text-caption font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Intermédiaire</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                Tractions en pronation (Pull-ups)
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">exercise</span>
+<span>Barre de traction fixe</span>
+</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-caption text-on-surface-variant">
+<span>Dernier record</span>
+<span class="font-bold text-on-surface">10 reps strictes</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<button class="py-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center" onclick="openDetailDrawer('Tractions en pronation (Pull-ups)', 'Grand dorsal &amp; Biceps', 'Barre de traction', 'Intermédiaire', '10 reps strictes')" type="button">
+                Voir fiche
+              </button>
+<button class="py-2 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors text-center flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Ajouter</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 8: Fentes marchées avec haltères -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed-dim text-on-tertiary-container font-label-sm text-label-sm font-semibold">Fessiers &amp; Quads</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Unilatéral</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="relative w-full h-36 bg-surface-container-low rounded-lg flex items-center justify-center p-3 overflow-hidden">
+<svg class="h-28 w-auto text-outline-variant" fill="none" viewbox="0 0 100 120">
+<circle class="stroke-current" cx="50" cy="15" r="9" stroke-width="2.5"></circle>
+<path class="stroke-current" d="M35 30 H65 L60 75 H40 Z" stroke-linejoin="round" stroke-width="2.5"></path>
+<rect fill="#e29100" height="22" rx="3" width="9" x="52" y="78"></rect>
+<path class="stroke-current" d="M35 30 L25 55 L20 75" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M65 30 L75 55 L80 75" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M43 75 L30 100 L25 115" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="stroke-current" d="M57 75 L68 95 L75 115" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="absolute bottom-2 right-2 flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded text-caption font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Intermédiaire</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                Fentes marchées avec haltères
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">exercise</span>
+<span>Paire d'haltères</span>
+</p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-caption text-on-surface-variant">
+<span>Dernier record</span>
+<span class="font-bold text-on-surface">20 pas × 16 kg</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<button class="py-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center" onclick="openDetailDrawer('Fentes marchées avec haltères', 'Fessiers &amp; Quads', 'Haltères', 'Intermédiaire', '20 pas x 16 kg')" type="button">
+                Voir fiche
+              </button>
+<button class="py-2 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors text-center flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Ajouter</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Educational & Execution Quality Section -->
+<div class="bg-surface-container-low rounded-xl p-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg shadow-sm">
+<div class="flex items-center gap-space-md max-w-xl">
+<div class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
+<span class="material-symbols-outlined text-[28px]">sports_score</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Standard biomécanique NutriFit</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Chaque fiche détaille l'axe de rotation, la trajectoire idéale et les leviers articulaires pour maximiser l'hypertrophie tout en préservant votre intégrité articulaire.
+          </p>
+</div>
+</div>
+<button class="px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors shadow-sm shrink-0" type="button">
+        Consulter le guide anatomique complet
+      </button>
+</div>
+</div>
+<!-- Detail Drawer Modal (Fiche anatomique & Exécution) -->
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-sm z-50 hidden transition-opacity" id="exercise-drawer-backdrop">
+<div class="fixed right-0 top-0 bottom-0 w-full max-w-xl bg-surface-container-lowest shadow-2xl p-space-xl flex flex-col justify-between overflow-y-auto transform translate-x-full transition-transform duration-300" id="exercise-drawer">
+<div class="flex flex-col gap-space-lg">
+<!-- Drawer Header -->
+<div class="flex items-start justify-between pb-space-xs">
+<div class="flex flex-col gap-1">
+<span class="self-start px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold" id="drawer-muscle-badge">
+              Pectoraux
+            </span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight" id="drawer-title">
+              Développé couché aux haltères
+            </h2>
+<div class="flex items-center gap-space-sm font-caption text-caption text-on-surface-variant">
+<span class="flex items-center gap-1" id="drawer-equipment">
+<span class="material-symbols-outlined text-[16px]">fitness_center</span>
+<span>Paire d'haltères + Banc plat</span>
+</span>
+<span>•</span>
+<span class="font-semibold text-secondary" id="drawer-level">Intermédiaire</span>
+</div>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors" onclick="closeDetailDrawer()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Personal PR Highlight Pod -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">military_tech</span>
+</div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant">Historique personnel</span>
+<span class="font-label-md text-label-md text-on-surface font-bold" id="drawer-pr">Dernière charge : 8 x 28 kg le 24 Octobre (Record personnel)</span>
+</div>
+</div>
+<button class="text-primary hover:underline font-label-sm text-label-sm" type="button">
+            Voir progression
+          </button>
+</div>
+<!-- Visual Anatomy & Primary Targets -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Groupes musculaires ciblés</span>
+<div class="grid grid-cols-3 gap-space-sm">
+<div class="p-space-sm bg-surface-container-low rounded-lg text-center">
+<span class="font-caption text-caption text-on-surface-variant block">Moteur principal</span>
+<span class="font-label-md text-label-md text-primary font-bold">Grand Pectoral</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg text-center">
+<span class="font-caption text-caption text-on-surface-variant block">Synergiste</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Triceps Brachial</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg text-center">
+<span class="font-caption text-caption text-on-surface-variant block">Stabilisateur</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Deltoïde Antérieur</span>
+</div>
+</div>
+</div>
+<!-- 3-Step Execution Breakdown -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Protocole d'exécution en 3 phases</span>
+<div class="space-y-space-sm">
+<div class="flex gap-space-sm items-start p-space-sm rounded-lg bg-surface-container-low/60">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-caption shrink-0">1</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Position initiale &amp; Rétraction</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Allongez-vous avec les omoplates resserrées et plaquées au banc. Pieds ancrés au sol, haltères au-dessus de la poitrine, coudes à ~45-60° du tronc.
+                </p>
+</div>
+</div>
+<div class="flex gap-space-sm items-start p-space-sm rounded-lg bg-surface-container-low/60">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-caption shrink-0">2</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Phase excentrique contrôlée (2 à 3 sec)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Descendez lentement les haltères en contrôlant l'ouverture jusqu'à sentir un étirement profond du muscle pectoral, sans forcer l'épaule en hyper-extension.
+                </p>
+</div>
+</div>
+<div class="flex gap-space-sm items-start p-space-sm rounded-lg bg-surface-container-low/60">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed text-on-tertiary-container flex items-center justify-center font-bold text-caption shrink-0">3</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Phase concentrique dynamique</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Poussez en expirant tout en rapprochant légèrement les haltères en haut du mouvement, sans verrouiller brutalement les coudes.
+                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Common Mistakes Warning -->
+<div class="p-space-md rounded-xl bg-error-container/40 flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-error text-[22px] shrink-0 mt-0.5">warning</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Erreurs courantes à éviter</span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant list-disc list-inside space-y-1 mt-1">
+<li>Cambrer excessivement le bas du dos pour tricher sur la fin de série.</li>
+<li>Ouvrir les coudes à 90° (risque de pincement acromio-claviculaire).</li>
+<li>Faire rebondir les haltères l'un contre l'autre au sommet.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Drawer Bottom Actions -->
+<div class="pt-space-lg border-t-0 flex items-center gap-space-sm">
+<button class="flex-1 py-3 px-4 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center" onclick="closeDetailDrawer()" type="button">
+          Fermer
+        </button>
+<button class="flex-1 py-3 px-4 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors text-center flex items-center justify-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add_task</span>
+<span>Ajouter à la séance</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+    function openDetailDrawer(title, muscle, equipment, level, pr) {
+      const backdrop = document.getElementById('exercise-drawer-backdrop');
+      const drawer = document.getElementById('exercise-drawer');
+      
+      document.getElementById('drawer-title').innerText = title;
+      document.getElementById('drawer-muscle-badge').innerText = muscle;
+      document.getElementById('drawer-equipment').innerHTML = '<span class="material-symbols-outlined text-[16px]">fitness_center</span><span>' + equipment + '</span>';
+      document.getElementById('drawer-level').innerText = level;
+      document.getElementById('drawer-pr').innerText = pr;
+
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        drawer.classList.remove('translate-x-full');
+      }, 10);
+    }
+
+    function closeDetailDrawer() {
+      const backdrop = document.getElementById('exercise-drawer-backdrop');
+      const drawer = document.getElementById('exercise-drawer');
+
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    // Keyboard shortcut Cmd/Ctrl + K to focus search
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        const searchInput = document.getElementById('exercise-search');
+        if (searchInput) searchInput.focus();
+      }
+      if (e.key === 'Escape') {
+        closeDetailDrawer();
+      }
+    });
+
+    // Close drawer when clicking backdrop
+    document.getElementById('exercise-drawer-backdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'exercise-drawer-backdrop') {
+        closeDetailDrawer();
+      }
+    });
+
+    // Filter Chips interactive toggle
+    document.querySelectorAll('.filter-chip').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-container');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        button.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        button.classList.add('bg-primary-container', 'text-on-primary-container');
+      });
+    });
+  </script>
+</div></main></div></body></html>
