@@ -1,19 +1,13 @@
-import { Target } from 'lucide-react';
-import { PlaceholderPage } from '@/components/features/PlaceholderPage';
+import { getPrisma } from '@/lib/db/prisma';
+import { requirePageUser } from '@/lib/auth/current-user';
+import { createGoalsService } from '@/lib/services/goals-service';
+import { GoalsClient } from '@/components/features/goals/GoalsClient';
 
-export default function GoalsPage() {
-  return (
-    <PlaceholderPage
-      title="Objectifs & Cibles"
-      subtitle="Configuration des cibles caloriques, macronutriments, hydratation et poids."
-      sprintLabel="Sprints 4 & 6"
-      icon={<Target className="h-6 w-6" />}
-      plannedFeatures={[
-        'Objectifs caloriques et macros (protéines, glucides, lipides) par utilisateur',
-        'Objectif quotidien d’hydratation',
-        'Objectif de poids et fréquence d’entraînement',
-        'Persistance Prisma liée au profil utilisateur',
-      ]}
-    />
-  );
+export const dynamic = 'force-dynamic';
+
+export default async function GoalsPage() {
+  const { id: userId } = await requirePageUser();
+  const goals = await createGoalsService(getPrisma(), userId).getGoals();
+
+  return <GoalsClient initialGoals={goals} />;
 }

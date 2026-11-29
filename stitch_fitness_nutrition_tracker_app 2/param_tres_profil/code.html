@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Plus Jakarta Sans',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary": "#ffffff", "primary-fixed-dim": "#4edea3", "on-secondary-fixed-variant": "#004e5c", "outline-variant": "#bbcabf", "error": "#ba1a1a", "secondary-container": "#57dffe", "on-tertiary-fixed-variant": "#653e00", "tertiary-fixed-dim": "#ffb95f", "primary-container": "#10b981", "secondary-fixed-dim": "#4cd7f6", "error-container": "#ffdad6", "on-secondary-container": "#006172", "outline": "#6c7a71", "on-tertiary": "#ffffff", "on-primary-container": "#00422b", "on-surface-variant": "#3c4a42", "surface-container-high": "#dce9ff", "on-background": "#0b1c30", "on-primary-fixed-variant": "#005236", "inverse-surface": "#213145", "surface-variant": "#d3e4fe", "secondary": "#00687a", "surface-bright": "#f8f9ff", "on-surface": "#0b1c30", "surface-tint": "#006c49", "primary": "#006c49", "background": "#f8f9ff", "surface-container-highest": "#d3e4fe", "on-error": "#ffffff", "surface-container": "#e5eeff", "on-secondary-fixed": "#001f26", "tertiary-fixed": "#ffddb8", "on-tertiary-container": "#523200", "inverse-on-surface": "#eaf1ff", "on-secondary": "#ffffff", "surface": "#f8f9ff", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#002113", "on-error-container": "#93000a", "inverse-primary": "#4edea3", "primary-fixed": "#6ffbbe", "on-tertiary-fixed": "#2a1700", "tertiary-container": "#e29100", "surface-dim": "#cbdbf5", "tertiary": "#855300", "secondary-fixed": "#acedff", "surface-container-low": "#eff4ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-2xs": "0.25rem", "space-md": "1rem", "gutter": "1rem", "margin": "1rem", "space-xl": "2rem", "space-sm": "0.75rem", "gutter-tablet": "1.5rem", "space-2xl": "3rem", "space-xs": "0.5rem", "space-lg": "1.5rem", "margin-tablet": "2rem", "gutter-desktop": "2rem", "margin-desktop": "3rem" }, "fontFamily": { "label-sm": ["Plus Jakarta Sans"], "metric-numeral": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "caption": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "display-mobile": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"] }, "fontSize": { "label-sm": ["0.75rem", {"lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "600"}], "metric-numeral": ["2rem", {"lineHeight": "1", "letterSpacing": "-0.03em", "fontWeight": "700"}], "body-md": ["1rem", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}], "headline-md": ["1.5rem", {"lineHeight": "1.3", "letterSpacing": "-0.015em", "fontWeight": "600"}], "body-lg": ["1.125rem", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}], "label-md": ["0.875rem", {"lineHeight": "1.25", "letterSpacing": "0.01em", "fontWeight": "600"}], "headline-lg": ["2.25rem", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}], "display": ["3.5rem", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-sm": ["1.25rem", {"lineHeight": "1.35", "letterSpacing": "-0.01em", "fontWeight": "600"}], "caption": ["0.75rem", {"lineHeight": "1.3", "letterSpacing": "0.02em", "fontWeight": "500"}], "body-sm": ["0.875rem", {"lineHeight": "1.45", "letterSpacing": "0", "fontWeight": "400"}], "display-mobile": ["2.5rem", {"lineHeight": "1.15", "letterSpacing": "-0.025em", "fontWeight": "800"}], "headline-lg-mobile": ["1.75rem", {"lineHeight": "1.25", "letterSpacing": "-0.015em", "fontWeight": "700"}] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs min-w-0"><img alt="NutriFit Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrCCR7PrcSF6EUOk9beCO7fttcF41SzQNtEAvWPlUpkayiBx67DJpTo0qwh9r5rzZ7WFQJQo4vGIVwvcyCYw-mzqklOuETZmDHtpKtUIqEYurahTtY7kKbmgNlZa0QRt--RhKhknFazgWMJ93oqgBoTxcm5i4DQoKOet7lrg2o02sRnNSq22NNvjTyv4-IEslYnWxwoFjAqXvT5GnuMRDXCHWkN5GdshLYZ_CrJipF2N"/><div class="flex flex-col min-w-0"><span class="text-label-sm font-label-sm uppercase tracking-wider text-primary truncate leading-tight">NutriFit</span><span class="text-headline-sm font-headline-sm text-on-surface truncate leading-tight">Profil Et Paramètres</span></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><a aria-label="Profil et Paramètres" class="w-11 h-11 flex items-center justify-center rounded-full focus:outline-none ring-2 ring-transparent hover:ring-primary/20 transition-all" data-path="profil-et-parametres" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHp4pdfp45bPzu3IghaMEOhXzK5-odJiWu9nvM_y7rxaax-2iLkuR4BV794zeSFGO4AYUbAerRwmY-IhRQQiFENsDU7Nj7LK24IWOZ9rJQabl9sss0KMRjK-URTOZBpRzKt2kdP4KeD0JbExen4iRM3L8KbVHBqzOCuv1VLOP5rZLIL_lb4z15qaKBBHfoRYT8YB69mSgefQicYB0ERayleOd-6kWE9zXWlRqocYct"/></a></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-margin pb-space-2xl space-y-space-lg">
+<!-- CARTE PROFIL & SYNTHÈSE BIOMÉTRIQUE -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="relative">
+<img class="w-20 h-20 rounded-full object-cover shadow-sm" data-alt="Portrait chaleureux et lumineux d'un homme athlétique trentenaire souriant, éclairage doux naturel, ambiance bien-être et santé avec fond épuré vert émeraude et blanc." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt-gQRIUqyWFxDtCz_0a-rhmeBXiorSxlPliksYy8kylbkxlAEf8L1BircQ_TdF0eeBodyMlI-el58VjOQsmE-fYehK3uK3ePS8FFnOMqosh6KVADVh-SHt3iV1EbXu4aqrENHSYSyecQeUxEFCzGgkYz7rpJFPV1i2F_qvbGhHxXw2w2gzK5mLNO29N1DS5JCxmbqOaJZVn1kHzN2pSrnz7kCowa2N3OlwGXHLImn"/>
+<button aria-label="Changer la photo de profil" class="absolute bottom-0 right-0 w-7 h-7 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[16px]">photo_camera</span>
+</button>
+</div>
+<div class="flex flex-col items-end">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-fixed text-on-primary-fixed rounded-full text-label-sm font-label-sm shadow-xs">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+          Membre Pro Vitality
+        </span>
+<span class="text-caption font-caption text-outline mt-1.5">Renouvellement le 14 Nov</span>
+</div>
+</div>
+<div class="mb-space-md">
+<h2 class="text-headline-md font-headline-md text-on-surface">Thomas Martin</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-1.5 mt-0.5">
+<span>32 ans</span>
+<span>•</span>
+<span class="inline-flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[15px]">location_on</span>
+          Paris, France
+        </span>
+</p>
+</div>
+<!-- Puce Métrique Corporelle Tonal -->
+<div class="grid grid-cols-3 gap-space-xs p-space-sm bg-surface-container-low rounded-lg mb-space-md">
+<div class="flex flex-col items-center justify-center py-1">
+<span class="text-caption font-caption text-on-surface-variant">Taille</span>
+<span class="text-body-md font-body-md font-bold text-on-surface mt-0.5">182 <span class="text-caption font-caption text-outline">cm</span></span>
+</div>
+<div class="flex flex-col items-center justify-center py-1 bg-surface-container-lowest rounded-md shadow-xs">
+<span class="text-caption font-caption text-on-surface-variant">Poids</span>
+<span class="text-body-md font-body-md font-bold text-primary mt-0.5">74,2 <span class="text-caption font-caption text-outline">kg</span></span>
+</div>
+<div class="flex flex-col items-center justify-center py-1">
+<span class="text-caption font-caption text-on-surface-variant">IMC</span>
+<span class="text-body-md font-body-md font-bold text-on-surface mt-0.5">22,4</span>
+<span class="text-[10px] font-caption text-primary leading-tight">Forme idéale</span>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-surface-container hover:bg-surface-container-high text-on-surface text-label-md font-label-md rounded-full transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+      Modifier mes informations personnelles
+    </button>
+</section>
+<!-- OBJECTIFS NUTRITIONNELS & SANTÉ -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">track_changes</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Objectifs Actifs</h3>
+<p class="text-caption font-caption text-on-surface-variant">Ajustement automatique basé sur l'effort</p>
+</div>
+</div>
+<span class="px-2.5 py-1 bg-secondary-fixed text-on-secondary-fixed-variant rounded-full text-caption font-caption font-semibold">
+        Recomposition
+      </span>
+</div>
+<!-- Calories Card -->
+<div class="p-space-md bg-surface-container-low rounded-lg space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Apport Quotidien Cible</span>
+<span class="text-headline-sm font-headline-sm text-primary">2 200 <span class="text-caption font-caption font-normal text-on-surface-variant">kcal</span></span>
+</div>
+<!-- Slider Visuel Tactile -->
+<div class="relative w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 bg-primary rounded-full" style="width: 72%;"></div>
+</div>
+<div class="flex justify-between items-center text-caption font-caption text-outline pt-1">
+<span>Basal: 1 780 kcal</span>
+<button class="text-primary font-label-sm text-label-sm inline-flex items-center gap-0.5 hover:underline" type="button">
+          Ajuster <span class="material-symbols-outlined text-[14px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Répartition des Macros -->
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface">Répartition Macro</span>
+<span class="text-caption font-caption text-outline">100% calibré</span>
+</div>
+<!-- Split Pill Bar -->
+<div class="flex h-3 w-full rounded-full overflow-hidden p-0.5 bg-surface-container-low gap-1">
+<div class="bg-primary rounded-full" style="width: 25%;" title="Protéines"></div>
+<div class="bg-tertiary-container rounded-full" style="width: 45%;" title="Glucides"></div>
+<div class="bg-secondary rounded-full" style="width: 30%;" title="Lipides"></div>
+</div>
+<div class="grid grid-cols-3 gap-space-2xs pt-1">
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+<span class="text-caption font-caption text-on-surface-variant">Protéines</span>
+</div>
+<span class="text-body-sm font-body-sm font-semibold text-on-surface">140g <span class="text-caption font-caption text-outline">(25%)</span></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary-container inline-block"></span>
+<span class="text-caption font-caption text-on-surface-variant">Glucides</span>
+</div>
+<span class="text-body-sm font-body-sm font-semibold text-on-surface">240g <span class="text-caption font-caption text-outline">(45%)</span></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+<span class="text-caption font-caption text-on-surface-variant">Lipides</span>
+</div>
+<span class="text-body-sm font-body-sm font-semibold text-on-surface">65g <span class="text-caption font-caption text-outline">(30%)</span></span>
+</div>
+</div>
+</div>
+<!-- Hydratation Cible -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div>
+<span class="text-body-sm font-body-sm font-medium text-on-surface">Cible d'Hydratation</span>
+<p class="text-caption font-caption text-on-surface-variant">2,5 L / jour (10 verres)</p>
+</div>
+</div>
+<button aria-label="Modifier hydratation" class="w-9 h-9 rounded-full bg-surface-container-lowest text-secondary flex items-center justify-center shadow-xs active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</section>
+<!-- PRÉFÉRENCES D'AFFICHAGE & THÈME -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">palette</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Apparence &amp; Langue</h3>
+<p class="text-caption font-caption text-on-surface-variant">Personnalisez votre espace visuel</p>
+</div>
+</div>
+<!-- Sélecteur Thème 3 Options -->
+<div>
+<label class="text-caption font-caption text-outline uppercase tracking-wider block mb-2">Thème visuel</label>
+<div class="grid grid-cols-3 gap-space-xs" id="theme-group">
+<!-- Clair (Sélectionné) -->
+<button class="theme-btn flex flex-col items-center justify-center py-3 px-2 rounded-lg bg-primary-fixed text-on-primary-fixed shadow-xs transition-all" data-theme="light" type="button">
+<span class="material-symbols-outlined text-[22px] mb-1" style="font-variation-settings: 'FILL' 1;">light_mode</span>
+<span class="text-label-sm font-label-sm">Clair</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></span>
+</button>
+<!-- Sombre -->
+<button class="theme-btn flex flex-col items-center justify-center py-3 px-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-theme="dark" type="button">
+<span class="material-symbols-outlined text-[22px] mb-1">dark_mode</span>
+<span class="text-label-sm font-label-sm">Sombre</span>
+<span class="w-1.5 h-1.5 rounded-full bg-transparent mt-1"></span>
+</button>
+<!-- Système -->
+<button class="theme-btn flex flex-col items-center justify-center py-3 px-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-theme="system" type="button">
+<span class="material-symbols-outlined text-[22px] mb-1">brightness_auto</span>
+<span class="text-label-sm font-label-sm">Système</span>
+<span class="w-1.5 h-1.5 rounded-full bg-transparent mt-1"></span>
+</button>
+</div>
+</div>
+<!-- Rangées de configuration sélective -->
+<div class="space-y-space-xs pt-1">
+<div class="flex items-center justify-between py-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline text-[20px]">translate</span>
+<span class="text-body-sm font-body-sm text-on-surface">Langue</span>
+</div>
+<div class="flex items-center gap-1 text-label-md font-label-md text-primary cursor-pointer">
+<span>Français (FR)</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline text-[20px]">calendar_today</span>
+<span class="text-body-sm font-body-sm text-on-surface">Premier jour de la semaine</span>
+</div>
+<div class="flex items-center gap-1 text-label-md font-label-md text-on-surface-variant cursor-pointer">
+<span>Lundi</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- UNITÉS DE MESURE -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-sm">
+<div class="flex items-center gap-2 mb-1">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">square_foot</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Unités &amp; Mesures</h3>
+<p class="text-caption font-caption text-on-surface-variant">Norme métrique internationale</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs text-body-sm font-body-sm">
+<div class="p-space-sm bg-surface-container-low rounded-lg flex items-center justify-between">
+<span class="text-on-surface-variant">Poids &amp; Taille</span>
+<span class="font-semibold text-on-surface">kg / cm</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg flex items-center justify-between">
+<span class="text-on-surface-variant">Hydratation</span>
+<span class="font-semibold text-on-surface">ml / L</span>
+</div>
+</div>
+<!-- Toggle Énergie -->
+<div class="flex items-center justify-between pt-2">
+<div class="flex flex-col">
+<span class="text-body-sm font-body-sm text-on-surface font-medium">Unité énergétique principale</span>
+<span class="text-caption font-caption text-outline">Afficher en Kilocalories (kcal) plutôt qu'en kJ</span>
+</div>
+<button aria-pressed="true" class="w-12 h-6 bg-primary rounded-full relative p-0.5 transition-colors focus:outline-none" id="toggle-energy" type="button">
+<span class="block w-5 h-5 bg-surface-container-lowest rounded-full shadow-sm transform translate-x-6 transition-transform" id="toggle-energy-ball"></span>
+</button>
+</div>
+</section>
+<!-- INTÉGRATIONS & APPAREILS CONNECTÉS -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">devices_wearables</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Appareils &amp; Flux Santé</h3>
+<p class="text-caption font-caption text-on-surface-variant">Synchronisation continue</p>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse" title="Synchronisation active"></span>
+</div>
+<!-- Apple Santé / Google Santé Connect -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-xs">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="flex flex-col">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">Apple Santé / Google Health</span>
+<span class="text-caption font-caption text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+            Connecté (Pas &amp; Poids auto)
+          </span>
+</div>
+</div>
+<button class="text-caption font-caption text-outline hover:text-on-surface p-1" type="button">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</button>
+</div>
+<!-- Montre connectée -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface shadow-xs">
+<span class="material-symbols-outlined text-[20px]">watch</span>
+</div>
+<div class="flex flex-col">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">Garmin Forerunner 965</span>
+<span class="text-caption font-caption text-on-surface-variant">Dernière synchro : il y a 12 min</span>
+</div>
+</div>
+<span class="text-label-sm font-label-sm text-primary bg-primary-fixed/50 px-2 py-0.5 rounded-full">Actif</span>
+</div>
+</section>
+<!-- SÉCURITÉ, CONFIDENTIALITÉ & DONNÉES -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-xs">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Confidentialité &amp; Sécurité</h3>
+<p class="text-caption font-caption text-on-surface-variant">Vos données biométriques restent privées</p>
+</div>
+</div>
+<!-- Biométrie Toggle -->
+<div class="flex items-center justify-between py-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline text-[20px]">fingerprint</span>
+<div class="flex flex-col">
+<span class="text-body-sm font-body-sm text-on-surface font-medium">Face ID / Empreinte</span>
+<span class="text-caption font-caption text-outline">Verrouillage au démarrage</span>
+</div>
+</div>
+<button aria-pressed="true" class="w-12 h-6 bg-primary rounded-full relative p-0.5 transition-colors focus:outline-none" id="toggle-bio" type="button">
+<span class="block w-5 h-5 bg-surface-container-lowest rounded-full shadow-sm transform translate-x-6 transition-transform" id="toggle-bio-ball"></span>
+</button>
+</div>
+<!-- Modifier Mot de Passe -->
+<a class="flex items-center justify-between py-2 text-on-surface hover:text-primary transition-colors" href="#">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline text-[20px]">password</span>
+<span class="text-body-sm font-body-sm">Modifier le mot de passe</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</a>
+<!-- Exporter Données -->
+<a class="flex items-center justify-between py-2 text-on-surface hover:text-primary transition-colors" href="#">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline text-[20px]">file_download</span>
+<div class="flex flex-col">
+<span class="text-body-sm font-body-sm">Exporter mes données de santé</span>
+<span class="text-caption font-caption text-outline">Format PDF médical ou archive CSV</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</a>
+<!-- Consentement RGPD -->
+<a class="flex items-center justify-between py-2 text-on-surface hover:text-primary transition-colors" href="#">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline text-[20px]">policy</span>
+<span class="text-body-sm font-body-sm">Gestion du consentement RGPD</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</a>
+</section>
+<!-- BAS DE PAGE & ACTIONS DE SORTIE -->
+<div class="flex flex-col items-center pt-space-xs space-y-space-md">
+<button class="w-full py-3 px-6 bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md rounded-full flex items-center justify-center gap-2 transition-colors active:scale-98" type="button">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+      Se déconnecter
+    </button>
+<div class="flex flex-col items-center gap-1">
+<button class="text-body-sm font-body-sm text-error/80 hover:text-error hover:underline transition-colors" type="button">
+        Supprimer mon compte définitivement
+      </button>
+<span class="text-caption font-caption text-outline pt-2">NutriFit v2.4.0 • Build 1084</span>
+</div>
+</div>
+</div>
+<script>
+  // Micro-interactions des toggles et sélecteurs
+  document.addEventListener('DOMContentLoaded', () => {
+    // Interrupteur Énergie (kcal vs kJ)
+    const toggleEnergy = document.getElementById('toggle-energy');
+    const ballEnergy = document.getElementById('toggle-energy-ball');
+    let energyActive = true;
+    if (toggleEnergy && ballEnergy) {
+      toggleEnergy.addEventListener('click', () => {
+        energyActive = !energyActive;
+        toggleEnergy.classList.toggle('bg-primary', energyActive);
+        toggleEnergy.classList.toggle('bg-surface-container-highest', !energyActive);
+        ballEnergy.classList.toggle('translate-x-6', energyActive);
+        ballEnergy.classList.toggle('translate-x-0', !energyActive);
+      });
+    }
+
+    // Interrupteur Biométrie
+    const toggleBio = document.getElementById('toggle-bio');
+    const ballBio = document.getElementById('toggle-bio-ball');
+    let bioActive = true;
+    if (toggleBio && ballBio) {
+      toggleBio.addEventListener('click', () => {
+        bioActive = !bioActive;
+        toggleBio.classList.toggle('bg-primary', bioActive);
+        toggleBio.classList.toggle('bg-surface-container-highest', !bioActive);
+        ballBio.classList.toggle('translate-x-6', bioActive);
+        ballBio.classList.toggle('translate-x-0', !bioActive);
+      });
+    }
+
+    // Sélecteur visuel de Thème
+    const themeButtons = document.querySelectorAll('.theme-btn');
+    themeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        themeButtons.forEach(b => {
+          b.className = 'theme-btn flex flex-col items-center justify-center py-3 px-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all';
+          const pip = b.querySelector('.rounded-full');
+          if (pip) pip.className = 'w-1.5 h-1.5 rounded-full bg-transparent mt-1';
+        });
+        btn.className = 'theme-btn flex flex-col items-center justify-center py-3 px-2 rounded-lg bg-primary-fixed text-on-primary-fixed shadow-xs transition-all';
+        const activePip = btn.querySelector('.rounded-full');
+        if (activePip) activePip.className = 'w-1.5 h-1.5 rounded-full bg-primary mt-1';
+      });
+    });
+  });
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_10px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-bold"><div class="flex justify-between items-center h-20 px-space-xs max-w-md mx-auto"><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] py-1 text-on-surface-variant transition-colors group" data-path="dashboard-resume-quotidien" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5">speed</span><span class="text-caption font-caption tracking-tight">Dashboard</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] py-1 text-on-surface-variant transition-colors group" data-path="repas" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5">restaurant</span><span class="text-caption font-caption tracking-tight">Repas</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] py-1 text-on-surface-variant transition-colors group" data-path="entrainements" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5">fitness_center</span><span class="text-caption font-caption tracking-tight">Entraînements</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] py-1 text-on-surface-variant transition-colors group" data-path="eau" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5">water_drop</span><span class="text-caption font-caption tracking-tight">Eau</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] py-1 text-on-surface-variant transition-colors group" data-path="profil-et-parametres" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5">person</span><span class="text-caption font-caption tracking-tight">Profil</span></a></div></nav></body></html>

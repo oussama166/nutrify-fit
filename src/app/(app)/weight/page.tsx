@@ -1,19 +1,15 @@
-import { Scale } from 'lucide-react';
-import { PlaceholderPage } from '@/components/features/PlaceholderPage';
+import { getPrisma } from '@/lib/db/prisma';
+import { requirePageUser } from '@/lib/auth/current-user';
+import { createWeightService } from '@/lib/services/weight-service';
+import { WeightClient } from '@/components/features/weight/WeightClient';
 
-export default function WeightPage() {
-  return (
-    <PlaceholderPage
-      title="Poids & Progression"
-      subtitle="Suivi des pesées, courbes d'évolution et objectifs pondéraux."
-      sprintLabel="Sprint 6"
-      icon={<Scale className="h-6 w-6" />}
-      plannedFeatures={[
-        'Enregistrement, modification et suppression des pesées',
-        'Graphique Recharts par période avec gestion des périodes sans données',
-        'Comparaison honnête sans tendances trompeuses sur peu de mesures',
-        'Support des unités et objectif personnel',
-      ]}
-    />
+export const dynamic = 'force-dynamic';
+
+export default async function WeightPage() {
+  const { id: userId } = await requirePageUser();
+  const overview = await createWeightService(getPrisma(), userId).getOverview(
+    'all'
   );
+
+  return <WeightClient initialOverview={overview} />;
 }

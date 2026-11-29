@@ -4,8 +4,14 @@ import * as React from 'react';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { MobileNav } from './MobileNav';
+import type { SafeSessionUser } from '@/lib/auth/current-user';
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export interface AppShellProps {
+  children: React.ReactNode;
+  user?: SafeSessionUser;
+}
+
+export function AppShell({ children, user }: AppShellProps) {
   return (
     <div className="min-h-dvh bg-surface text-body">
       <a
@@ -15,7 +21,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         Aller au contenu principal
       </a>
 
-      <Sidebar />
+      <Sidebar user={user} />
 
       <div className="flex min-h-dvh flex-col lg:pl-64">
         <TopBar />

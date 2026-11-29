@@ -1,6 +1,7 @@
 import {
   LayoutDashboard,
   Utensils,
+  Apple,
   Dumbbell,
   Droplets,
   Scale,
@@ -35,6 +36,14 @@ export const NAV_ITEMS: NavItem[] = [
     icon: Utensils,
     section: 'main',
     showInMobileBar: true,
+  },
+  {
+    href: '/foods',
+    label: 'Bibliothèque alimentaire',
+    mobileLabel: 'Aliments',
+    icon: Apple,
+    section: 'main',
+    showInMobileBar: false,
   },
   {
     href: '/workouts',

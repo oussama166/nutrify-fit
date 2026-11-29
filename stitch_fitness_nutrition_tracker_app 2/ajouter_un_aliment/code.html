@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Plus Jakarta Sans',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary": "#ffffff", "primary-fixed-dim": "#4edea3", "on-secondary-fixed-variant": "#004e5c", "outline-variant": "#bbcabf", "error": "#ba1a1a", "secondary-container": "#57dffe", "on-tertiary-fixed-variant": "#653e00", "tertiary-fixed-dim": "#ffb95f", "primary-container": "#10b981", "secondary-fixed-dim": "#4cd7f6", "error-container": "#ffdad6", "on-secondary-container": "#006172", "outline": "#6c7a71", "on-tertiary": "#ffffff", "on-primary-container": "#00422b", "on-surface-variant": "#3c4a42", "surface-container-high": "#dce9ff", "on-background": "#0b1c30", "on-primary-fixed-variant": "#005236", "inverse-surface": "#213145", "surface-variant": "#d3e4fe", "secondary": "#00687a", "surface-bright": "#f8f9ff", "on-surface": "#0b1c30", "surface-tint": "#006c49", "primary": "#006c49", "background": "#f8f9ff", "surface-container-highest": "#d3e4fe", "on-error": "#ffffff", "surface-container": "#e5eeff", "on-secondary-fixed": "#001f26", "tertiary-fixed": "#ffddb8", "on-tertiary-container": "#523200", "inverse-on-surface": "#eaf1ff", "on-secondary": "#ffffff", "surface": "#f8f9ff", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#002113", "on-error-container": "#93000a", "inverse-primary": "#4edea3", "primary-fixed": "#6ffbbe", "on-tertiary-fixed": "#2a1700", "tertiary-container": "#e29100", "surface-dim": "#cbdbf5", "tertiary": "#855300", "secondary-fixed": "#acedff", "surface-container-low": "#eff4ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-2xs": "0.25rem", "space-md": "1rem", "gutter": "1rem", "margin": "1rem", "space-xl": "2rem", "space-sm": "0.75rem", "gutter-tablet": "1.5rem", "space-2xl": "3rem", "space-xs": "0.5rem", "space-lg": "1.5rem", "margin-tablet": "2rem", "gutter-desktop": "2rem", "margin-desktop": "3rem" }, "fontFamily": { "label-sm": ["Plus Jakarta Sans"], "metric-numeral": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "caption": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "display-mobile": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"] }, "fontSize": { "label-sm": ["0.75rem", {"lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "600"}], "metric-numeral": ["2rem", {"lineHeight": "1", "letterSpacing": "-0.03em", "fontWeight": "700"}], "body-md": ["1rem", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}], "headline-md": ["1.5rem", {"lineHeight": "1.3", "letterSpacing": "-0.015em", "fontWeight": "600"}], "body-lg": ["1.125rem", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}], "label-md": ["0.875rem", {"lineHeight": "1.25", "letterSpacing": "0.01em", "fontWeight": "600"}], "headline-lg": ["2.25rem", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}], "display": ["3.5rem", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-sm": ["1.25rem", {"lineHeight": "1.35", "letterSpacing": "-0.01em", "fontWeight": "600"}], "caption": ["0.75rem", {"lineHeight": "1.3", "letterSpacing": "0.02em", "fontWeight": "500"}], "body-sm": ["0.875rem", {"lineHeight": "1.45", "letterSpacing": "0", "fontWeight": "400"}], "display-mobile": ["2.5rem", {"lineHeight": "1.15", "letterSpacing": "-0.025em", "fontWeight": "800"}], "headline-lg-mobile": ["1.75rem", {"lineHeight": "1.25", "letterSpacing": "-0.015em", "fontWeight": "700"}] } } } }</script></head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs min-w-0"><button aria-label="Retour" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full text-on-surface hover:text-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="NutriFit Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrCCR7PrcSF6EUOk9beCO7fttcF41SzQNtEAvWPlUpkayiBx67DJpTo0qwh9r5rzZ7WFQJQo4vGIVwvcyCYw-mzqklOuETZmDHtpKtUIqEYurahTtY7kKbmgNlZa0QRt--RhKhknFazgWMJ93oqgBoTxcm5i4DQoKOet7lrg2o02sRnNSq22NNvjTyv4-IEslYnWxwoFjAqXvT5GnuMRDXCHWkN5GdshLYZ_CrJipF2N"/><h1 class="text-headline-sm font-headline-sm text-on-surface truncate ml-1">Détail Recette</h1></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="w-11 h-11 flex items-center justify-center rounded-full"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHp4pdfp45bPzu3IghaMEOhXzK5-odJiWu9nvM_y7rxaax-2iLkuR4BV794zeSFGO4AYUbAerRwmY-IhRQQiFENsDU7Nj7LK24IWOZ9rJQabl9sss0KMRjK-URTOZBpRzKt2kdP4KeD0JbExen4iRM3L8KbVHBqzOCuv1VLOP5rZLIL_lb4z15qaKBBHfoRYT8YB69mSgefQicYB0ERayleOd-6kWE9zXWlRqocYct"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full px-margin pb-space-2xl space-y-space-md">
+<div class="flex items-center gap-space-xs bg-surface-container-low rounded-xl px-space-sm py-space-xs shadow-sm">
+<span class="material-symbols-outlined text-outline text-[22px] flex-shrink-0">search</span>
+<input class="w-full bg-transparent text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none min-w-0" id="foodSearch" placeholder="Rechercher un aliment, ex: Poulet..." type="text" value="Blanc de poulet cuit"/>
+<button aria-label="Effacer le texte" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-on-surface transition-colors flex-shrink-0" id="clearSearch" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+<div class="w-[1px] h-6 bg-surface-variant flex-shrink-0"></div>
+<button aria-label="Scanner code-barres" class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary active:scale-95 transition-all flex-shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">barcode_scanner</span>
+</button>
+</div>
+<div class="flex flex-col space-y-space-2xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider pl-1">Sélection du repas</span>
+<div class="flex items-center gap-space-2xs overflow-x-auto no-scrollbar py-space-2xs">
+<button class="meal-chip px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant transition-all active:scale-95 whitespace-nowrap" data-meal="Petit-déj" type="button">
+        Petit-déj
+      </button>
+<button class="meal-chip px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant transition-all active:scale-95 whitespace-nowrap" data-meal="Déjeuner" type="button">
+        Déjeuner
+      </button>
+<button class="meal-chip px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant transition-all active:scale-95 whitespace-nowrap" data-meal="Collation" type="button">
+        Collation
+      </button>
+<button class="meal-chip active px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary-container font-semibold transition-all active:scale-95 whitespace-nowrap shadow-sm" data-meal="Dîner" type="button">
+        Dîner
+      </button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-md relative overflow-hidden">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex-shrink-0 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">restaurant</span>
+</div>
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate" id="foodTitle">Blanc de poulet cuit</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span>Volaille, Viande blanche</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline"></span>
+<span class="text-primary font-medium">Frais</span>
+</p>
+</div>
+</div>
+<button aria-label="Ajouter aux favoris" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-tertiary-container hover:text-tertiary transition-transform active:scale-90" id="favToggle" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Quantité consommée</span>
+<div class="relative inline-flex items-center">
+<select class="bg-surface-container-high text-on-surface font-label-sm text-label-sm rounded-lg px-2.5 py-1 pr-6 appearance-none focus:outline-none cursor-pointer" id="unitSelect">
+<option value="g">Grammes (g)</option>
+<option value="portion">Portion (120g)</option>
+<option value="oz">Onces (oz)</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-on-surface absolute right-1.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-space-md pt-1">
+<div class="flex items-center gap-space-xs bg-surface-container-lowest rounded-lg p-1 shadow-sm">
+<button aria-label="Diminuer" class="w-10 h-10 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface active:scale-95 transition-all" id="btnDecrease" type="button">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<input class="w-16 text-center font-metric-numeral text-metric-numeral text-on-surface bg-transparent focus:outline-none" id="qtyInput" max="1000" min="1" type="number" value="150"/>
+<button aria-label="Augmenter" class="w-10 h-10 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface active:scale-95 transition-all" id="btnIncrease" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-caption text-caption text-on-surface-variant">Énergie totale</span>
+<div class="flex items-baseline gap-1">
+<span class="font-metric-numeral text-metric-numeral text-primary" id="calorieDisplay">248</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">kcal</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-space-xs pt-1">
+<div class="flex justify-between items-center text-caption font-caption text-on-surface-variant">
+<span>Répartition des Macronutriments</span>
+<span class="font-semibold text-on-surface" id="macroRatioLabel">Protéines prioritaires</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden flex">
+<div class="bg-primary-container h-full transition-all duration-300" id="barProtein" style="width: 75%;"></div>
+<div class="bg-tertiary-container h-full transition-all duration-300" id="barCarb" style="width: 0%;"></div>
+<div class="bg-secondary h-full transition-all duration-300" id="barFat" style="width: 25%;"></div>
+</div>
+<div class="grid grid-cols-3 gap-space-2xs pt-space-2xs text-center">
+<div class="bg-surface-container-low rounded-lg p-space-xs flex flex-col items-center">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-caption text-caption text-on-surface-variant">Protéines</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-0.5" id="proteinVal">46.5<span class="text-caption font-caption text-on-surface-variant ml-0.5">g</span></span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-xs flex flex-col items-center">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="font-caption text-caption text-on-surface-variant">Glucides</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-0.5" id="carbVal">0.0<span class="text-caption font-caption text-on-surface-variant ml-0.5">g</span></span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-xs flex flex-col items-center">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-caption text-caption text-on-surface-variant">Lipides</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-0.5" id="fatVal">5.4<span class="text-caption font-caption text-on-surface-variant ml-0.5">g</span></span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-space-xs pt-space-xs">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">history</span>
+<h3 class="font-label-md text-label-md">Récents et Favoris</h3>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Saisie en 1 clic</span>
+</div>
+<div class="space-y-space-2xs">
+<div class="quick-item flex items-center justify-between p-space-sm bg-surface-container-lowest rounded-xl hover:bg-surface-container-low transition-all active:scale-[0.99] cursor-pointer shadow-sm" data-c="25.0" data-cal="95" data-f="0.3" data-name="Pomme Gala" data-p="0.5" data-qty="1" data-unit="unité">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">nutrition</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Pomme Gala</p>
+<p class="font-caption text-caption text-on-surface-variant">1 unité moyenne • 180g</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs flex-shrink-0">
+<span class="font-label-md text-label-md text-on-surface">95 kcal</span>
+<button aria-label="Sélectionner Pomme Gala" class="w-7 h-7 rounded-full bg-surface-container-high text-primary flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<div class="quick-item flex items-center justify-between p-space-sm bg-surface-container-lowest rounded-xl hover:bg-surface-container-low transition-all active:scale-[0.99] cursor-pointer shadow-sm" data-c="42.5" data-cal="195" data-f="0.6" data-name="Riz basmati cuit" data-p="4.2" data-qty="150" data-unit="g">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">grain</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Riz basmati cuit</p>
+<p class="font-caption text-caption text-on-surface-variant">Féculent • Portion standard</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs flex-shrink-0">
+<span class="font-label-md text-label-md text-on-surface">195 kcal</span>
+<button aria-label="Sélectionner Riz basmati" class="w-7 h-7 rounded-full bg-surface-container-high text-primary flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<div class="quick-item flex items-center justify-between p-space-sm bg-surface-container-lowest rounded-xl hover:bg-surface-container-low transition-all active:scale-[0.99] cursor-pointer shadow-sm" data-c="0.0" data-cal="119" data-f="13.5" data-name="Huile d'olive extra" data-p="0.0" data-qty="1" data-unit="c. à soupe">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Huile d'olive</p>
+<p class="font-caption text-caption text-on-surface-variant">1 c. à soupe • 15ml</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs flex-shrink-0">
+<span class="font-label-md text-label-md text-on-surface">119 kcal</span>
+<button aria-label="Sélectionner Huile d'olive" class="w-7 h-7 rounded-full bg-surface-container-high text-primary flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="sticky bottom-2 z-20 pt-space-xs">
+<button class="w-full py-3.5 px-space-md rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center gap-space-xs shadow-lg active:scale-95 transition-all" id="submitMealBtn" type="button">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+<span id="submitBtnText">Ajouter au Dîner (248 kcal)</span>
+</button>
+</div>
+</div>
+<script>
+  (function initAddFood() {
+    let currentMeal = "Dîner";
+    let baseFood = {
+      name: "Blanc de poulet cuit",
+      calPerGram: 248 / 150,
+      pPerGram: 46.5 / 150,
+      cPerGram: 0.0 / 150,
+      fPerGram: 5.4 / 150
+    };
+
+    const qtyInput = document.getElementById("qtyInput");
+    const calorieDisplay = document.getElementById("calorieDisplay");
+    const proteinVal = document.getElementById("proteinVal");
+    const carbVal = document.getElementById("carbVal");
+    const fatVal = document.getElementById("fatVal");
+    const barProtein = document.getElementById("barProtein");
+    const barCarb = document.getElementById("barCarb");
+    const barFat = document.getElementById("barFat");
+    const submitBtnText = document.getElementById("submitBtnText");
+    const foodTitle = document.getElementById("foodTitle");
+    const foodSearch = document.getElementById("foodSearch");
+
+    function updateCalculations() {
+      let qty = parseFloat(qtyInput.value) || 0;
+      if (qty < 0) qty = 0;
+
+      const totalCalories = Math.round(baseFood.calPerGram * qty);
+      const totalP = (baseFood.pPerGram * qty).toFixed(1);
+      const totalC = (baseFood.cPerGram * qty).toFixed(1);
+      const totalF = (baseFood.fPerGram * qty).toFixed(1);
+
+      calorieDisplay.textContent = totalCalories;
+      proteinVal.innerHTML = totalP + '<span class="text-caption font-caption text-on-surface-variant ml-0.5">g</span>';
+      carbVal.innerHTML = totalC + '<span class="text-caption font-caption text-on-surface-variant ml-0.5">g</span>';
+      fatVal.innerHTML = totalF + '<span class="text-caption font-caption text-on-surface-variant ml-0.5">g</span>';
+
+      const sum = parseFloat(totalP) + parseFloat(totalC) + parseFloat(totalF);
+      if (sum > 0) {
+        barProtein.style.width = ((parseFloat(totalP) / sum) * 100).toFixed(0) + "%";
+        barCarb.style.width = ((parseFloat(totalC) / sum) * 100).toFixed(0) + "%";
+        barFat.style.width = ((parseFloat(totalF) / sum) * 100).toFixed(0) + "%";
+      } else {
+        barProtein.style.width = "33%";
+        barCarb.style.width = "33%";
+        barFat.style.width = "34%";
+      }
+
+      submitBtnText.textContent = `Ajouter au ${currentMeal} (${totalCalories} kcal)`;
+    }
+
+    document.querySelectorAll(".meal-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".meal-chip").forEach(c => {
+          c.classList.remove("active", "bg-primary-container", "text-on-primary-container", "font-semibold", "shadow-sm");
+          c.classList.add("bg-surface-container", "text-on-surface-variant");
+        });
+        btn.classList.add("active", "bg-primary-container", "text-on-primary-container", "font-semibold", "shadow-sm");
+        btn.classList.remove("bg-surface-container", "text-on-surface-variant");
+        currentMeal = btn.getAttribute("data-meal");
+        updateCalculations();
+      });
+    });
+
+    document.getElementById("btnDecrease").addEventListener("click", () => {
+      let val = parseInt(qtyInput.value) || 0;
+      if (val > 10) {
+        qtyInput.value = val - 10;
+        updateCalculations();
+      }
+    });
+
+    document.getElementById("btnIncrease").addEventListener("click", () => {
+      let val = parseInt(qtyInput.value) || 0;
+      qtyInput.value = val + 10;
+      updateCalculations();
+    });
+
+    qtyInput.addEventListener("input", updateCalculations);
+
+    document.getElementById("clearSearch").addEventListener("click", () => {
+      foodSearch.value = "";
+      foodSearch.focus();
+    });
+
+    document.querySelectorAll(".quick-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const name = item.getAttribute("data-name");
+        const cal = parseFloat(item.getAttribute("data-cal"));
+        const p = parseFloat(item.getAttribute("data-p"));
+        const c = parseFloat(item.getAttribute("data-c"));
+        const f = parseFloat(item.getAttribute("data-f"));
+
+        baseFood = {
+          name: name,
+          calPerGram: cal / 100,
+          pPerGram: p / 100,
+          cPerGram: c / 100,
+          fPerGram: f / 100
+        };
+
+        foodTitle.textContent = name;
+        foodSearch.value = name;
+        qtyInput.value = "100";
+        updateCalculations();
+      });
+    });
+
+    const submitBtn = document.getElementById("submitMealBtn");
+    submitBtn.addEventListener("click", () => {
+      const originalText = submitBtnText.textContent;
+      submitBtnText.textContent = "Aliment ajouté !";
+      submitBtn.classList.add("bg-primary", "text-on-primary");
+      setTimeout(() => {
+        submitBtn.classList.remove("bg-primary", "text-on-primary");
+        submitBtnText.textContent = originalText;
+      }, 1400);
+    });
+
+    const favToggle = document.getElementById("favToggle");
+    favToggle.addEventListener("click", () => {
+      const icon = favToggle.querySelector(".material-symbols-outlined");
+      if (favToggle.classList.contains("text-tertiary-container")) {
+        favToggle.classList.remove("text-tertiary-container");
+        favToggle.classList.add("text-outline");
+        icon.style.fontVariationSettings = "'FILL' 0";
+      } else {
+        favToggle.classList.add("text-tertiary-container");
+        favToggle.classList.remove("text-outline");
+        icon.style.fontVariationSettings = "'FILL' 1";
+      }
+    });
+
+    updateCalculations();
+  })();
+</script></main></body></html>

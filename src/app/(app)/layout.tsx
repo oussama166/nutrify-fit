@@ -1,10 +1,14 @@
 import * as React from 'react';
 import { AppShell } from '@/components/layout/AppShell';
+import { requirePageUser } from '@/lib/auth/current-user';
 
-export default function AppGroupLayout({
+export const dynamic = 'force-dynamic';
+
+export default async function AppGroupLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <AppShell>{children}</AppShell>;
+  const user = await requirePageUser();
+  return <AppShell user={user}>{children}</AppShell>;
 }

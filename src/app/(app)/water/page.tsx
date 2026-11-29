@@ -1,19 +1,21 @@
-import { Droplets } from 'lucide-react';
-import { PlaceholderPage } from '@/components/features/PlaceholderPage';
+import { getPrisma } from '@/lib/db/prisma';
+import { requirePageUser } from '@/lib/auth/current-user';
+import { createWaterService } from '@/lib/services/water-service';
+import { WaterClient } from '@/components/features/water/WaterClient';
 
-export default function WaterPage() {
-  return (
-    <PlaceholderPage
-      title="Hydratation quotidienne"
-      subtitle="Journal d'eau, raccourcis rapides et tendances d'hydratation."
-      sprintLabel="Sprint 6"
-      icon={<Droplets className="h-6 w-6" />}
-      plannedFeatures={[
-        'Enregistrement rapide (+250 ml, +500 ml, quantité personnalisée)',
-        'Objectif quotidien configurable et unités claires',
-        'Historique par journée et graphique Recharts sur période sélectionnable',
-        'Modification et suppression des prises d’eau',
-      ]}
-    />
+export const dynamic = 'force-dynamic';
+
+interface WaterPageProps {
+  searchParams: Promise<{ date?: string }>;
+}
+
+export default async function WaterPage({ searchParams }: WaterPageProps) {
+  const { date } = await searchParams;
+  const { id: userId } = await requirePageUser();
+  const overview = await createWaterService(getPrisma(), userId).getOverview(
+    date,
+    7
   );
+
+  return <WaterClient key={overview.dayDate} initialOverview={overview} />;
 }

@@ -1,19 +1,13 @@
-import { Dumbbell } from 'lucide-react';
-import { PlaceholderPage } from '@/components/features/PlaceholderPage';
+import { getPrisma } from '@/lib/db/prisma';
+import { requirePageUser } from '@/lib/auth/current-user';
+import { createWorkoutService } from '@/lib/services/workout-service';
+import { WorkoutsClient } from '@/components/features/workouts/WorkoutsClient';
 
-export default function WorkoutsPage() {
-  return (
-    <PlaceholderPage
-      title="Entraînements & Séances"
-      subtitle="Bibliothèque d'exercices, création de séances et historique sportif."
-      sprintLabel="Sprint 5"
-      icon={<Dumbbell className="h-6 w-6" />}
-      plannedFeatures={[
-        'CRUD de la bibliothèque d’exercices',
-        'Création et édition de séances avec champs adaptés (séries, reps, charge, durée, distance)',
-        'Historique détaillé et suivi de volume par séance',
-        'Aucune estimation arbitraire de calories brûlées',
-      ]}
-    />
-  );
+export const dynamic = 'force-dynamic';
+
+export default async function WorkoutsPage() {
+  const { id: userId } = await requirePageUser();
+  const overview = await createWorkoutService(getPrisma(), userId).getOverview();
+
+  return <WorkoutsClient initialOverview={overview} />;
 }

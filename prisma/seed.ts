@@ -8,9 +8,11 @@ import {
   type PrismaClient,
 } from '../src/generated/prisma/client';
 import { createPrismaClient } from '../src/lib/db/prisma';
+import { hashPassword } from '../src/lib/auth/password';
 
 export const DEMO_USER_ID = 'demo-user-thomas';
 export const DEMO_USER_EMAIL = 'demo@nutrifit.local';
+export const DEMO_USER_PASSWORD = 'DemoNutriFit2026!';
 export const DEMO_DAY_DATE = '2026-10-24';
 
 /**
@@ -19,18 +21,23 @@ export const DEMO_DAY_DATE = '2026-10-24';
  * - Hydratation du jour : 350 + 600 + 400 + 400 = 1 750 ml (objectif 2 500 ml)
  * - Entraînement : Push & Épaules Hypertrophie, 48 min, 4 exercices, 13 séries (aucune calorie brûlée inventée)
  * - Poids : historique 30 jours aboutissant à 74,2 kg (cible 72,0 kg)
+ * - Identifiants démo locaux uniquement : demo@nutrifit.local / DemoNutriFit2026!
  */
 export async function seedDatabase(prisma: PrismaClient) {
+  const demoPasswordHash = await hashPassword(DEMO_USER_PASSWORD);
+
   const user = await prisma.user.upsert({
     where: { id: DEMO_USER_ID },
     update: {
       email: DEMO_USER_EMAIL,
       name: 'Thomas Martin (Démo)',
+      passwordHash: demoPasswordHash,
     },
     create: {
       id: DEMO_USER_ID,
       email: DEMO_USER_EMAIL,
       name: 'Thomas Martin (Démo)',
+      passwordHash: demoPasswordHash,
     },
   });
 

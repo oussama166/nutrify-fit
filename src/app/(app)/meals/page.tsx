@@ -1,19 +1,50 @@
-import { Utensils } from 'lucide-react';
-import { PlaceholderPage } from '@/components/features/PlaceholderPage';
+import { getPrisma } from '@/lib/db/prisma';
+import { requirePageUser } from '@/lib/auth/current-user';
+import { createMealService } from '@/lib/services/meal-service';
+import { createFoodService } from '@/lib/services/food-service';
+import { MealsJournalClient } from '@/components/features/meals/MealsJournalClient';
+import type { SerializedFood } from '@/components/features/foods/FoodsCatalogClient';
+import type { FoodUnitCode } from '@/lib/domain/nutrition';
 
-export default function MealsPage() {
+export const dynamic = 'force-dynamic';
+
+interface MealsPageProps {
+  searchParams: Promise<{ date?: string }>;
+}
+
+export default async function MealsPage({ searchParams }: MealsPageProps) {
+  const { date } = await searchParams;
+  const prisma = getPrisma();
+  const { id: userId } = await requirePageUser();
+
+  const [journal, foods] = await Promise.all([
+    createMealService(prisma, userId).getDailyJournal(date),
+    createFoodService(prisma, userId).listFoods(),
+  ]);
+
+  const serializedFoods: SerializedFood[] = foods.map((f) => ({
+    id: f.id,
+    name: f.name,
+    brand: f.brand,
+    category: f.category,
+    referenceQuantity: f.referenceQuantity,
+    referenceUnit: f.referenceUnit as FoodUnitCode,
+    servingSize: f.servingSize,
+    servingUnit: (f.servingUnit as FoodUnitCode | null) ?? null,
+    calories: f.calories,
+    proteinG: f.proteinG,
+    carbsG: f.carbsG,
+    fatG: f.fatG,
+    fiberG: f.fiberG,
+    isFavorite: f.isFavorite,
+    source: f.source,
+  }));
+
   return (
-    <PlaceholderPage
-      title="Journal des repas"
-      subtitle="Suivi quotidien des repas, aliments, calories et macronutriments."
-      sprintLabel="Sprints 3 & 4"
-      icon={<Utensils className="h-6 w-6" />}
-      plannedFeatures={[
-        'Ajout, modification et suppression d’entrées alimentaires par repas',
-        'Bibliothèque alimentaire locale, favoris et unités explicites',
-        'Calculs nutritionnels déterministes et snapshot historique',
-        'Totaux journaliers calés sur le fuseau horaire du profil',
-      ]}
+    <MealsJournalClient
+      key={journal.dayDate}
+      initialJournal={journal}
+      catalogFoods={serializedFoods}
     />
   );
 }

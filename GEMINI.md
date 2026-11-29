@@ -342,7 +342,58 @@ Tests/gate :
 - sauvegarde/restauration documentée.
 Arrêt et validation.
 
-## Sprint 10 — Fonctions optionnelles et durcissement
+## Sprint 10 — Scanner alimentaire (EAN/UPC & QR)
+*Ajouté à la roadmap le 29/11/2026 — spécification complète dans `docs/ROADMAP.md`.*
+- Dépendances : Sprints 3 (moteur nutritionnel & `FoodDataSource`), 4 (Journal repas), 7 (Auth), 9 (HTTPS recommandé pour la caméra iPhone).
+- Scanner caméra codes-barres EAN-13 / EAN-8 / UPC-A (et QR contenant un GTIN/GS1 si pertinent) + saisie manuelle du code.
+- Recherche dans la source alimentaire validée par l'utilisateur (décision produit ouverte : Open Food Facts / CIQUAL / local) + cache local.
+- Aperçu nutritionnel complet avant confirmation, choix de la quantité/unité, calcul déterministe côté serveur et snapshot `FoodEntry`.
+- Gestion explicite : produit introuvable, données incomplètes (`null` distinct de `0`, jamais de valeur inventée), bascule vers saisie manuelle.
+- Références UI Figma (`M4QNNUna1Ti3B0ZI8rKPFU`) : `2001:3` (Viseur Caméra & États), `2001:370` (Résultat du scan), `2001:877` (Produit introuvable & création manuelle).
+
+Tests/gate :
+- tests unitaires parsing/validation EAN/UPC/QR et normalisation sans invention de nutriments ;
+- tests intégration API lookup (trouvé, incomplet, introuvable, timeout, calcul serveur + snapshot, isolation utilisateur) ;
+- tests E2E Playwright desktop/mobile (flux simulé + fallback manuel) ;
+- validation manuelle caméra mobile HTTPS.
+Arrêt et validation.
+
+## Sprint 11 — Tracker de sports de combat
+*Ajouté à la roadmap le 29/11/2026 — spécification complète dans `docs/ROADMAP.md`.*
+- Dépendances : Sprints 5 (Entraînements & exercices), 6 (Recharts), 7 (Auth).
+- Disciplines extensibles : boxe anglaise, kickboxing, Muay Thaï + disciplines personnalisables.
+- Types de séances : technique, sac, paos, shadow boxing, sparring, conditionnement.
+- Enregistrement des rounds, durée des rounds, temps de repos, intensité perçue (RPE) et notes.
+- Catalogue extensible de techniques associées aux séances.
+- Historique et statistiques Recharts par discipline.
+- Minuteur rounds/repos intégré (démarrer, pause, réinitialiser, transitions round/repos).
+- Ne jamais présenter d'estimation de calories brûlées comme une mesure exacte.
+- Références UI Figma (`M4QNNUna1Ti3B0ZI8rKPFU`) : `2001:2154` (Dashboard Desktop), `2001:1584` (Détail & Création de Séance), `2001:2704` (Minuteur de Rounds), `2001:2863` (Historique Mobile).
+
+Tests/gate :
+- tests unitaires calculs rounds/durées/repos/RPE et agrégations par discipline ;
+- tests intégration CRUD disciplines, techniques, séances et isolation utilisateur A/B ;
+- tests E2E Playwright (création séance, association techniques, historique/stats, minuteur rounds/repos) ;
+- validation manuelle mobile du minuteur et du formulaire séance.
+Arrêt et validation.
+
+## Sprint 12 — Challenges et parcours de progression
+*Ajouté à la roadmap le 29/11/2026 — spécification complète dans `docs/ROADMAP.md`.*
+- Dépendances : Sprints 4 (Repas), 5 (Entraînements), 6 (Hydratation & Poids), 7 (Auth), optionnellement 11 (Combat).
+- Challenges avec objectifs mesurables, raisonnables, configurables et durée définie.
+- Parcours de progression organisés en étapes ordonnées.
+- Suivi de la progression, des statuts (`DRAFT`, `ACTIVE`, `PAUSED`, `COMPLETED`, `ABANDONED`), des dates et des étapes terminées.
+- Références UI Figma (`M4QNNUna1Ti3B0ZI8rKPFU`) : `2001:1095` (Challenges & Parcours Desktop), `2001:110` (Challenges & Défis Mobile), `2001:641` (Détail du Challenge — Hydratation).
+
+Tests/gate :
+- tests unitaires calculs de progression, règles de durée/objectifs et transitions d'états ;
+- tests intégration CRUD challenges/parcours/étapes, persistance des dates et isolation utilisateur A/B ;
+- tests E2E Playwright desktop/mobile (création, avancement, validation d'étape, clôture) ;
+- validation manuelle desktop/mobile.
+Arrêt et validation.
+
+## Sprint 13 (ex-Sprint 10) — Fonctions optionnelles et durcissement
+*Note historique : initialement numéroté Sprint 10, décalé en Sprint 13 le 29/11/2026 suite à l'insertion des Sprints 10, 11 et 12.*
 À ne faire qu'après validation du périmètre :
 - Gemini via Vercel AI SDK pour assister la saisie/description des repas, sans être source de vérité nutritionnelle ;
 - export des données ;

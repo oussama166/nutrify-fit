@@ -3,9 +3,13 @@
 /.pnp
 .pnp.*
 
-# Next.js
+# Next.js & Vercel
 /.next/
 /out/
+/.vercel
+
+# Backups (contiennent des données personnelles)
+/backups/
 
 # Production
 /build

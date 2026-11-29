@@ -1,19 +1,15 @@
-import { BarChart3 } from 'lucide-react';
-import { PlaceholderPage } from '@/components/features/PlaceholderPage';
+import { getPrisma } from '@/lib/db/prisma';
+import { requirePageUser } from '@/lib/auth/current-user';
+import { createStatsService } from '@/lib/services/stats-service';
+import { StatsClient } from '@/components/features/stats/StatsClient';
 
-export default function StatsPage() {
-  return (
-    <PlaceholderPage
-      title="Statistiques & Tendances"
-      subtitle="Vue consolidée de la nutrition, hydratation, poids et régularité sportive."
-      sprintLabel="Sprint 6"
-      icon={<BarChart3 className="h-6 w-6" />}
-      plannedFeatures={[
-        'Graphiques Recharts multi-périodes (7 j, 30 j, 90 j)',
-        'Regroupements cohérents avec le fuseau horaire du profil',
-        'États vides explicites sans données fabriquées',
-        'Cohérence stricte entre historique et résumés',
-      ]}
-    />
+export const dynamic = 'force-dynamic';
+
+export default async function StatsPage() {
+  const { id: userId } = await requirePageUser();
+  const overview = await createStatsService(getPrisma(), userId).getOverview(
+    '30d'
   );
+
+  return <StatsClient initialOverview={overview} />;
 }

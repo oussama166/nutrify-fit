@@ -1,18 +1,37 @@
 'use client';
 
+import * as React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Leaf, Settings, User } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { Leaf, LogOut, Settings, User } from 'lucide-react';
 import { NAV_ITEMS } from './navigation';
 import { cn } from '@/lib/cn';
+import type { SafeSessionUser } from '@/lib/auth/current-user';
 
-export function Sidebar() {
+export interface SidebarProps {
+  user?: SafeSessionUser;
+}
+
+export function Sidebar({ user }: SidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [loggingOut, setLoggingOut] = React.useState(false);
+
   const mainItems = NAV_ITEMS.filter((item) => item.section === 'main');
   const secondaryItems = NAV_ITEMS.filter((item) => item.section === 'secondary');
 
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
+      router.push('/login');
+      router.refresh();
+    }
+  }
 
   return (
     <aside
@@ -97,18 +116,19 @@ export function Sidebar() {
         </div>
       </div>
 
-      {/* Bottom user profile card (demo) */}
-      <div className="p-3 border-t border-line-subtle">
+      {/* Bottom user profile card */}
+      <div className="p-3 border-t border-line-subtle space-y-2">
         <div className="flex items-center justify-between gap-2 rounded-xl bg-surface-low px-3 py-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
               <User className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-body truncate">Thomas Martin</p>
-              <p className="flex items-center gap-1.5 text-xs font-medium text-primary truncate">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary-accent" aria-hidden="true" />
-                Mode démo
+              <p className="text-sm font-semibold text-body truncate">
+                {user?.name ?? 'Utilisateur'}
+              </p>
+              <p className="text-xs text-muted truncate">
+                {user?.email ?? 'Session active'}
               </p>
             </div>
           </div>
@@ -120,6 +140,16 @@ export function Sidebar() {
             <Settings className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          disabled={loggingOut}
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-line px-3 py-2 text-xs font-semibold text-muted hover:bg-surface-low hover:text-body transition-colors disabled:opacity-50"
+        >
+          <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{loggingOut ? 'Déconnexion...' : 'Se déconnecter'}</span>
+        </button>
       </div>
     </aside>
   );

@@ -1,19 +1,34 @@
-import { Settings } from 'lucide-react';
-import { PlaceholderPage } from '@/components/features/PlaceholderPage';
+import { getPrisma } from '@/lib/db/prisma';
+import { requirePageUser } from '@/lib/auth/current-user';
+import { createShortcutService } from '@/lib/services/shortcut-service';
+import { SettingsClient } from '@/components/features/settings/SettingsClient';
 
-export default function SettingsPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function SettingsPage() {
+  const user = await requirePageUser();
+  const prisma = getPrisma();
+  const [profile, shortcutTokens] = await Promise.all([
+    prisma.profile.findUnique({
+      where: { userId: user.id },
+      select: {
+        timezone: true,
+        weightUnit: true,
+        waterUnit: true,
+      },
+    }),
+    createShortcutService(prisma, user.id).listTokens(),
+  ]);
+
   return (
-    <PlaceholderPage
-      title="Paramètres & Profil"
-      subtitle="Fuseau horaire, préférences d'unités, sécurité du compte et tokens Apple Shortcuts."
-      sprintLabel="Sprints 4, 7 & 8"
-      icon={<Settings className="h-6 w-6" />}
-      plannedFeatures={[
-        'Configuration du fuseau horaire et des unités',
-        'Gestion de la session, mot de passe et 2FA TOTP (Sprint 7)',
-        'Création et révocation des tokens dédiés Apple Shortcuts (Sprint 8)',
-        'Préférences d’affichage clair / sombre',
-      ]}
+    <SettingsClient
+      initialUser={user}
+      initialShortcutTokens={shortcutTokens}
+      profileSummary={{
+        timezone: profile?.timezone ?? 'Europe/Paris',
+        weightUnit: profile?.weightUnit === 'LB' ? 'lb' : 'kg',
+        waterUnit: profile?.waterUnit === 'OZ' ? 'oz' : 'ml',
+      }}
     />
   );
 }

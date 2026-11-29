@@ -32,7 +32,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `npm run start -- -p ${PORT} -H 127.0.0.1`,
-    url: BASE_URL,
+    url: `${BASE_URL}/login`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
   },
