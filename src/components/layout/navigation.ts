@@ -1,0 +1,81 @@
+import {
+  LayoutDashboard,
+  Utensils,
+  Dumbbell,
+  Droplets,
+  Scale,
+  Target,
+  BarChart3,
+  Settings,
+  type LucideIcon,
+} from 'lucide-react';
+
+export interface NavItem {
+  href: string;
+  label: string;
+  mobileLabel?: string;
+  icon: LucideIcon;
+  section: 'main' | 'secondary';
+  showInMobileBar?: boolean;
+}
+
+export const NAV_ITEMS: NavItem[] = [
+  {
+    href: '/',
+    label: 'Tableau de bord',
+    mobileLabel: 'Dashboard',
+    icon: LayoutDashboard,
+    section: 'main',
+    showInMobileBar: true,
+  },
+  {
+    href: '/meals',
+    label: 'Journal repas',
+    mobileLabel: 'Repas',
+    icon: Utensils,
+    section: 'main',
+    showInMobileBar: true,
+  },
+  {
+    href: '/workouts',
+    label: 'Entraînements',
+    mobileLabel: 'Séances',
+    icon: Dumbbell,
+    section: 'main',
+    showInMobileBar: true,
+  },
+  {
+    href: '/water',
+    label: 'Hydratation',
+    mobileLabel: 'Eau',
+    icon: Droplets,
+    section: 'main',
+    showInMobileBar: true,
+  },
+  {
+    href: '/weight',
+    label: 'Poids & Mesures',
+    mobileLabel: 'Poids',
+    icon: Scale,
+    section: 'main',
+    showInMobileBar: true,
+  },
+  {
+    href: '/goals',
+    label: 'Objectifs & Cibles',
+    icon: Target,
+    section: 'secondary',
+  },
+  {
+    href: '/stats',
+    label: 'Statistiques',
+    icon: BarChart3,
+    section: 'secondary',
+  },
+  {
+    href: '/settings',
+    label: 'Paramètres',
+    icon: Settings,
+    section: 'secondary',
+  },
+];
