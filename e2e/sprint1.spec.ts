@@ -93,7 +93,7 @@ test.describe('Sprint 1 — Fondations UI, Thème & Navigation', () => {
       const response = await page.goto(route.path);
       expect(response?.status(), `Route ${route.path}`).toBe(200);
       await expect(
-        page.getByRole('heading', { name: route.heading })
+        page.getByRole('heading', { name: route.heading, exact: true })
       ).toBeVisible();
     }
   });
