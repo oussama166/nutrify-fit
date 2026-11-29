@@ -1,0 +1,280 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum FoodUnit {
+  G
+  ML
+  UNIT
+  PORTION
+  TBSP
+  TSP
+  CUP
+}
+
+enum WeightUnit {
+  KG
+  LB
+}
+
+enum WaterUnit {
+  ML
+  OZ
+}
+
+enum MealCategory {
+  BREAKFAST
+  LUNCH
+  DINNER
+  SNACK
+}
+
+enum ExerciseType {
+  STRENGTH
+  CARDIO
+  MOBILITY
+  OTHER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String?
+  totpSecret   String?
+  totpEnabled  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  profile        Profile?
+  nutritionGoal  NutritionGoal?
+  foods          Food[]
+  meals          Meal[]
+  foodEntries    FoodEntry[]
+  exercises      Exercise[]
+  workouts       Workout[]
+  workoutEntries WorkoutEntry[]
+  waterEntries   WaterEntry[]
+  weightEntries  WeightEntry[]
+  shortcutTokens ShortcutToken[]
+}
+
+model Profile {
+  id                  String     @id @default(cuid())
+  userId              String     @unique
+  user                User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  timezone            String     @default("Europe/Paris")
+  weightUnit          WeightUnit @default(KG)
+  waterUnit           WaterUnit  @default(ML)
+  heightCm            Float?
+  birthDate           DateTime?
+  dailyWaterTargetMl  Int        @default(2500)
+  targetWeightKg      Float?
+  weeklyWorkoutTarget Int        @default(4)
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+}
+
+model NutritionGoal {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  caloriesTarget Int
+  proteinTargetG Float
+  carbsTargetG   Float
+  fatTargetG     Float
+  fiberTargetG   Float?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Food {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name              String
+  brand             String?
+  category          String?
+  referenceQuantity Float     @default(100)
+  referenceUnit     FoodUnit  @default(G)
+  servingSize       Float?
+  servingUnit       FoodUnit?
+  calories          Float?
+  proteinG          Float?
+  carbsG            Float?
+  fatG              Float?
+  fiberG            Float?
+  isFavorite        Boolean   @default(false)
+  source            String    @default("USER")
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  entries FoodEntry[]
+
+  @@index([userId, name])
+  @@index([userId, isFavorite])
+}
+
+model Meal {
+  id        String       @id @default(cuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category  MealCategory
+  name      String?
+  dayDate   String
+  eatenAt   DateTime
+  notes     String?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  entries FoodEntry[]
+
+  @@index([userId, dayDate])
+  @@index([userId, eatenAt])
+}
+
+model FoodEntry {
+  id                        String   @id @default(cuid())
+  userId                    String
+  user                      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mealId                    String
+  meal                      Meal     @relation(fields: [mealId], references: [id], onDelete: Cascade)
+  foodId                    String?
+  food                      Food?    @relation(fields: [foodId], references: [id], onDelete: SetNull)
+  foodNameSnapshot          String
+  quantity                  Float
+  unit                      FoodUnit
+  referenceQuantitySnapshot Float
+  referenceUnitSnapshot     FoodUnit
+  caloriesSnapshot          Float?
+  proteinGSnapshot          Float?
+  carbsGSnapshot            Float?
+  fatGSnapshot              Float?
+  fiberGSnapshot            Float?
+  idempotencyKey            String?
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, mealId])
+  @@index([foodId])
+}
+
+model Exercise {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  type        ExerciseType
+  muscleGroup String?
+  defaultUnit String?
+  notes       String?
+  isFavorite  Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  entries WorkoutEntry[]
+
+  @@unique([userId, name])
+  @@index([userId, type])
+}
+
+model Workout {
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title          String
+  category       ExerciseType @default(STRENGTH)
+  dayDate        String
+  startedAt      DateTime
+  durationMin    Int?
+  notes          String?
+  idempotencyKey String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  entries WorkoutEntry[]
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, dayDate])
+  @@index([userId, startedAt])
+}
+
+model WorkoutEntry {
+  id                   String       @id @default(cuid())
+  userId               String
+  user                 User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workoutId            String
+  workout              Workout      @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  exerciseId           String?
+  exercise             Exercise?    @relation(fields: [exerciseId], references: [id], onDelete: SetNull)
+  exerciseNameSnapshot String
+  exerciseType         ExerciseType
+  orderIndex           Int          @default(0)
+  sets                 Int?
+  reps                 Int?
+  loadKg               Float?
+  durationSec          Int?
+  distanceKm           Float?
+  notes                String?
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  @@index([userId, workoutId])
+  @@index([exerciseId])
+}
+
+model WaterEntry {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amountMl       Int
+  dayDate        String
+  loggedAt       DateTime @default(now())
+  label          String?
+  idempotencyKey String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, dayDate])
+  @@index([userId, loggedAt])
+}
+
+model WeightEntry {
+  id             String     @id @default(cuid())
+  userId         String
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weightKg       Float
+  inputUnit      WeightUnit @default(KG)
+  dayDate        String
+  measuredAt     DateTime   @default(now())
+  notes          String?
+  idempotencyKey String?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, dayDate])
+  @@index([userId, measuredAt])
+}
+
+model ShortcutToken {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  tokenPrefix String
+  tokenHash   String    @unique
+  lastUsedAt  DateTime?
+  revokedAt   DateTime?
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([userId])
+}

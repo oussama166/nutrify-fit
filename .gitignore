@@ -15,12 +15,13 @@
 /playwright-report
 /test-results
 
-# Database (SQLite local)
+# Database (SQLite local) & Prisma generated client
 *.db
 *.db-journal
 *.db-shm
 *.db-wal
 /prisma/dev.db
+/src/generated/prisma
 
 # Environment variables (never commit secrets)
 .env

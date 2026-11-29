@@ -26,8 +26,18 @@ cp .env.example .env.local
 | `npm run start` | Lance le serveur de production compilé |
 | `npm run lint` | Exécute ESLint (`eslint-config-next`) |
 | `npm run typecheck` | Vérifie les types TypeScript (`tsc --noEmit`) |
-| `npm run test` | Exécute les tests unitaires / composants (Vitest) |
+| `npm run test` | Exécute les tests unitaires / composants & intégration DB (Vitest) |
 | `npm run test:e2e` | Exécute les tests d'interface desktop & mobile (Playwright) |
+| `npm run db:generate` | Génère le client Prisma 7 dans `src/generated/prisma` |
+| `npm run db:migrate` | Crée/applique les migrations sur la base SQLite locale (`dev.db`) |
+| `npm run db:deploy` | Rejoue les migrations existantes sur une base vierge |
+| `npm run db:seed` | Peuple les données de démonstration fictives (idempotent) |
+
+## Base de données (Sprint 2)
+
+- Prisma 7 + `@prisma/adapter-libsql` (`PrismaLibSql`) configurés via `prisma.config.ts` et `src/lib/db/prisma.ts`.
+- Schéma complet isolé par `userId` dans `prisma/schema.prisma`, repositories scopés dans `src/lib/db/repositories.ts`.
+- Documentation détaillée SQLite local / stratégie Turso : voir `docs/database-turso.md`.
 
 ## Architecture actuelle (Sprint 1)
 

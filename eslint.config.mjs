@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     'stitch_fitness_nutrition_tracker_app/**',
     'playwright-report/**',
     'test-results/**',
+    'src/generated/**',
   ]),
 ]);
 
