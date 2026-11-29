@@ -63,8 +63,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               error
                 ? 'border-danger focus:border-danger focus:ring-danger/20'
                 : 'border-line hover:border-line-strong',
-              leftAdornment && 'pl-10',
-              rightAdornment && 'pr-10',
+              Boolean(leftAdornment) && 'pl-10',
+              Boolean(rightAdornment) && 'pr-10',
               className
             )}
             {...props}
