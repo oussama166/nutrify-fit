@@ -35,5 +35,11 @@ export default defineConfig({
     url: `${BASE_URL}/login`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
+    env: {
+      ...process.env,
+      DATABASE_URL: 'file:./dev.db',
+      DATABASE_AUTH_TOKEN: '',
+      BARCODE_DISABLE_EXTERNAL: '1',
+    },
   },
 });

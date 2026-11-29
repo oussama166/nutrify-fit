@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
 import {
   Apple,
   Calculator,
@@ -9,6 +10,7 @@ import {
   Minus,
   Pencil,
   Plus,
+  ScanBarcode,
   Search,
   Star,
   Trash2,
@@ -422,6 +424,14 @@ export function FoodsCatalogClient({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/foods/scan"
+            data-testid="open-scanner-link"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 text-xs sm:text-sm font-semibold text-primary hover:bg-primary/15 transition-colors"
+          >
+            <ScanBarcode className="h-4 w-4" aria-hidden="true" />
+            <span>Scanner</span>
+          </Link>
           <Button
             variant={favoritesOnly ? 'secondary' : 'outline'}
             size="md"

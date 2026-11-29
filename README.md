@@ -69,7 +69,13 @@ cp .env.example .env.local
 - Scripts opérationnels : `npm run db:turso:migrate` (migrations SQL idempotentes via `@libsql/client`), `npm run db:backup` (sauvegarde logique JSON vérifiée dans `backups/`), `npm run verify:deploy -- <URL>` (smoke tests HTTPS).
 - Guide complet, procédures de sauvegarde/restauration et **limites des offres gratuites** Vercel Hobby & Turso Free : voir `docs/deployment-vercel-turso.md`.
 
-## Architecture & Modules livrés (Sprints 1 à 9)
+## Scanner alimentaire EAN/UPC & QR (Sprint 10)
+
+- Page `/foods/scan` accessible depuis `/foods` et `/meals` : viseur caméra (`BarcodeDetector` natif + fallback `@zxing/browser` pour Safari iOS/Firefox) et saisie manuelle EAN-13, EAN-8, UPC-A et QR codes GS1.
+- Lookup hiérarchique côté serveur (`GET /api/foods/barcode/[code]`) : catalogue personnel utilisateur → cache serveur `BarcodeCache` (TTL 7 jours) → **Open Food Facts API v2**, sans jamais inventer ni remplacer une valeur manquante par `0`.
+- Confirmation déterministe côté serveur (`POST /api/foods/barcode/confirm`) avec snapshot nutritionnel immuable sur `FoodEntry` et fallback complet « Produit introuvable → Créer et associer ».
+
+## Architecture & Modules livrés (Sprints 1 à 10)
 
 - `src/app/globals.css` : tokens Vitality Core Tailwind CSS v4 (`@theme inline`) + mode sombre `.dark`.
 - `src/components/ui/` : composants UI de base accessibles (`Button`, `Input`, `Select`, `Card`, `Badge`, `Dialog`, `Toast`, `Progress`, `EmptyState`, `Skeleton`).

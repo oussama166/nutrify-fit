@@ -123,11 +123,18 @@ async function main() {
   if (shortcutToken) {
     results.push(
       await check('GET /api/v1/shortcut/today authentifié répond 200', async () => {
+        if (!shortcutToken.startsWith('nf_sc_') || shortcutToken.length < 24) {
+          throw new Error(
+            `Format local SMOKE_SHORTCUT_TOKEN invalide (longueur=${shortcutToken.length}, doit commencer par "nf_sc_" sans chevrons < > ni "...").`
+          );
+        }
         const res = await fetch(`${baseUrl}/api/v1/shortcut/today`, {
           headers: { Authorization: `Bearer ${shortcutToken}` },
         });
         if (res.status !== 200) {
-          throw new Error(`Statut attendu 200, reçu ${res.status}`);
+          const body = await res.json().catch(() => ({}));
+          const detail = body.code ? ` (${body.code}: ${body.error ?? ''})` : '';
+          throw new Error(`Statut attendu 200, reçu ${res.status}${detail}`);
         }
       })
     );

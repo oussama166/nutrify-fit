@@ -16,6 +16,7 @@ import {
   Moon,
   Pencil,
   Plus,
+  ScanBarcode,
   Search,
   Sun,
   Trash2,
@@ -349,6 +350,14 @@ export function MealsJournalClient({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href={`/foods/scan?date=${journal.dayDate}`}
+              data-testid="journal-open-scanner-link"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-4 text-xs sm:text-sm font-semibold text-primary hover:bg-primary/15 transition-colors"
+            >
+              <ScanBarcode className="h-4 w-4" aria-hidden="true" />
+              <span>Scanner</span>
+            </Link>
             <Link
               href="/goals"
               className="inline-flex h-10 items-center rounded-full border border-line bg-surface-card px-4 text-xs sm:text-sm font-semibold text-body hover:bg-surface-low transition-colors"
