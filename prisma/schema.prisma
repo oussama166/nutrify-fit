@@ -41,6 +41,15 @@ enum ExerciseType {
   OTHER
 }
 
+enum CombatSessionType {
+  TECHNIQUE
+  SAC
+  PAOS
+  SHADOW_BOXING
+  SPARRING
+  CONDITIONNEMENT
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -62,6 +71,10 @@ model User {
   waterEntries   WaterEntry[]
   weightEntries  WeightEntry[]
   shortcutTokens ShortcutToken[]
+
+  combatDisciplines CombatDiscipline[]
+  combatTechniques  CombatTechnique[]
+  combatSessions    CombatSession[]
 }
 
 model Profile {
@@ -311,4 +324,78 @@ model ShortcutToken {
   createdAt   DateTime  @default(now())
 
   @@index([userId])
+}
+
+model CombatDiscipline {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  slug      String
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  techniques CombatTechnique[]
+  sessions   CombatSession[]
+
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+model CombatTechnique {
+  id           String           @id @default(cuid())
+  userId       String
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  disciplineId String
+  discipline   CombatDiscipline @relation(fields: [disciplineId], references: [id], onDelete: Cascade)
+  name         String
+  category     String?
+  notes        String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  sessionLinks CombatSessionTechnique[]
+
+  @@unique([userId, disciplineId, name])
+  @@index([userId, disciplineId])
+}
+
+model CombatSession {
+  id                 String            @id @default(cuid())
+  userId             String
+  user               User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  disciplineId       String
+  discipline         CombatDiscipline  @relation(fields: [disciplineId], references: [id], onDelete: Restrict)
+  sessionType        CombatSessionType
+  title              String
+  dayDate            String
+  startedAt          DateTime          @default(now())
+  roundCount         Int
+  roundDurationSec   Int
+  restDurationSec    Int
+  perceivedIntensity Int
+  notes              String?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  techniques CombatSessionTechnique[]
+
+  @@index([userId, dayDate])
+  @@index([userId, disciplineId])
+  @@index([userId, startedAt])
+}
+
+model CombatSessionTechnique {
+  id                    String           @id @default(cuid())
+  sessionId             String
+  session               CombatSession    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  techniqueId           String?
+  technique             CombatTechnique? @relation(fields: [techniqueId], references: [id], onDelete: SetNull)
+  techniqueNameSnapshot String
+  notes                 String?
+  createdAt             DateTime         @default(now())
+
+  @@index([sessionId])
+  @@index([techniqueId])
 }

@@ -3,6 +3,7 @@ import {
   Utensils,
   Apple,
   Dumbbell,
+  Swords,
   Droplets,
   Scale,
   Target,
@@ -52,6 +53,14 @@ export const NAV_ITEMS: NavItem[] = [
     icon: Dumbbell,
     section: 'main',
     showInMobileBar: true,
+  },
+  {
+    href: '/combat',
+    label: 'Sports de combat',
+    mobileLabel: 'Combat',
+    icon: Swords,
+    section: 'main',
+    showInMobileBar: false,
   },
   {
     href: '/water',
