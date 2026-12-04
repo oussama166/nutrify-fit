@@ -75,11 +75,36 @@ cp .env.example .env.local
 - Lookup hiérarchique côté serveur (`GET /api/foods/barcode/[code]`) : catalogue personnel utilisateur → cache serveur `BarcodeCache` (TTL 7 jours) → **Open Food Facts API v2**, sans jamais inventer ni remplacer une valeur manquante par `0`.
 - Confirmation déterministe côté serveur (`POST /api/foods/barcode/confirm`) avec snapshot nutritionnel immuable sur `FoodEntry` et fallback complet « Produit introuvable → Créer et associer ».
 
-## Architecture & Modules livrés (Sprints 1 à 10)
+## Tracker de sports de combat (Sprint 11)
+
+- Écrans dédiés `/combat`, `/combat/new`, `/combat/[id]`, `/combat/timer` et `/combat/techniques` (accessibles depuis la barre latérale desktop et depuis `/workouts`).
+- Disciplines par défaut (`Boxe anglaise`, `Kickboxing`, `Muay Thaï`) + ajout de disciplines et techniques personnalisées isolées par utilisateur, avec préservation par snapshot (`techniqueNameSnapshot`) dans l'historique des séances.
+- 6 types de séances (`Technique`, `Sac`, `Paos`, `Shadow boxing`, `Sparring`, `Conditionnement`), suivi des rounds, durée d'effort, temps de repos, intensité perçue (RPE 1–10), statistiques Recharts par discipline et minuteur rounds/repos basé sur horodatage réel (`Date.now()`). Aucune dépense calorique n'est inventée.
+
+## Challenges & parcours de progression (Sprint 12)
+
+- Écrans dédiés `/challenges`, `/challenges/[id]`, `/journeys` et `/journeys/[id]` (accessibles depuis la barre latérale desktop et depuis `/goals`).
+- Challenges personnels configurables sur 1 à 90 jours (garde-fous de modération) liés aux vraies données NutriFit (`WATER_DAYS`, `MEAL_DAYS`, `WORKOUT_SESSIONS`, `COMBAT_SESSIONS`) ou au compteur manuel (`MANUAL_COUNT`), avec suivi jour par jour, cycle de vie complet (`DRAFT`, `ACTIVE`, `PAUSED`, `COMPLETED`, `ABANDONED`) et journal des validations.
+- Parcours structurés en étapes ordonnées (`TODO`, `IN_PROGRESS`, `COMPLETED`, `SKIPPED`) avec notes, dates de complétion réelles et passage automatique au statut `Terminé` lorsque toutes les étapes actives sont validées.
+
+## Fonctions optionnelles & durcissement (Sprint 13)
+
+- **Export des données** (`/api/export`, `/settings`) : téléchargement JSON complet (sans aucun secret) et exports CSV sécurisés (anti-CSV-injection, UTF-8 BOM) par tableau (`meals`, `water`, `weight`, `workouts`, `combat`).
+- **Rappels configurables** (`/api/reminders`, `/api/reminders/ics`, `/settings`) : préférences hydratation/repas/pesée/séance, test de notifications navigateur et export calendrier iPhone/macOS `.ics` (RFC 5545).
+- **Assistant repas Gemini optionnel** (`/api/ai/meal-assist`, modale « Décrire un repas » sur `/meals`) : utilise Vercel AI SDK (`ai` + `@ai-sdk/google`, `gemini-3.5-flash-lite`) uniquement si `GOOGLE_GENERATIVE_AI_API_KEY` est configurée, puis calcule les calories et macros de façon déterministe depuis le catalogue utilisateur ou la table locale ANSES-CIQUAL (jamais inventées par l'IA).
+- **Apple Santé (web honnête)** (`/api/import/apple-health`, `/settings`, `docs/apple-health.md`) : import contrôlé avec aperçu et déduplication d'extraits XML/JSON Apple Santé + guide de synchronisation automatisée via Raccourcis iOS.
+- **Durcissement & Audit** : en-têtes `Content-Security-Policy`, `Strict-Transport-Security`, rate-limiting étendu et rapport complet dans `docs/security-accessibility-audit.md`.
+
+## Onboarding, Diagnostic Nutritionnel & Plan Sportif (Sprint 14)
+
+- Dès la création d'un compte (`/register`), redirection automatique vers l'assistant en 3 étapes `/onboarding` (morphologie, objectif & rythme quotidien, discipline/matériel/précautions), modifiable à tout moment depuis **Mon bilan & plan**.
+- Calcul déterministe transparent (estimation Mifflin-St Jeor + garde-fous physiologiques stricts) : BMR, TDEE, apport calorique quotidien, protéines/glucides/lipides/fibres, hydratation, répartition indicative sur 4 repas, projection de poids cible, plan d'entraînement hebdomadaire sur-mesure (avec adaptations genoux/dos/épaules) et création optionnelle d'un parcours 4 semaines dans `/journeys`.
+
+## Architecture & Modules livrés (Sprints 1 à 14)
 
 - `src/app/globals.css` : tokens Vitality Core Tailwind CSS v4 (`@theme inline`) + mode sombre `.dark`.
 - `src/components/ui/` : composants UI de base accessibles (`Button`, `Input`, `Select`, `Card`, `Badge`, `Dialog`, `Toast`, `Progress`, `EmptyState`, `Skeleton`).
 - `src/components/layout/` : `AppShell`, `Sidebar` (desktop + utilisateur connecté + déconnexion), `TopBar`, `MobileNav` (mobile), `ThemeProvider` & `ThemeToggle`.
-- `src/app/(app)/` : écrans connectés Prisma et isolés par utilisateur (`/`, `/meals`, `/foods`, `/workouts`, `/workouts/new`, `/workouts/[id]`, `/workouts/exercises`, `/water`, `/weight`, `/goals`, `/stats`, `/settings`).
+- `src/app/(app)/` : écrans connectés Prisma et isolés par utilisateur (`/`, `/meals`, `/foods`, `/foods/scan`, `/workouts`, `/workouts/new`, `/workouts/[id]`, `/workouts/exercises`, `/combat`, `/combat/new`, `/combat/[id]`, `/combat/timer`, `/combat/techniques`, `/challenges`, `/challenges/[id]`, `/journeys`, `/journeys/[id]`, `/water`, `/weight`, `/goals`, `/stats`, `/settings`).
 - `src/app/(auth)/` : écrans d'authentification (`/login`, `/register`, `/forgot-password`).
 - `e2e/` : tests d'interface Playwright (desktop 1280×800 et mobile 390×844).

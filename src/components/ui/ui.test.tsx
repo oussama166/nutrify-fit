@@ -92,6 +92,34 @@ describe('Vitality Core base UI components', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('preserves Input focus inside Dialog when parent re-renders on every keystroke with inline onClose', () => {
+    function StatefulDialogHarness() {
+      const [open, setOpen] = React.useState(true);
+      const [value, setValue] = React.useState('');
+      return (
+        <Dialog open={open} onClose={() => setOpen(false)} title="Nouveau parcours">
+          <Input
+            label="Titre du parcours"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+          />
+        </Dialog>
+      );
+    }
+
+    render(<StatefulDialogHarness />);
+    const input = screen.getByLabelText('Titre du parcours') as HTMLInputElement;
+    input.focus();
+    expect(document.activeElement).toBe(input);
+
+    fireEvent.change(input, { target: { value: 'R' } });
+    expect(document.activeElement).toBe(input);
+
+    fireEvent.change(input, { target: { value: 'Reprise' } });
+    expect(document.activeElement).toBe(input);
+    expect(input.value).toBe('Reprise');
+  });
+
   it('shows and dismisses Toast notifications', () => {
     render(
       <ToastProvider>

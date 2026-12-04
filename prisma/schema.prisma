@@ -50,6 +50,44 @@ enum CombatSessionType {
   CONDITIONNEMENT
 }
 
+enum ChallengeStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ABANDONED
+}
+
+enum ChallengeMetricType {
+  WATER_DAYS
+  WORKOUT_SESSIONS
+  COMBAT_SESSIONS
+  MEAL_DAYS
+  MANUAL_COUNT
+}
+
+enum JourneyStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ABANDONED
+}
+
+enum JourneyStepStatus {
+  TODO
+  IN_PROGRESS
+  COMPLETED
+  SKIPPED
+}
+
+enum ReminderKind {
+  WATER
+  MEAL
+  WEIGHT
+  WORKOUT
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -75,22 +113,41 @@ model User {
   combatDisciplines CombatDiscipline[]
   combatTechniques  CombatTechnique[]
   combatSessions    CombatSession[]
+
+  challenges    Challenge[]
+  challengeLogs ChallengeLog[]
+  journeys      Journey[]
+  journeySteps  JourneyStep[]
+
+  reminderPreferences ReminderPreference[]
 }
 
 model Profile {
-  id                  String     @id @default(cuid())
-  userId              String     @unique
-  user                User       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  timezone            String     @default("Europe/Paris")
-  weightUnit          WeightUnit @default(KG)
-  waterUnit           WaterUnit  @default(ML)
-  heightCm            Float?
-  birthDate           DateTime?
-  dailyWaterTargetMl  Int        @default(2500)
-  targetWeightKg      Float?
-  weeklyWorkoutTarget Int        @default(4)
-  createdAt           DateTime   @default(now())
-  updatedAt           DateTime   @updatedAt
+  id                    String     @id @default(cuid())
+  userId                String     @unique
+  user                  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  timezone              String     @default("Europe/Paris")
+  weightUnit            WeightUnit @default(KG)
+  waterUnit             WaterUnit  @default(ML)
+  heightCm              Float?
+  birthDate             DateTime?
+  biologicalSex         String?
+  ageYears              Int?
+  activityLevel         String?
+  primaryGoal           String?
+  experienceLevel       String?
+  trainingPreference    String?
+  equipmentAccess       String?
+  sessionDurationMin    Int?
+  dietaryNotes          String?
+  physicalConstraints   String?
+  onboardingCompleted   Boolean    @default(false)
+  onboardingCompletedAt DateTime?
+  dailyWaterTargetMl    Int        @default(2500)
+  targetWeightKg        Float?
+  weeklyWorkoutTarget   Int        @default(4)
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
 }
 
 model NutritionGoal {
@@ -398,4 +455,115 @@ model CombatSessionTechnique {
 
   @@index([sessionId])
   @@index([techniqueId])
+}
+
+model Challenge {
+  id             String              @id @default(cuid())
+  userId         String
+  user           User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title          String
+  description    String?
+  metricType     ChallengeMetricType
+  targetValue    Float
+  dailyThreshold Float?
+  unit           String
+  startDate      String
+  endDate        String
+  status         ChallengeStatus     @default(ACTIVE)
+  completedAt    DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  logs ChallengeLog[]
+
+  @@index([userId, status])
+  @@index([userId, startDate])
+}
+
+model ChallengeLog {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challengeId String
+  challenge   Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  dayDate     String
+  value       Float
+  notes       String?
+  loggedAt    DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+
+  @@index([userId, challengeId, dayDate])
+  @@index([challengeId])
+}
+
+model Journey {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  category    String?
+  status      JourneyStatus @default(ACTIVE)
+  startedAt   DateTime?
+  completedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  steps JourneyStep[]
+
+  @@index([userId, status])
+}
+
+model JourneyStep {
+  id          String            @id @default(cuid())
+  userId      String
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  journeyId   String
+  journey     Journey           @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  orderIndex  Int               @default(0)
+  title       String
+  description String?
+  status      JourneyStepStatus @default(TODO)
+  completedAt DateTime?
+  notes       String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([userId, journeyId, orderIndex])
+  @@index([journeyId])
+}
+
+model ReminderPreference {
+  id         String       @id @default(cuid())
+  userId     String
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind       ReminderKind
+  enabled    Boolean      @default(false)
+  timeOfDay  String       @default("09:00")
+  daysOfWeek String       @default("1,2,3,4,5,6,7")
+  label      String?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  @@unique([userId, kind])
+  @@index([userId])
+}
+
+model AiUsageCounter {
+  id              String   @id @default(cuid())
+  scopeKey        String   @unique
+  requestCount    Int      @default(0)
+  estimatedTokens Int      @default(0)
+  updatedAt       DateTime @updatedAt
+}
+
+model AiMealCache {
+  id        String   @id @default(cuid())
+  cacheKey  String   @unique
+  itemsJson String
+  hitCount  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
 }

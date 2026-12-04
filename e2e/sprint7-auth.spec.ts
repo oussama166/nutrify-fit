@@ -57,7 +57,9 @@ test.describe('Sprint 7 — Authentification, protection des routes, 2FA TOTP & 
     await page.getByLabel('Confirmer le mot de passe').fill(password);
     await page.getByRole('button', { name: 'Créer mon compte' }).click();
 
-    // Redirigé vers le Dashboard vierge (0 kcal, aucune fuite du compte démo)
+    // Redirigé vers l'onboarding personnalisé dès la création du compte, puis passage vers le Dashboard vierge
+    await expect(page).toHaveURL(/\/onboarding$/);
+    await page.getByTestId('onboarding-skip-link').click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole('heading', { name: /Bonjour Camille/i })).toBeVisible();
     await expect(page.getByTestId('calories-consumed')).toHaveText('0');

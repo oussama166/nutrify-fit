@@ -1,7 +1,9 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
 import {
+  ClipboardCheck,
   Droplets,
   Dumbbell,
   Flame,
@@ -9,6 +11,7 @@ import {
   Save,
   Scale,
   Target,
+  Trophy,
 } from 'lucide-react';
 import {
   Badge,
@@ -130,6 +133,25 @@ export function GoalsClient({
           <p className="text-sm text-muted mt-1">
             Vos repères quotidiens en calories, macronutriments, hydratation et poids.
           </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/onboarding"
+            data-testid="open-onboarding-from-goals-link"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface-card px-4 text-sm font-semibold text-body hover:bg-surface-low transition-colors"
+          >
+            <ClipboardCheck className="h-4 w-4 text-primary" aria-hidden="true" />
+            <span>Mon bilan &amp; plan</span>
+          </Link>
+          <Link
+            href="/challenges"
+            data-testid="open-challenges-from-goals-link"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface-card px-4 text-sm font-semibold text-body hover:bg-surface-low transition-colors"
+          >
+            <Trophy className="h-4 w-4 text-primary" aria-hidden="true" />
+            <span>Challenges &amp; parcours</span>
+          </Link>
         </div>
       </div>
 

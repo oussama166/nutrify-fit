@@ -7,10 +7,24 @@ import {
 } from '@/lib/auth/current-user';
 import { changePasswordSchema } from '@/lib/validation/auth';
 import { AuthServiceError, createAuthService } from '@/lib/services/auth-service';
+import { checkRateLimit } from '@/lib/auth/rate-limit';
 
 export async function POST(request: Request) {
   try {
     const userId = await requireApiUserId();
+    const limit = checkRateLimit(`password:${userId}`, {
+      windowMs: 15 * 60 * 1000,
+      maxAttempts: 10,
+    });
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: 'Trop de tentatives de modification. Réessayez plus tard.' },
+        {
+          status: 429,
+          headers: { 'Retry-After': String(limit.retryAfterSec) },
+        }
+      );
+    }
     const body = await request.json();
     const parsed = changePasswordSchema.safeParse(body);
 

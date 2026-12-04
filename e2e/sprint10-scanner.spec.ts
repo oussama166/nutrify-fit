@@ -20,7 +20,7 @@ test.describe('Sprint 10 — Scanner alimentaire (EAN/UPC/QR, introuvable -> cr�
     await page.getByLabel('Mot de passe', { exact: true }).fill(password);
     await page.getByLabel('Confirmer le mot de passe').fill(password);
     await page.getByRole('button', { name: 'Créer mon compte' }).click();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/onboarding$/);
 
     // 2. Accès au scanner depuis la bibliothèque alimentaire (/foods -> /foods/scan)
     await page.goto('/foods');

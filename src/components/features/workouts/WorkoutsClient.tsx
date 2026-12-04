@@ -12,6 +12,7 @@ import {
   Flame,
   Plus,
   Route,
+  Swords,
   Trash2,
   Weight,
 } from 'lucide-react';
@@ -110,6 +111,14 @@ export function WorkoutsClient({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/combat"
+            data-testid="open-combat-tracker-link"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface-card px-4 text-sm font-semibold text-body hover:bg-surface-low transition-colors"
+          >
+            <Swords className="h-4 w-4 text-primary" aria-hidden="true" />
+            <span>Sports de combat</span>
+          </Link>
           <Link
             href="/workouts/exercises"
             data-testid="open-exercises-library-link"

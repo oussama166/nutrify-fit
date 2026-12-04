@@ -101,7 +101,7 @@ export function RegisterClient() {
         return;
       }
 
-      router.push('/');
+      router.push('/onboarding');
       router.refresh();
     } catch {
       setError('Erreur réseau. Veuillez réessayer.');

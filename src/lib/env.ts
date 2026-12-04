@@ -114,7 +114,7 @@ export function validateServerEnv(
   for (const key of Object.keys(env)) {
     if (
       key.startsWith('NEXT_PUBLIC_') &&
-      /(SECRET|TOKEN|PASSWORD|PEPPER|AUTH_TOKEN|PRIVATE)/i.test(key) &&
+      /(SECRET|TOKEN|PASSWORD|PEPPER|AUTH_TOKEN|PRIVATE|API_KEY)/i.test(key) &&
       (env[key]?.trim() || '').length > 0
     ) {
       errors.push(
@@ -130,6 +130,12 @@ export function validateServerEnv(
     errors,
     warnings,
   };
+}
+
+export function isGeminiConfigured(
+  env: NodeJS.ProcessEnv = process.env
+): boolean {
+  return (env.GOOGLE_GENERATIVE_AI_API_KEY?.trim() || '').length >= 10;
 }
 
 export function getDefaultTimezone(): string {

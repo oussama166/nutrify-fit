@@ -17,7 +17,7 @@ test.describe('Sprint 8 — API Apple Shortcuts (gestion tokens /settings, 5 end
     await page.getByLabel('Mot de passe', { exact: true }).fill(password);
     await page.getByLabel('Confirmer le mot de passe').fill(password);
     await page.getByRole('button', { name: 'Créer mon compte' }).click();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/onboarding$/);
 
     // 2. Aller dans /settings et générer un token Apple Shortcuts
     await page.goto('/settings');

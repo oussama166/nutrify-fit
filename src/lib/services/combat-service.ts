@@ -245,8 +245,9 @@ export function createCombatService(prisma: PrismaClient, userId: string) {
     ): Promise<SerializedCombatDiscipline> {
       await ensureDefaultDisciplines();
       const name = input.name.trim();
+      const slug = slugifyDisciplineName(name);
       const existing = await prisma.combatDiscipline.findFirst({
-        where: { userId, name },
+        where: { userId, OR: [{ name }, { slug }] },
         select: { id: true },
       });
 
@@ -262,7 +263,7 @@ export function createCombatService(prisma: PrismaClient, userId: string) {
         data: {
           userId,
           name,
-          slug: slugifyDisciplineName(name),
+          slug,
           isDefault: false,
         },
       });
@@ -288,8 +289,13 @@ export function createCombatService(prisma: PrismaClient, userId: string) {
       if (!existing) return null;
 
       const trimmed = name.trim();
+      const slug = slugifyDisciplineName(trimmed);
       const dup = await prisma.combatDiscipline.findFirst({
-        where: { userId, name: trimmed, id: { not: disciplineId } },
+        where: {
+          userId,
+          id: { not: disciplineId },
+          OR: [{ name: trimmed }, { slug }],
+        },
         select: { id: true },
       });
       if (dup) {
@@ -304,7 +310,7 @@ export function createCombatService(prisma: PrismaClient, userId: string) {
         where: { id: disciplineId },
         data: {
           name: trimmed,
-          slug: slugifyDisciplineName(trimmed),
+          slug,
         },
         include: {
           _count: { select: { techniques: true, sessions: true } },

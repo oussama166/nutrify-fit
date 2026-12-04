@@ -62,9 +62,9 @@ test.describe.serial('Sprint 3 — Bibliothèque alimentaire & calculateur de po
     // Enregistrer dans le repas (POST /api/food-entries -> snapshot en base)
     await logDialog.getByTestId('confirm-log-food-btn').click();
     await expect(logDialog).toBeHidden();
-    await expect(page.getByRole('status').first()).toContainText(
-      /Entrée ajoutée au repas/i
-    );
+    await expect(
+      page.getByRole('status').filter({ hasText: /Entrée ajoutée au repas/i })
+    ).toBeVisible();
 
     // 4. Nettoyage : supprimer l'aliment créé en E2E
     await card.getByRole('button', { name: new RegExp(`Supprimer ${foodName}`) }).click();

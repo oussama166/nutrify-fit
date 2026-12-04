@@ -21,7 +21,10 @@ export function TopBar({ onQuickLog }: TopBarProps) {
   const pathname = usePathname();
   const currentNav =
     NAV_ITEMS.find((item) =>
-      item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+      item.href === '/'
+        ? pathname === '/'
+        : pathname.startsWith(item.href) ||
+          (item.href === '/challenges' && pathname.startsWith('/journeys'))
     ) ?? NAV_ITEMS[0];
 
   return (

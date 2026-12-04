@@ -12,6 +12,7 @@ import {
   Cookie,
   Flame,
   Globe,
+  MessageSquareText,
   Minus,
   Moon,
   Pencil,
@@ -37,6 +38,7 @@ import type {
   SerializedFoodEntry,
 } from '@/lib/services/meal-service';
 import type { SerializedFood } from '@/components/features/foods/FoodsCatalogClient';
+import { MealAssistantDialog } from '@/components/features/meals/MealAssistantDialog';
 import {
   FOOD_UNIT_LABELS,
   FOOD_UNIT_SHORT_LABELS,
@@ -88,6 +90,7 @@ export function MealsJournalClient({
 
   // Modale Ajouter un aliment à un repas
   const [addModalOpen, setAddModalOpen] = React.useState(false);
+  const [assistantOpen, setAssistantOpen] = React.useState(false);
   const [addTargetCategory, setAddTargetCategory] =
     React.useState<MealCategory>('LUNCH');
   const [selectedFoodId, setSelectedFoodId] = React.useState<string>(
@@ -355,6 +358,18 @@ export function MealsJournalClient({
               <ScanBarcode className="h-4 w-4" aria-hidden="true" />
               <span>Scanner</span>
             </Link>
+            <button
+              type="button"
+              onClick={() => setAssistantOpen(true)}
+              data-testid="journal-open-ai-assist-btn"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface-card px-4 text-xs sm:text-sm font-semibold text-body hover:bg-surface-low transition-colors cursor-pointer"
+            >
+              <MessageSquareText
+                className="h-4 w-4 text-primary"
+                aria-hidden="true"
+              />
+              <span>Décrire un repas</span>
+            </button>
             <Link
               href="/goals"
               className="inline-flex h-10 items-center rounded-full border border-line bg-surface-card px-4 text-xs sm:text-sm font-semibold text-body hover:bg-surface-low transition-colors"
@@ -1007,6 +1022,17 @@ export function MealsJournalClient({
           </form>
         )}
       </Dialog>
+
+      <MealAssistantDialog
+        open={assistantOpen}
+        onClose={() => setAssistantOpen(false)}
+        dayDate={journal.dayDate}
+        catalogFoods={catalogFoods}
+        onEntriesAdded={async () => {
+          await refreshJournal(journal.dayDate, false);
+          router.refresh();
+        }}
+      />
     </div>
   );
 }

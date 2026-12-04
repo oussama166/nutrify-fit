@@ -26,13 +26,18 @@ import {
 } from '@/components/ui';
 import { useTheme } from '@/components/layout/ThemeProvider';
 import { ShortcutTokensCard } from '@/components/features/settings/ShortcutTokensCard';
+import { DataExportCard } from '@/components/features/settings/DataExportCard';
+import { RemindersCard } from '@/components/features/settings/RemindersCard';
+import { AppleHealthCard } from '@/components/features/settings/AppleHealthCard';
 import type { SafeSessionUser } from '@/lib/auth/current-user';
 import type { SerializedShortcutToken } from '@/lib/services/shortcut-service';
+import type { ReminderItem } from '@/lib/domain/reminders';
 import { cn } from '@/lib/cn';
 
 export interface SettingsClientProps {
   initialUser: SafeSessionUser;
   initialShortcutTokens: SerializedShortcutToken[];
+  initialReminders: ReminderItem[];
   profileSummary: {
     timezone: string;
     weightUnit: string;
@@ -43,6 +48,7 @@ export interface SettingsClientProps {
 export function SettingsClient({
   initialUser,
   initialShortcutTokens,
+  initialReminders,
   profileSummary,
 }: SettingsClientProps) {
   const router = useRouter();
@@ -675,6 +681,15 @@ export function SettingsClient({
 
       {/* Section dédiée Apple Shortcuts (Sprint 8) */}
       <ShortcutTokensCard initialTokens={initialShortcutTokens} />
+
+      {/* Rappels, Export des données & Apple Santé (Sprint 13) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <RemindersCard initialReminders={initialReminders} />
+        <div className="space-y-6">
+          <DataExportCard />
+          <AppleHealthCard />
+        </div>
+      </div>
     </div>
   );
 }
