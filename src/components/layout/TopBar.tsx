@@ -3,11 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Calendar,
   ChevronRight,
   Leaf,
   Plus,
-  Search,
   Settings,
   User,
 } from 'lucide-react';
@@ -38,27 +36,9 @@ export function TopBar({ onQuickLog }: TopBarProps) {
               {currentNav.label}
             </span>
           </nav>
-
-          <div className="hidden xl:inline-flex items-center gap-1.5 rounded-full bg-surface-high px-3 py-1 text-xs font-semibold text-muted">
-            <Calendar className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-            <span>Mardi 24 Octobre</span>
-          </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="relative w-64 hidden xl:block">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-subtle"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              aria-label="Rechercher un aliment ou une séance"
-              placeholder="Rechercher aliment, séance..."
-              className="w-full h-9 rounded-full border border-line bg-surface-low pl-9 pr-3 text-sm text-body placeholder:text-subtle focus:outline-none focus:border-primary-accent focus:ring-2 focus:ring-primary-accent/20"
-            />
-          </div>
-
           <ThemeToggle />
 
           {onQuickLog ? (

@@ -4,8 +4,6 @@ import * as React from 'react';
 import Link from 'next/link';
 import {
   Apple,
-  Calculator,
-  Database,
   Heart,
   Minus,
   Pencil,
@@ -13,6 +11,7 @@ import {
   ScanBarcode,
   Search,
   Star,
+  Tag,
   Trash2,
   Utensils,
 } from 'lucide-react';
@@ -113,10 +112,9 @@ function formatNutrientValue(value: number | null, suffix: string): string {
 
 export function FoodsCatalogClient({
   initialFoods,
-  sourceName,
 }: {
   initialFoods: SerializedFood[];
-  sourceName: string;
+  sourceName?: string;
 }) {
   const { addToast } = useToast();
   const [foods, setFoods] = React.useState<SerializedFood[]>(initialFoods);
@@ -246,7 +244,7 @@ export function FoodsCatalogClient({
     setFoods((prev) => prev.filter((item) => item.id !== food.id));
     addToast({
       title: 'Aliment supprimé du catalogue',
-      description: 'Les repas historiques conservent leur snapshot nutritionnel.',
+      description: 'Vos repas déjà enregistrés conservent leurs valeurs.',
       variant: 'success',
     });
   };
@@ -409,17 +407,11 @@ export function FoodsCatalogClient({
       {/* En-tête */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Badge variant="primary" dot>
-              Moteur déterministe actif
-            </Badge>
-            <Badge variant="neutral">Source : {sourceName}</Badge>
-          </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
             Bibliothèque alimentaire
           </h1>
           <p className="text-sm text-muted mt-1">
-            Gérez vos aliments, unités de référence, favoris et calculez vos portions avec snapshot historique.
+            Vos aliments personnels, portions de référence et favoris.
           </p>
         </div>
 
@@ -455,8 +447,8 @@ export function FoodsCatalogClient({
         </div>
       </div>
 
-      {/* 4 cartes KPI synthèse (inspirées Stitch bibliothèque alimentaire) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {/* Synthèse du catalogue */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <Card padding="md">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-container text-primary-on-container">
@@ -464,7 +456,7 @@ export function FoodsCatalogClient({
             </span>
             <div className="min-w-0">
               <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
-                Aliments locaux
+                Aliments
               </span>
               <span
                 data-testid="foods-total-count"
@@ -483,7 +475,7 @@ export function FoodsCatalogClient({
             </span>
             <div className="min-w-0">
               <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
-                Favoris rapides
+                Favoris
               </span>
               <span
                 data-testid="foods-favorites-count"
@@ -497,31 +489,15 @@ export function FoodsCatalogClient({
 
         <Card padding="md">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary-container text-secondary-on-container">
-              <Calculator className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
-                Calcul macros
-              </span>
-              <span className="text-sm font-bold text-body block truncate">
-                Déterministe &amp; snapshot
-              </span>
-            </div>
-          </div>
-        </Card>
-
-        <Card padding="md">
-          <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-high text-primary">
-              <Database className="h-5 w-5" aria-hidden="true" />
+              <Tag className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
-                Base active
+                Catégories
               </span>
-              <span className="text-sm font-bold text-body block truncate">
-                SQLite / Prisma 7
+              <span className="metric-numeral text-xl font-extrabold text-body">
+                {categories.length}
               </span>
             </div>
           </div>
@@ -931,7 +907,7 @@ export function FoodsCatalogClient({
         open={loggingFood !== null}
         onClose={() => setLoggingFood(null)}
         title={loggingFood ? `Ajouter « ${loggingFood.name} »` : 'Ajouter au repas'}
-        description="Les valeurs sont calculées de manière déterministe et enregistrées en snapshot immuable."
+        description="Les valeurs sont calculées automatiquement selon la portion choisie."
         footer={
           <>
             <Button variant="ghost" onClick={() => setLoggingFood(null)}>

@@ -9,7 +9,6 @@ import {
   Scale,
 } from 'lucide-react';
 import {
-  Badge,
   Card,
   CardDescription,
   CardHeader,
@@ -63,23 +62,18 @@ export function StatsClient({
       {/* En-tête + sélecteur de période */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <Badge variant="primary" dot>
-              Données réelles Prisma
-            </Badge>
-            <Badge variant="neutral">
-              <Globe className="h-3 w-3" aria-hidden="true" />
-              {overview.timezone}
-            </Badge>
-            <span className="text-xs text-muted">
-              {overview.startDayDate} → {overview.endDayDate}
-            </span>
-          </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
             Statistiques &amp; Tendances
           </h1>
-          <p className="text-sm text-muted mt-1">
-            Vue consolidée de votre nutrition, hydratation, poids et régularité sportive sans métriques inventées.
+          <p className="text-sm text-muted mt-1 flex flex-wrap items-center gap-2">
+            <span>
+              {overview.startDayDate} → {overview.endDayDate}
+            </span>
+            <span className="text-subtle">·</span>
+            <span className="inline-flex items-center gap-1">
+              <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+              {overview.timezone}
+            </span>
           </p>
         </div>
 

@@ -359,7 +359,7 @@ export function SettingsClient({
               <div>
                 <CardTitle>Apparence</CardTitle>
                 <CardDescription>
-                  Choisissez le thème clair ou sombre Vitality Core.
+                  Mode d’affichage de l’interface.
                 </CardDescription>
               </div>
             </CardHeader>
@@ -454,7 +454,7 @@ export function SettingsClient({
                 <div>
                   <CardTitle>Mot de passe</CardTitle>
                   <CardDescription>
-                    Hachage bcryptjs côté serveur · 8 caractères minimum.
+                    8 caractères minimum.
                   </CardDescription>
                 </div>
               </div>

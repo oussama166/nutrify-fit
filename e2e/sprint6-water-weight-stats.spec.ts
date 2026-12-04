@@ -35,10 +35,11 @@ test.describe.serial('Sprint 6 — Hydratation, Poids & Statistiques Recharts', 
     await page.goto(`/water?date=${testDate}`);
     const list = page.getByTestId('water-entries-list');
     await expect(list).toBeVisible();
-    for (let i = 0; i < 2; i += 1) {
-      await list.getByRole('button', { name: /^Supprimer /i }).first().click();
-      await page.waitForTimeout(200);
-    }
+    const deleteButtons = list.getByRole('button', { name: /^Supprimer /i });
+    await expect(deleteButtons).toHaveCount(2);
+    await deleteButtons.first().click();
+    await expect(deleteButtons).toHaveCount(1);
+    await deleteButtons.first().click();
     await expect(page.getByTestId('water-page-total')).toHaveText('0');
   });
 

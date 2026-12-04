@@ -501,7 +501,7 @@ export function BarcodeScannerClient({
 
       addToast({
         title: 'Aliment ajouté au journal',
-        description: `${effectiveProduct.productName} (${qty} ${FOOD_UNIT_SHORT_LABELS[unit]}) calculé et enregistré côté serveur.`,
+        description: `${effectiveProduct.productName} (${qty} ${FOOD_UNIT_SHORT_LABELS[unit]})`,
         variant: 'success',
       });
 
@@ -847,7 +847,7 @@ export function BarcodeScannerClient({
         <Card padding="lg" className="space-y-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-xs font-bold uppercase tracking-wider text-muted">
-              Apports nutritionnels (calculés côté serveur à l’ajout)
+              Apports nutritionnels
             </h2>
             <span className="text-xs font-semibold text-muted">
               Rappel {effectiveProduct.referenceQuantity}{' '}

@@ -64,6 +64,17 @@ Il comprend :
 7. Si deux références se contredisent, signaler la contradiction et choisir une convention cohérente après l'avoir documentée. Ne pas masquer les incohérences.
 8. Ne pas inventer des écrans Stitch absents. Les nouveaux écrans nécessaires doivent reprendre le même design system.
 
+### Qualité visuelle & Design « Unslop » (interfaces plus humaines)
+
+Pour éviter le rendu générique « AI slop » et produire des interfaces sobres, crédibles et réellement conçues pour un humain, applique le skill workspace `.agents/skills/unslop-ui/SKILL.md` (inspiré de `heydamir/unslop` et `felipebasurto/unslop-ui`) sur tout nouvel écran ou refonte UI :
+
+- **Soustractif par défaut** : privilégier la suppression du bruit visuel plutôt que l'ajout de décorations.
+- **Zéro badge « eyebrow » gratuit** au-dessus des `<h1>` : réserver les badges aux vrais états dynamiques (`En cours`, `Activée`, `Expiré`), jamais à des étiquettes décoratives ou techniques (`Moteur déterministe actif`, `Journal connecté Prisma`).
+- **Microcopie humaine en français** : supprimer les sous-titres qui répètent le titre, le « botsplaining » (*« Cliquez ci-dessous pour... »*), le jargon technique interne dans l'UI (`Prisma`, `snapshot`, `calculé côté serveur`, `otplib`) et le ton marketing grandiloquent.
+- **Sobriété des surfaces et de la couleur** : aucun dégradé violet/néon, aucun halo gratuit, pas de cartes imbriquées dans des cartes bordées ; privilégier les espaces blancs, les séparateurs fins et réserver le vert émeraude (`bg-primary`) à l'action ou à l'état principal.
+- **Icônes & graphiques épurés** : pas d'émojis comme icônes UI, pas de pastilles d'icônes répétées mécaniquement sur chaque ligne, graphiques Recharts sans bruit superflu.
+- **Garde-fou strict** : ne jamais casser l'accessibilité WCAG 2.2 AA (`aria-label`, `<label>`, focus clavier, contrastes), les tokens Vitality Core, ni les `data-testid` / comportements métier existants.
+
 ### Écrans présents dans l'export
 
 Les dossiers de référence incluent notamment :

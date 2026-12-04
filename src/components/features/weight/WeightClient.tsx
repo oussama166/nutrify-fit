@@ -167,14 +167,11 @@ export function WeightClient({
       {/* En-tête */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <Badge variant="primary" dot className="mb-1.5">
-            Suivi pondéral Prisma
-          </Badge>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
             Poids &amp; Progression
           </h1>
           <p className="text-sm text-muted mt-1">
-            Historique de vos pesées en kilogrammes ou livres, avec graphique Recharts sans tendance trompeuse.
+            Historique de vos pesées et évolution réelle dans le temps.
           </p>
         </div>
 

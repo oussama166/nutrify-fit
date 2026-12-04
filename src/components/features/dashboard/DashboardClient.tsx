@@ -14,7 +14,6 @@ import {
   Droplets,
   Dumbbell,
   Flag,
-  Globe,
   Plus,
   Scale,
   Target,
@@ -72,8 +71,7 @@ export function DashboardClient({
   };
 
   const { journal, water, workout, weight } = data;
-  const { goals, dailyTotals, sections, dayDate, todayDayDate, timezone } =
-    journal;
+  const { goals, dailyTotals, sections, dayDate, todayDayDate } = journal;
 
   const consumedCalories = dailyTotals.calories.total ?? 0;
   const consumedProtein = dailyTotals.proteinG.total ?? 0;
@@ -122,13 +120,6 @@ export function DashboardClient({
       <section className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="primary" dot>
-              Données Prisma en direct
-            </Badge>
-            <Badge variant="neutral">
-              <Globe className="h-3 w-3" aria-hidden="true" />
-              {timezone}
-            </Badge>
             <div className="inline-flex items-center gap-1 rounded-full border border-line bg-surface-card px-1.5 py-0.5">
               <button
                 type="button"

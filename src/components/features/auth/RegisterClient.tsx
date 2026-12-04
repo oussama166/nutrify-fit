@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import {
-  Badge,
   Button,
   Card,
   CardDescription,
@@ -118,22 +117,19 @@ export function RegisterClient() {
         className="hidden lg:flex lg:col-span-5 flex-col justify-between rounded-3xl bg-gradient-to-br from-primary via-primary to-emerald-800 p-8 text-on-primary shadow-ambient"
       >
         <div className="space-y-4">
-          <Badge className="bg-white/15 text-white border border-white/25">
-            Démarrage rapide
-          </Badge>
           <h2 className="text-3xl font-extrabold tracking-tight leading-tight">
             Créez votre journal santé personnel.
           </h2>
           <p className="text-sm text-emerald-50/90 leading-relaxed">
-            Votre compte démarre vierge avec des objectifs entièrement personnalisables à tout moment.
+            Votre compte démarre vierge avec des objectifs ajustables à tout moment.
           </p>
         </div>
 
         <ul className="space-y-3 mt-8">
           {[
             'Aucune donnée partagée avec les autres comptes',
-            'Mot de passe chiffré côté serveur avec bcrypt',
-            'Activation de la 2FA TOTP disponible dans Paramètres',
+            'Compte protégé par mot de passe sécurisé',
+            'Double authentification (2FA) activable dans Paramètres',
           ].map((item) => (
             <li key={item} className="flex items-start gap-2.5 text-sm text-emerald-50">
               <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-200" aria-hidden="true" />
@@ -152,14 +148,11 @@ export function RegisterClient() {
         <Card padding="lg" className="w-full max-w-lg shadow-ambient">
           <CardHeader>
             <div className="space-y-1.5">
-              <Badge variant="primary" className="mb-1">
-                Nouveau compte
-              </Badge>
               <h1 className="text-2xl font-bold tracking-tight text-body">
                 Créer un compte NutriFit
               </h1>
               <CardDescription>
-                Configurez votre profil en moins d’une minute.
+                Configurez votre profil et votre objectif de départ.
               </CardDescription>
             </div>
           </CardHeader>

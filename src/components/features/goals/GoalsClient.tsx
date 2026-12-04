@@ -118,20 +118,17 @@ export function GoalsClient({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Badge variant="primary" dot>
-              Paramètres personnels
-            </Badge>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
+              Objectifs &amp; Cibles
+            </h1>
             <Badge variant="neutral">
               <Globe className="h-3 w-3" aria-hidden="true" />
               {goals.timezone}
             </Badge>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
-            Objectifs &amp; Cibles
-          </h1>
           <p className="text-sm text-muted mt-1">
-            Configurez vos objectifs nutritionnels, hydratation, poids et fuseau horaire de journée.
+            Vos repères quotidiens en calories, macronutriments, hydratation et poids.
           </p>
         </div>
       </div>

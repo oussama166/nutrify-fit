@@ -133,23 +133,19 @@ export function LoginClient({
         className="hidden lg:flex lg:col-span-6 flex-col justify-between rounded-3xl bg-gradient-to-br from-primary via-primary to-emerald-800 p-8 text-on-primary shadow-ambient relative overflow-hidden"
       >
         <div className="space-y-4 relative z-10">
-          <Badge className="bg-white/15 text-white border border-white/25">
-            Vitality Core · Espace personnel
-          </Badge>
           <h2 className="text-3xl font-extrabold tracking-tight leading-tight">
-            Suivez votre nutrition, vos séances et votre progression en toute confidentialité.
+            Suivez votre nutrition, vos séances et votre progression en toute simplicité.
           </h2>
           <p className="text-sm text-emerald-50/90 leading-relaxed max-w-md">
-            Chaque compte NutriFit dispose d’un espace isolé avec calculs nutritionnels déterministes,
-            historique figé par snapshot et sessions sécurisées par cookie signé.
+            Votre journal alimentaire, votre hydratation, vos entraînements et votre poids réunis dans un espace personnel privé.
           </p>
         </div>
 
         <ul className="space-y-3 mt-8 relative z-10">
           {[
-            'Calculs déterministes calories, macros, hydratation et poids',
-            'Isolation stricte des données par compte utilisateur',
-            'Double authentification TOTP optionnelle (compatible Authenticator)',
+            'Suivi clair des calories, macros, hydratation et pesées',
+            'Données strictement personnelles et isolées par compte',
+            'Double authentification (2FA) compatible Apple Mots de passe et Authenticator',
           ].map((item) => (
             <li key={item} className="flex items-start gap-2.5 text-sm text-emerald-50">
               <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-200" aria-hidden="true" />
@@ -161,11 +157,11 @@ export function LoginClient({
         <div className="mt-8 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-emerald-100/90 relative z-10">
           <span className="inline-flex items-center gap-1.5 font-medium">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            Cookie HttpOnly signé (HS256)
+            Session privée sécurisée
           </span>
           <span className="inline-flex items-center gap-1.5 font-medium">
             <Activity className="h-3.5 w-3.5" aria-hidden="true" />
-            MVP personnel
+            NutriFit
           </span>
         </div>
       </section>
@@ -177,14 +173,11 @@ export function LoginClient({
             <>
               <CardHeader>
                 <div className="space-y-1.5">
-                  <Badge variant="primary" className="mb-1">
-                    Espace sécurisé
-                  </Badge>
                   <h1 className="text-2xl font-bold tracking-tight text-body">
                     Connexion à NutriFit
                   </h1>
                   <CardDescription>
-                    Accédez à votre journal nutritionnel, vos entraînements et vos statistiques.
+                    Retrouvez votre journal, vos séances et vos objectifs.
                   </CardDescription>
                 </div>
               </CardHeader>

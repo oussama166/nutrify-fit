@@ -101,17 +101,11 @@ export function WorkoutsClient({
       {/* En-tête */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Badge variant="primary" dot>
-              Suivi sportif Prisma
-            </Badge>
-            <Badge variant="neutral">Sans estimation calorique inventée</Badge>
-          </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
             Entraînements &amp; Séances
           </h1>
           <p className="text-sm text-muted mt-1">
-            Enregistrez vos séances, suivez vos séries, charges, durées et distances en toute transparence.
+            Suivez vos séances, séries, charges, durées et distances.
           </p>
         </div>
 

@@ -224,20 +224,17 @@ export function WaterClient({
       {/* En-tête + Date + Unité */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <Badge variant="secondary" dot>
-              Suivi hydrique Prisma
-            </Badge>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
+              Hydratation quotidienne
+            </h1>
             <Badge variant="neutral">
               <Globe className="h-3 w-3" aria-hidden="true" />
               {overview.timezone}
             </Badge>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
-            Hydratation quotidienne
-          </h1>
           <p className="text-sm text-muted mt-1">
-            Enregistrez vos prises d’eau en millilitres ou onces liquides (fl oz) et suivez votre régularité.
+            Suivez vos prises d’eau en ml ou fl oz au fil de la journée.
           </p>
         </div>
 

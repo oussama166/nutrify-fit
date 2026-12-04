@@ -269,7 +269,7 @@ export function MealsJournalClient({
       await refreshJournal(journal.dayDate, false);
       addToast({
         title: 'Entrée mise à jour',
-        description: `${editingEntry.foodNameSnapshot} recalculé côté serveur.`,
+        description: `${editingEntry.foodNameSnapshot} mis à jour.`,
         variant: 'success',
       });
     } finally {
@@ -335,18 +335,15 @@ export function MealsJournalClient({
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-1">
-              <Badge variant="primary" dot>
-                Journal connecté Prisma
-              </Badge>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
+                Journal des repas
+              </h1>
               <Badge variant="neutral" data-testid="journal-timezone-badge">
                 <Globe className="h-3 w-3" aria-hidden="true" />
                 {journal.timezone}
               </Badge>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-body">
-              Journal des repas
-            </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -810,8 +807,7 @@ export function MealsJournalClient({
             <div className="flex items-start gap-2.5 text-xs text-muted">
               <Clock className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
               <p>
-                Les totaux par repas et par journée sont recalculés en direct à
-                partir des snapshots enregistrés pour le fuseau{' '}
+                Les totaux par repas et par journée sont calculés pour le fuseau{' '}
                 <strong className="text-body">{journal.timezone}</strong>.
               </p>
             </div>
@@ -919,7 +915,7 @@ export function MealsJournalClient({
             ? `Modifier « ${editingEntry.foodNameSnapshot} »`
             : 'Modifier l’entrée'
         }
-        description="Le snapshot nutritionnel est recalculé côté serveur."
+        description="Ajustez la quantité, l’unité ou le repas associé."
         footer={
           <>
             <Button variant="ghost" onClick={() => setEditingEntry(null)}>
